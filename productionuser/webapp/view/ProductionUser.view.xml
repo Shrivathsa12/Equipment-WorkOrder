@@ -1,0 +1,533 @@
+<mvc:View
+    id="productionUserView"
+    controllerName="productionuser.controller.ProductionUser"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        id="productionUserPage"
+        showHeader="false"
+        enableScrolling="false"
+    >
+        <content>
+            <HBox
+                id="dashboardLayout"
+                width="100%"
+                height="100%"
+                alignItems="Stretch"
+            >
+                <!-- Sidebar -->
+                <VBox
+                    id="dashboardSidebar"
+                    width="15rem"
+                    height="100%"
+                    class="dashboardSidebar"
+                >
+                    <VBox
+                        id="sidebarBrand"
+                        class="sidebarBrand"
+                    >
+                        <HBox
+                            id="sidebarBrandHeader"
+                            alignItems="Center"
+                            class="sidebarBrandHeader"
+                        >
+                            <core:Icon
+                                id="sidebarBrandIcon"
+                                src="sap-icon://factory"
+                                size="1.7rem"
+                            />
+                            <Title
+                                id="sidebarApplicationTitle"
+                                text="Equipment"
+                                level="H3"
+                                class="sidebarTitle"
+                            />
+                        </HBox>
+
+                        <Text
+                            id="sidebarSubtitle"
+                            text="MAINTENANCE PORTAL"
+                            class="sidebarSubtitle"
+                        />
+                    </VBox>
+
+                    <Text
+                        id="sidebarNavigationLabel"
+                        text="WORKSPACE"
+                        class="sidebarSectionLabel"
+                    />
+
+                    <VBox
+                        id="sidebarNavigation"
+                        class="sidebarNavigation"
+                    >
+                        <Button
+                            id="dashboardNavButton"
+                            text="Dashboard"
+                            icon="sap-icon://home"
+                            width="100%"
+                            type="Transparent"
+                            class="sidebarButton dashboardNavSelected"
+                            press=".onDashboard"
+                        />
+
+                        <Button
+                            id="reportBreakdownNavButton"
+                            text="Report Breakdown"
+                            icon="sap-icon://alert"
+                            width="100%"
+                            type="Transparent"
+                            class="sidebarButton"
+                            press=".onReportBreakdown"
+                            
+                        />
+
+                        <Button
+                            id="myRequestsNavButton"
+                            text="My Requests"
+                            icon="sap-icon://list"
+                            width="100%"
+                            type="Transparent"
+                            class="sidebarButton"
+                            press=".onMyRequests"
+                        />
+                    </VBox>
+
+                    <VBox
+                        id="sidebarFooter"
+                        class="sidebarFooter"
+                    >
+                        <core:Icon
+                            id="sidebarFooterIcon"
+                            src="sap-icon://employee"
+                            size="1.3rem"
+                        />
+
+                        <VBox id="sidebarUserDetails">
+                            <Text
+                                id="sidebarUserRole"
+                                text="Production User"
+                                class="sidebarUserRole"
+                            />
+                            <Text
+                                id="sidebarUserDescription"
+                                text="Plant Operations"
+                                class="sidebarUserDescription"
+                            />
+                        </VBox>
+                    </VBox>
+                </VBox>
+
+                <!-- Main Content -->
+                <ScrollContainer
+                    id="dashboardScrollContainer"
+                    height="100%"
+                    vertical="true"
+                    horizontal="false"
+                >
+                    <layoutData>
+                        <FlexItemData
+                            growFactor="1"
+                            shrinkFactor="1"
+                            baseSize="0%"
+                        />
+                    </layoutData>
+
+                    <VBox
+                        id="dashboardMainContent"
+                        width="100%"
+                        class="dashboardMainContent"
+                    >
+                        <!-- Single Page Heading -->
+                        <HBox
+                            id="dashboardTopHeader"
+                            justifyContent="SpaceBetween"
+                            alignItems="Center"
+                            width="100%"
+                            class="dashboardTopHeader"
+                        >
+                            <VBox id="dashboardHeading">
+                                <Title
+                                    id="dashboardPageTitle"
+                                    text="Equipment Maintenance Dashboard"
+                                    level="H1"
+                                    class="dashboardPageTitle"
+                                />
+                                <Text
+                                    id="dashboardPageSubtitle"
+                                    text="Monitor your equipment maintenance requests and activities."
+                                    class="dashboardPageSubtitle"
+                                />
+                            </VBox>
+
+                            <Button
+                                id="refreshDashboardButton"
+                                text="Refresh"
+                                icon="sap-icon://refresh"
+                                type="Transparent"
+                                press=".onRefreshDashboard"
+                            />
+                        </HBox>
+
+                        <!-- Welcome / Action Banner -->
+                        <HBox
+                            id="dashboardWelcomeBanner"
+                            justifyContent="SpaceBetween"
+                            alignItems="Center"
+                            width="100%"
+                            wrap="Wrap"
+                            class="dashboardHero"
+                        >
+                            <VBox
+                                id="dashboardWelcomeDetails"
+                                class="dashboardHeroDetails"
+                            >
+                                <Text
+                                    id="dashboardHeroEyebrow"
+                                    text="PLANT OPERATIONS"
+                                    class="dashboardHeroEyebrow"
+                                />
+
+                                <Text
+                                    id="dashboardWelcomeDescription"
+                                    text="Report equipment breakdowns, raise maintenance requests and track their progress from one place."
+                                    class="dashboardWelcomeDescription"
+                                />
+                            </VBox>
+
+                            <VBox
+                                id="dashboardQuickActions"
+                                alignItems="Stretch"
+                                class="dashboardQuickActions"
+                            >
+                                <Button
+                                    id="newBreakdownButton"
+                                    text="Report Breakdown"
+                                    icon="sap-icon://add"
+                                    type="Emphasized"
+                                    width="100%"
+                                    press=".onReportBreakdown"
+                                />
+
+                                <Button
+                                    id="viewRequestsButton"
+                                    text="View My Requests"
+                                    icon="sap-icon://list"
+                                    type="Default"
+                                    width="100%"
+                                    press=".onMyRequests"
+                                />
+                            </VBox>
+                        </HBox>
+
+                        <!-- Request Overview -->
+                        <VBox
+                            id="dashboardSummarySection"
+                            class="dashboardSummarySection"
+                        >
+                            <Title
+                                id="dashboardSummaryTitle"
+                                text="Request Overview"
+                                level="H2"
+                                class="dashboardSectionTitle"
+                            />
+
+                            <HBox
+                                id="dashboardSummaryCards"
+                                width="100%"
+                                wrap="Wrap"
+                                class="dashboardSummaryCards"
+                            >
+                                <VBox
+                                    id="totalRequestsCard"
+                                    class="dashboardCard"
+                                >
+                                    <HBox
+                                        id="totalRequestsCardHeader"
+                                        alignItems="Center"
+                                    >
+                                        <core:Icon
+                                            id="totalRequestsIcon"
+                                            src="sap-icon://documents"
+                                            size="1.2rem"
+                                        />
+                                        <Text
+                                            id="totalRequestsLabel"
+                                            text="Total Requests"
+                                            class="dashboardCardLabel"
+                                        />
+                                    </HBox>
+                                    <ObjectNumber
+                                        id="totalRequestsNumber"
+                                        number="{dashboard>/total}"
+                                        emphasized="true"
+                                    />
+                                    <Text
+                                        id="totalRequestsDescription"
+                                        text="All maintenance requests"
+                                    />
+                                </VBox>
+
+                                <VBox
+                                    id="submittedRequestsCard"
+                                    class="dashboardCard"
+                                >
+                                    <HBox
+                                        id="submittedRequestsCardHeader"
+                                        alignItems="Center"
+                                    >
+                                        <core:Icon
+                                            id="submittedRequestsIcon"
+                                            src="sap-icon://pending"
+                                            size="1.2rem"
+                                        />
+                                        <Text
+                                            id="submittedRequestsLabel"
+                                            text="Submitted"
+                                            class="dashboardCardLabel"
+                                        />
+                                    </HBox>
+                                    <ObjectNumber
+                                        id="submittedRequestsNumber"
+                                        number="{dashboard>/submitted}"
+                                        state="Information"
+                                        emphasized="true"
+                                    />
+                                    <Text
+                                        id="submittedRequestsDescription"
+                                        text="Awaiting review"
+                                    />
+                                </VBox>
+
+                                <VBox
+                                    id="underReviewRequestsCard"
+                                    class="dashboardCard"
+                                >
+                                    <HBox
+                                        id="underReviewRequestsCardHeader"
+                                        alignItems="Center"
+                                    >
+                                        <core:Icon
+                                            id="underReviewRequestsIcon"
+                                            src="sap-icon://inspection"
+                                            size="1.2rem"
+                                        />
+                                        <Text
+                                            id="underReviewRequestsLabel"
+                                            text="Under Review"
+                                            class="dashboardCardLabel"
+                                        />
+                                    </HBox>
+                                    <ObjectNumber
+                                        id="underReviewRequestsNumber"
+                                        number="{dashboard>/underReview}"
+                                        state="Warning"
+                                        emphasized="true"
+                                    />
+                                    <Text
+                                        id="underReviewRequestsDescription"
+                                        text="Being assessed"
+                                    />
+                                </VBox>
+
+                                <VBox
+                                    id="convertedRequestsCard"
+                                    class="dashboardCard"
+                                >
+                                    <HBox
+                                        id="convertedRequestsCardHeader"
+                                        alignItems="Center"
+                                    >
+                                        <core:Icon
+                                            id="convertedRequestsIcon"
+                                            src="sap-icon://accept"
+                                            size="1.2rem"
+                                        />
+                                        <Text
+                                            id="convertedRequestsLabel"
+                                            text="Converted"
+                                            class="dashboardCardLabel"
+                                        />
+                                    </HBox>
+                                    <ObjectNumber
+                                        id="convertedRequestsNumber"
+                                        number="{dashboard>/converted}"
+                                        state="Success"
+                                        emphasized="true"
+                                    />
+                                    <Text
+                                        id="convertedRequestsDescription"
+                                        text="Work orders created"
+                                    />
+                                </VBox>
+
+                                <VBox
+                                    id="rejectedRequestsCard"
+                                    class="dashboardCard"
+                                >
+                                    <HBox
+                                        id="rejectedRequestsCardHeader"
+                                        alignItems="Center"
+                                    >
+                                        <core:Icon
+                                            id="rejectedRequestsIcon"
+                                            src="sap-icon://decline"
+                                            size="1.2rem"
+                                        />
+                                        <Text
+                                            id="rejectedRequestsLabel"
+                                            text="Rejected"
+                                            class="dashboardCardLabel"
+                                        />
+                                    </HBox>
+                                    <ObjectNumber
+                                        id="rejectedRequestsNumber"
+                                        number="{dashboard>/rejected}"
+                                        state="Error"
+                                        emphasized="true"
+                                    />
+                                    <Text
+                                        id="rejectedRequestsDescription"
+                                        text="Requests not accepted"
+                                    />
+                                </VBox>
+                            </HBox>
+                        </VBox>
+
+                        <!-- Recent Requests -->
+                        <VBox
+                            id="recentRequestsSection"
+                            class="recentRequestsSection"
+                        >
+                            <Toolbar
+                                id="recentRequestsToolbar"
+                                class="recentRequestsToolbar"
+                            >
+                                <VBox id="recentRequestsHeading">
+                                    <Title
+                                        id="recentRequestsTitle"
+                                        text="Recent Maintenance Requests"
+                                        level="H2"
+                                    />
+                                    <Text
+                                        id="recentRequestsSubtitle"
+                                        text="Your latest submitted equipment issues"
+                                    />
+                                </VBox>
+
+                                <ToolbarSpacer id="recentRequestsSpacer" />
+
+                                <Button
+                                    id="viewAllRequestsButton"
+                                    text="View All"
+                                    icon="sap-icon://navigation-right-arrow"
+                                    iconFirst="false"
+                                    type="Transparent"
+                                    press=".onMyRequests"
+                                />
+                            </Toolbar>
+
+                            <Table
+                                id="recentRequestsTable"
+                                items="{dashboard>/recentRequests}"
+                                growing="true"
+                                growingThreshold="5"
+                                inset="false"
+                                noDataText="No maintenance requests available"
+                                class="recentRequestsTable"
+                            >
+                                <columns>
+                                    <Column
+                                        id="recentRequestNumberColumn"
+                                        width="11rem"
+                                    >
+                                        <Text
+                                            id="recentRequestNumberHeader"
+                                            text="Request Number"
+                                        />
+                                    </Column>
+
+                                    <Column
+                                        id="recentEquipmentColumn"
+                                        width="10rem"
+                                    >
+                                        <Text
+                                            id="recentEquipmentHeader"
+                                            text="Equipment"
+                                        />
+                                    </Column>
+
+                                    <Column
+                                        id="recentSymptomColumn"
+                                        minScreenWidth="Tablet"
+                                        demandPopin="true"
+                                    >
+                                        <Text
+                                            id="recentSymptomHeader"
+                                            text="Symptom"
+                                        />
+                                    </Column>
+
+                                    <Column
+                                        id="recentPriorityColumn"
+                                        width="9rem"
+                                        minScreenWidth="Tablet"
+                                        demandPopin="true"
+                                    >
+                                        <Text
+                                            id="recentPriorityHeader"
+                                            text="Priority"
+                                        />
+                                    </Column>
+
+                                    <Column
+                                        id="recentStatusColumn"
+                                        width="10rem"
+                                    >
+                                        <Text
+                                            id="recentStatusHeader"
+                                            text="Status"
+                                        />
+                                    </Column>
+                                </columns>
+
+                                <items>
+                                    <ColumnListItem
+                                        id="recentRequestRow"
+                                        type="Inactive"
+                                    >
+                                        <cells>
+                                            <Text
+                                                id="recentRequestNumber"
+                                                text="{dashboard>requestNumber}"
+                                            />
+                                            <Text
+                                                id="recentEquipment"
+                                                text="{dashboard>equipment/equipmentCode}"
+                                            />
+                                            <Text
+                                                id="recentSymptom"
+                                                text="{dashboard>symptom}"
+                                                maxLines="1"
+                                            />
+                                            <ObjectStatus
+                                                id="recentPriority"
+                                                text="{dashboard>priority}"
+                                            />
+                                            <ObjectStatus
+                                                id="recentStatus"
+                                                text="{dashboard>status}"
+                                            />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </VBox>
+                    </VBox>
+                </ScrollContainer>
+            </HBox>
+        </content>
+    </Page>
+</mvc:View>

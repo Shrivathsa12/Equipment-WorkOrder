@@ -1,0 +1,558 @@
+<mvc:View
+    id="workOrderDetailView"
+    controllerName="maintanceplanner.controller.WorkOrderDetails"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:f="sap.ui.layout.form"
+>
+    <Page
+        id="workOrderDetailPage"
+        showNavButton="true"
+        navButtonPress=".onNavBack"
+        enableScrolling="false"
+        title="Work Order Details"
+    >
+        <content>
+            <uxap:ObjectPageLayout
+                id="workOrderObjectPage"
+                showHeaderContent="true"
+                alwaysShowContentHeader="true"
+                useIconTabBar="false"
+            >
+                <uxap:headerTitle>
+                    <uxap:ObjectPageDynamicHeaderTitle
+                        id="workOrderDynamicHeader"
+                    >
+                        <uxap:expandedHeading>
+                            <VBox id="expandedWorkOrderHeader">
+                                <Title
+                                    id="expandedOrderNumber"
+                                    text="{orderNumber}"
+                                    level="H1"
+                                />
+                                <ObjectStatus
+                                    id="expandedOrderStatus"
+                                    text="{path: 'status', formatter: '.formatter.formatStatusText'}"
+                                    state="{path: 'status', formatter: '.formatter.formatStatusState'}"
+                                />
+                            </VBox>
+                        </uxap:expandedHeading>
+
+                        <uxap:snappedHeading>
+                            <HBox
+                                id="snappedWorkOrderHeader"
+                                alignItems="Center"
+                            >
+                                <Title
+                                    id="snappedOrderNumber"
+                                    text="{orderNumber}"
+                                    level="H2"
+                                />
+                                <ObjectStatus
+                                    id="snappedOrderStatus"
+                                    text="{path: 'status', formatter: '.formatter.formatStatusText'}"
+                                    state="{path: 'status', formatter: '.formatter.formatStatusState'}"
+                                    class="sapUiSmallMarginBegin"
+                                />
+                            </HBox>
+                        </uxap:snappedHeading>
+
+                        <uxap:actions>
+                            <Button
+                                id="releaseOrderButton"
+                                text="Release Order"
+                                icon="sap-icon://unlocked"
+                                visible="{ui>/canRelease}"
+                                enabled="{ui>/canRelease}"
+                                press=".onReleaseOrder"
+                            />
+
+                            <Button
+                                id="detailRefreshButton"
+                                text="Refresh"
+                                icon="sap-icon://refresh"
+                                press=".onRefresh"
+                            />
+                        </uxap:actions>
+                    </uxap:ObjectPageDynamicHeaderTitle>
+                </uxap:headerTitle>
+
+                <uxap:headerContent>
+                    <HBox
+                        id="workOrderHeaderContent"
+                        wrap="Wrap"
+                    >
+                        <VBox
+                            id="headerEquipment"
+                            class="sapUiMediumMarginEnd"
+                        >
+                            <Label
+                                id="headerEquipmentLabel"
+                                text="Equipment"
+                            />
+                            <Text
+                                id="headerEquipmentValue"
+                                text="{equipment/equipmentCode}"
+                            />
+                        </VBox>
+
+                        <VBox
+                            id="headerPriority"
+                            class="sapUiMediumMarginEnd"
+                        >
+                            <Label
+                                id="headerPriorityLabel"
+                                text="Priority"
+                            />
+                            <ObjectStatus
+                                id="headerPriorityValue"
+                                text="{priority}"
+                                state="{
+        path: 'priority',
+        formatter: '.formatter.priorityState'
+    }"
+                            />
+                        </VBox>
+
+                        <VBox
+                            id="headerOrderType"
+                            class="sapUiMediumMarginEnd"
+                        >
+                            <Label
+                                id="headerOrderTypeLabel"
+                                text="Order Type"
+                            />
+                            <Text
+                                id="headerOrderTypeValue"
+                                text="{path: 'orderType', formatter: '.formatter.formatOrderType'}"
+                            />
+                        </VBox>
+
+                        <VBox
+                            id="headerCreatedDate"
+                            class="sapUiMediumMarginEnd"
+                        >
+                            <Label
+                                id="headerCreatedDateLabel"
+                                text="Created On"
+                            />
+                            <Text
+                                id="headerCreatedDateValue"
+                                text="{path: 'createdAt', formatter: '.formatter.formatDate'}"
+                            />
+                        </VBox>
+                    </HBox>
+                </uxap:headerContent>
+
+                <uxap:sections>
+                    <uxap:ObjectPageSection
+                        id="generalInformationSection"
+                        title="General Information"
+                    >
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection
+                                id="generalInformationSubSection"
+                            >
+                                <f:SimpleForm
+                                    id="generalInformationForm"
+                                    editable="false"
+                                    layout="ResponsiveGridLayout"
+                                >
+                                    <Label
+                                        id="generalOrderNumberLabel"
+                                        text="Work Order Number"
+                                    />
+                                    <Text
+                                        id="generalOrderNumberValue"
+                                        text="{orderNumber}"
+                                    />
+
+                                    <Label
+                                        id="generalTitleLabel"
+                                        text="Title"
+                                    />
+                                    <Text
+                                        id="generalTitleValue"
+                                        text="{title}"
+                                    />
+
+                                    <Label
+                                        id="generalDescriptionLabel"
+                                        text="Description"
+                                    />
+                                    <Text
+                                        id="generalDescriptionValue"
+                                        text="{description}"
+                                    />
+
+                                    <Label
+                                        id="generalOrderTypeLabel"
+                                        text="Order Type"
+                                    />
+                                    <Text
+                                        id="generalOrderTypeValue"
+                                        text="{path: 'orderType', formatter: '.formatter.formatOrderType'}"
+                                    />
+
+                                    <Label
+                                        id="generalPriorityLabel"
+                                        text="Priority"
+                                    />
+                                    <ObjectStatus
+                                        id="generalPriorityValue"
+                                        text="{priority}"
+                                        state="{
+        path: 'priority',
+        formatter: '.formatter.priorityState'
+    }"
+                                    />
+
+                                    <Label
+                                        id="generalStatusLabel"
+                                        text="Status"
+                                    />
+                                    <ObjectStatus
+                                        id="generalStatusValue"
+                                        text="{status}"
+                                        state="{
+        path: 'status',
+        formatter: '.formatter.workOrderStatusState'
+    }"
+                                    />
+                                </f:SimpleForm>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection>
+
+                    <uxap:ObjectPageSection
+                        id="equipmentSection"
+                        title="Equipment Information"
+                    >
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection id="equipmentSubSection">
+                                <f:SimpleForm
+                                    id="equipmentForm"
+                                    editable="false"
+                                    layout="ResponsiveGridLayout"
+                                >
+                                    <Label
+                                        id="equipmentCodeLabel"
+                                        text="Equipment Code"
+                                    />
+                                    <Text
+                                        id="equipmentCodeValue"
+                                        text="{equipment/equipmentCode}"
+                                    />
+
+                                    <Label
+                                        id="equipmentNameLabel"
+                                        text="Equipment Name"
+                                    />
+                                    <Text
+                                        id="equipmentNameValue"
+                                        text="{equipment/equipmentName}"
+                                    />
+
+                                    <Label
+                                        id="equipmentLocationLabel"
+                                        text="Location"
+                                    />
+                                    <Text
+                                        id="equipmentLocationValue"
+                                        text="{equipment/location/locationName}"
+                                    />
+
+                                    <Label
+                                        id="equipmentManufacturerLabel"
+                                        text="Manufacturer"
+                                    />
+                                    <Text
+                                        id="equipmentManufacturerValue"
+                                        text="{equipment/manufacturer}"
+                                    />
+
+                                    <Label
+                                        id="equipmentSerialNumberLabel"
+                                        text="Serial Number"
+                                    />
+                                    <Text
+                                        id="equipmentSerialNumberValue"
+                                        text="{equipment/serialNumber}"
+                                    />
+                                </f:SimpleForm>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection>
+
+                    <uxap:ObjectPageSection
+                        id="maintenanceRequestSection"
+                        title="Maintenance Request"
+                    >
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection
+                                id="maintenanceRequestSubSection"
+                            >
+                                <f:SimpleForm
+                                    id="maintenanceRequestForm"
+                                    editable="false"
+                                    layout="ResponsiveGridLayout"
+                                >
+                                    <Label
+                                        id="requestNumberLabel"
+                                        text="Request Number"
+                                    />
+                                    <Text
+                                        id="requestNumberValue"
+                                        text="{maintenanceRequest/requestNumber}"
+                                    />
+
+                                    <Label
+                                        id="requestSymptomLabel"
+                                        text="Symptom"
+                                    />
+                                    <Text
+                                        id="requestSymptomValue"
+                                        text="{maintenanceRequest/symptom}"
+                                    />
+
+                                    <Label
+                                        id="requestCategoryLabel"
+                                        text="Category"
+                                    />
+                                    <Text
+                                        id="requestCategoryValue"
+                                        text="{maintenanceRequest/category}"
+                                    />
+                                </f:SimpleForm>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection>
+
+                    <uxap:ObjectPageSection
+                        id="planningSection"
+                        title="Planning Information"
+                    >
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection id="planningSubSection">
+                                <f:SimpleForm
+                                    id="planningForm"
+                                    editable="false"
+                                    layout="ResponsiveGridLayout"
+                                >
+                                    <Label
+                                        id="plannedStartLabel"
+                                        text="Planned Start"
+                                    />
+                                    <Text
+                                        id="plannedStartValue"
+                                        text="{path: 'plannedStartDate', formatter: '.formatter.formatDate'}"
+                                    />
+
+                                    <Label
+                                        id="plannedEndLabel"
+                                        text="Planned End"
+                                    />
+                                    <Text
+                                        id="plannedEndValue"
+                                        text="{path: 'plannedEndDate', formatter: '.formatter.formatDate'}"
+                                    />
+
+                                    <Label
+                                        id="plannedHoursLabel"
+                                        text="Planned Hours"
+                                    />
+                                    <Text
+                                        id="plannedHoursValue"
+                                        text="{plannedHours}"
+                                    />
+
+                                    <Label
+                                        id="estimatedCostLabel"
+                                        text="Estimated Cost"
+                                    />
+                                    <Text
+                                        id="estimatedCostValue"
+                                        text="{estimatedCost}"
+                                    />
+                                </f:SimpleForm>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection>
+
+                    <uxap:ObjectPageSection
+                        id="technicianAssignmentsSection"
+                        title="Technician Assignments"
+                    >
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection
+                                id="technicianAssignmentsSubSection"
+                            >
+                                <Table
+                                    id="technicianAssignmentsTable"
+                                    items="{assignments}"
+                                    growing="true"
+                                    noDataText="No Technicians Assigned"
+                                    inset="false"
+                                >
+                                    <columns>
+                                        <Column id="technicianNameColumn">
+                                            <Text
+                                                id="technicianNameColumnText"
+                                                text="Technician"
+                                            />
+                                        </Column>
+
+                                        <Column id="technicianUserIdColumn">
+                                            <Text
+                                                id="technicianUserIdColumnText"
+                                                text="User ID"
+                                            />
+                                        </Column>
+
+                                        <Column id="technicianLeadColumn">
+                                            <Text
+                                                id="technicianLeadColumnText"
+                                                text="Lead Technician"
+                                            />
+                                        </Column>
+
+                                        <Column
+                                            id="technicianAssignedDateColumn"
+                                        >
+                                            <Text
+                                                id="technicianAssignedDateColumnText"
+                                                text="Assigned On"
+                                            />
+                                        </Column>
+                                    </columns>
+
+                                    <items>
+                                        <ColumnListItem
+                                            id="technicianAssignmentRow"
+                                        >
+                                            <cells>
+                                                <Text
+                                                    id="technicianNameValue"
+                                                    text="{technician/name}"
+                                                />
+
+                                                <Text
+                                                    id="technicianUserIdValue"
+                                                    text="{technicianUserId}"
+                                                />
+
+                                                <ObjectStatus
+                                                    id="technicianLeadValue"
+                                                    text="{= ${isLead} ? 'Yes' : 'No' }"
+                                                    state="{= ${isLead} ? 'Success' : 'None' }"
+                                                />
+
+                                                <Text
+                                                    id="technicianAssignedDateValue"
+                                                    text="{path: 'assignedAt', formatter: '.formatter.formatDate'}"
+                                                />
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+                                </Table>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection>
+
+                    <uxap:ObjectPageSection
+                        id="operationsSection"
+                        title="Operations"
+                    >
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection
+                                id="operationsSubSection"
+                            >
+                                <Table
+                                    id="operationsTable"
+                                    items="{operations}"
+                                    growing="true"
+                                    growingThreshold="10"
+                                    noDataText="No Operations Found"
+                                    inset="false"
+                                >
+                                    <columns>
+                                        <Column id="operationSequenceColumn">
+                                            <Text
+                                                id="operationSequenceColumnText"
+                                                text="Sequence"
+                                            />
+                                        </Column>
+
+                                        <Column id="operationNameColumn">
+                                            <Text
+                                                id="operationNameColumnText"
+                                                text="Operation"
+                                            />
+                                        </Column>
+
+                                        <Column id="plannedHoursColumn">
+                                            <Text
+                                                id="plannedHoursColumnText"
+                                                text="Planned Hours"
+                                            />
+                                        </Column>
+
+                                        <Column id="actualHoursColumn">
+                                            <Text
+                                                id="actualHoursColumnText"
+                                                text="Actual Hours"
+                                            />
+                                        </Column>
+
+                                        <Column id="operationStatusColumn">
+                                            <Text
+                                                id="operationStatusColumnText"
+                                                text="Status"
+                                            />
+                                        </Column>
+                                    </columns>
+
+                                    <items>
+                                        <ColumnListItem id="operationRow">
+                                            <cells>
+                                                <Text
+                                                    id="operationSequenceValue"
+                                                    text="{sequenceNumber}"
+                                                />
+
+                                                <Text
+                                                    id="operationNameValue"
+                                                    text="{operationName}"
+                                                />
+
+                                                <Text
+                                                    id="plannedHoursValue1"
+                                                    text="{plannedHours}"
+                                                />
+
+                                                <Text
+                                                    id="actualHoursValue"
+                                                    text="{actualHours}"
+                                                />
+
+                                                <ObjectStatus
+                                                    id="operationStatusValue"
+                                                    text="{status}"
+                                                    state="{
+        path: 'status',
+        formatter: '.formatter.operationStatusState'
+    }"
+                                                />
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+                                </Table>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection>
+                </uxap:sections>
+            </uxap:ObjectPageLayout>
+        </content>
+    </Page>
+</mvc:View>

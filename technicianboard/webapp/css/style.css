@@ -1,0 +1,480 @@
+/* =====================================================================
+   Technician Portal – clean stylesheet
+   Works with technician.view.xml and WorkOrders.view.xml
+   ===================================================================== */
+
+/* ---------- Design tokens ---------- */
+.technicianDashboardPage {
+    --tp-navy-900: #0b2339;
+    --tp-navy-800: #0f2d47;
+    --tp-navy-700: #123653;
+    --tp-blue: #075a9c;
+    --tp-heading: #173b5e;
+    --tp-text: #53677b;
+    --tp-muted: #718096;
+    --tp-line: #e0e6ed;
+    --tp-bg: #f3f5f8;
+    --tp-card: #ffffff;
+}
+
+.technicianDashboardPage,
+.technicianDashboardPage>section,
+.technicianDashboardPage .sapMPageEnableScrolling {
+    height: 100%;
+    overflow: hidden;
+}
+
+.technicianDashboardPage .sapMPageBgStandard {
+    background: var(--tp-bg);
+}
+
+.technicianLayout {
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.technicianLayout>.sapMFlexItem:first-child {
+    display: flex;
+    align-self: stretch;
+    flex: 0 0 16rem;
+}
+
+
+/* ---------- Sidebar ---------- */
+.technicianSidebar {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    width: 16rem;
+    min-width: 16rem;
+    height: 100vh;
+    min-height: 100vh;
+    padding: 1.5rem 1rem;
+    box-sizing: border-box;
+    background: linear-gradient(180deg,
+            var(--tp-navy-800) 0%,
+            var(--tp-navy-900) 100%);
+    overflow: hidden;
+}
+
+.technicianSidebar>.sapMFlexItem:last-child {
+    margin-top: auto;
+}
+
+.technicianSidebarFooter {
+    flex-shrink: 0;
+    padding-top: 1rem;
+}
+
+.technicianSidebarFooter .sapMText {
+    display: block;
+    width: 100%;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: #8fb0cc;
+    font-size: 0.78rem;
+}
+
+.technicianBrand {
+    padding: 0 0 2rem;
+}
+
+.technicianBrandRow {
+    padding: 0.25rem 0.5rem;
+}
+
+.technicianBrandIcon.sapUiIcon {
+    flex-shrink: 0;
+    width: 2.6rem;
+    height: 2.6rem;
+    line-height: 2.6rem;
+    margin-right: 0.8rem;
+    text-align: center;
+    background: var(--tp-blue);
+    border-radius: 0.6rem;
+}
+
+.technicianBrandTitle.sapMTitle {
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.technicianBrandSubtitle.sapMText {
+    display: block;
+    margin-top: 0.15rem;
+    color: #8fb0cc;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.12rem;
+}
+
+.technicianWorkspaceLabel.sapMText {
+    display: block;
+    margin: 0 0 0.7rem 0.5rem;
+    color: #8fb0cc;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12rem;
+}
+
+/* ---- Navigation buttons ---- */
+.technicianNavButton.sapMBtn {
+    display: block;
+    margin-bottom: 0.4rem;
+}
+
+.technicianNavButton.sapMBtn .sapMBtnInner {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    height: 2.8rem;
+    padding: 0 1rem;
+    border: none !important;
+    border-radius: 0.55rem;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.technicianNavButton.sapMBtn .sapMBtnInner .sapMBtnContent {
+    display: flex;
+    align-items: center;
+}
+
+.technicianNavButton.sapMBtn .sapMBtnInner .sapMBtnIcon {
+    margin-right: 0.7rem;
+    color: #c9d9e8 !important;
+}
+
+.technicianNavButton.sapMBtn .sapMBtnInner .sapMBtnText {
+    color: #c9d9e8 !important;
+    font-weight: 600;
+}
+
+.technicianNavButton.sapMBtn .sapMBtnInner:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* active (Emphasized) item */
+.technicianNavButton.sapMBtn .sapMBtnInner.sapMBtnEmphasized,
+.technicianNavButton.sapMBtn.sapMBtnEmphasized .sapMBtnInner {
+    background: var(--tp-blue) !important;
+}
+
+.technicianNavButton.sapMBtn .sapMBtnInner.sapMBtnEmphasized .sapMBtnIcon,
+.technicianNavButton.sapMBtn .sapMBtnInner.sapMBtnEmphasized .sapMBtnText,
+.technicianNavButton.sapMBtn.sapMBtnEmphasized .sapMBtnInner .sapMBtnIcon,
+.technicianNavButton.sapMBtn.sapMBtnEmphasized .sapMBtnInner .sapMBtnText {
+    color: #ffffff !important;
+}
+
+/* ---- Footer pinned to the bottom of the sidebar ---- */
+.technicianSidebar>.sapMFlexItem:has(> .technicianSidebarFooter) {
+    margin-top: auto;
+}
+
+.technicianSidebarFooter {
+    padding-top: 1rem;
+}
+
+.technicianSidebarFooter .sapMText {
+    display: block;
+    width: 100%;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: #8fb0cc;
+    font-size: 0.78rem;
+}
+
+/* ---------- Main content ---------- */
+.technicianDashboardContent {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 1.8rem 2rem;
+    box-sizing: border-box;
+}
+
+.technicianDashboardHeader {
+    width: 100%;
+    margin-bottom: 1.5rem;
+    box-sizing: border-box;
+}
+
+.technicianPageTitle.sapMTitle {
+    color: var(--tp-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.technicianPageSubtitle.sapMText {
+    display: block;
+    margin-top: 0.3rem;
+    color: var(--tp-muted);
+}
+
+/* ---- Refresh button (right side of the header) ---- */
+.technicianRefreshButton.sapMBtn {
+    flex-shrink: 0;
+    margin-left: 1rem;
+}
+
+.technicianRefreshButton.sapMBtn .sapMBtnInner {
+    height: 2.5rem;
+    min-width: 7.5rem;
+    padding: 0 1rem;
+    border: 1px solid #d0fa16d5 !important;
+    border-radius: 0.55rem;
+    background: #7ec3fa !important;
+    box-shadow: 0 2px 5px rgba(7, 90, 156, 0.15);
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.technicianRefreshButton.sapMBtn .sapMBtnInner .sapMBtnText,
+.technicianRefreshButton.sapMBtn .sapMBtnInner .sapMBtnIcon {
+    color: #0f0e0e !important;
+    font-weight: 600;
+}
+
+.technicianRefreshButton.sapMBtn .sapMBtnInner:hover {
+    background: #5eb8fd !important;
+    border-color: #0a0a0a !important;
+    box-shadow: 0 3px 8px rgba(7, 90, 156, 0.22);
+}
+
+.technicianRefreshButton.sapMBtn .sapMBtnInner:active {
+    background: #043b65 !important;
+}
+
+/* ---------- Welcome banner ---------- */
+.technicianWelcomeBanner {
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding: 2rem 2.4rem;
+    box-sizing: border-box;
+    background: linear-gradient(110deg, var(--tp-navy-700), #205579);
+    border-radius: 0.85rem;
+}
+
+.technicianBannerEyebrow.sapMText {
+    display: block;
+    margin-bottom: 0.6rem;
+    color: #b7cce0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14rem;
+}
+
+.technicianBannerTitle.sapMTitle {
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.technicianBannerDescription.sapMText {
+    display: block;
+    color: #e1eaf2;
+    line-height: 1.6;
+}
+
+/* Banner button: white button, BLUE text + icon (same blue as headings) */
+.technicianBannerButton.sapMBtn .sapMBtnInner {
+    display: flex;
+    align-items: center;
+    min-height: 2.8rem;
+    padding: 0 1.4rem;
+    border: none !important;
+    border-radius: 0.55rem;
+    background: #ffffff !important;
+    box-shadow: none !important;
+}
+
+.technicianBannerButton.sapMBtn .sapMBtnInner .sapMBtnText,
+.technicianBannerButton.sapMBtn .sapMBtnInner .sapMBtnIcon,
+.technicianBannerButton.sapMBtn .sapMBtnInner .sapMBtnContent {
+    color: var(--tp-heading) !important;
+    font-weight: 700;
+}
+
+.technicianBannerButton.sapMBtn .sapMBtnInner .sapMBtnIcon {
+    margin-right: 0.5rem;
+}
+
+.technicianBannerButton.sapMBtn .sapMBtnInner:hover,
+.technicianBannerButton.sapMBtn .sapMBtnInner:active {
+    background: #e8f0f7 !important;
+}
+
+/* ---------- Section titles ---------- */
+.technicianSectionTitle.sapMTitle {
+    margin-bottom: 1rem;
+    color: var(--tp-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.technicianCardTitle.sapMTitle {
+    color: var(--tp-heading);
+    font-weight: 700;
+}
+
+/* ---------- KPI cards ---------- */
+.technicianKpiContainer {
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.technicianKpiCard {
+    flex: 1 1 12rem;
+    min-width: 11rem;
+    padding: 1.2rem 1.3rem;
+    box-sizing: border-box;
+    background: var(--tp-card);
+    border: 1px solid var(--tp-line);
+    border-top: 4px solid var(--kpi, var(--tp-blue));
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 6px rgba(20, 45, 70, 0.06);
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.technicianKpiCard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(20, 45, 70, 0.1);
+}
+
+.technicianKpiBlue {
+    --kpi: #075a9c;
+}
+
+.technicianKpiOrange {
+    --kpi: #c77700;
+}
+
+.technicianKpiGreen {
+    --kpi: #18864b;
+}
+
+.technicianKpiPurple {
+    --kpi: #7057a3;
+}
+
+.technicianKpiHeading .sapUiIcon {
+    margin-right: 0.6rem;
+}
+
+.technicianKpiLabel.sapMText {
+    color: var(--tp-text);
+    font-weight: 700;
+}
+
+.technicianKpiNumber.sapMObjectNumber {
+    display: block;
+    margin: 0.7rem 0 0.4rem;
+}
+
+.technicianKpiNumber .sapMObjectNumberText,
+.technicianKpiNumber .sapMObjectNumberStatus {
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.technicianKpiDescription.sapMText {
+    color: var(--tp-muted);
+    font-size: 0.8rem;
+}
+
+/* ---------- Work order card / filters / table ---------- */
+.technicianWorkOrdersSection {
+    padding: 1.3rem;
+    box-sizing: border-box;
+    background: var(--tp-card);
+    border: 1px solid var(--tp-line);
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 6px rgba(20, 45, 70, 0.05);
+}
+
+.technicianWorkOrderFilters {
+    width: 100%;
+    gap: 0.8rem;
+    margin: 1.3rem 0;
+}
+
+.technicianWorkOrdersTable {
+    width: 100%;
+}
+
+.technicianWorkOrdersTable .sapMListTblHeaderCell {
+    background: #f5f7fa;
+}
+
+.technicianWorkOrdersTable .sapMListTblHeaderCell .sapMText {
+    color: #43566a;
+    font-weight: 700;
+}
+
+.technicianWorkOrdersTable .sapMListTblCell {
+    vertical-align: middle;
+}
+
+.technicianWorkOrdersTable .sapMListTblRow:hover {
+    background: #f5f9fd;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 768px) {
+    .technicianSidebar {
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+        width: 16rem;
+        min-width: 16rem;
+        height: 100vh;
+        min-height: 100vh;
+        padding: 1.5rem 1rem;
+        box-sizing: border-box;
+        background: linear-gradient(180deg,
+                var(--tp-navy-800) 0%,
+                var(--tp-navy-900) 100%);
+        overflow: hidden;
+    }
+
+    .technicianSidebar>.sapMFlexItem:last-child {
+        margin-top: auto;
+    }
+
+    .technicianSidebarFooter {
+        flex-shrink: 0;
+        padding-top: 1rem;
+    }
+
+    .technicianSidebarFooter .sapMText {
+        display: block;
+        width: 100%;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        color: #8fb0cc;
+        font-size: 0.78rem;
+    }
+
+    .technicianDashboardContent {
+        flex: 1 1 auto;
+        min-width: 0;
+        height: 100vh;
+        padding: 1.8rem 2rem;
+        box-sizing: border-box;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .technicianWelcomeBanner {
+        padding: 1.4rem;
+    }
+
+    .technicianKpiCard {
+        flex-basis: 45%;
+    }
+}

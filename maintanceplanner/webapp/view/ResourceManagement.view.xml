@@ -1,0 +1,296 @@
+<mvc:View
+    controllerName="maintanceplanner.controller.ResourceManagement"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        id="resourceManagementPage"
+        title="Resource Management"
+        showNavButton="true"
+        navButtonPress=".onNavBack"
+    >
+        <content>
+            <IconTabBar
+                id="resourceManagementTabBar"
+                expandable="false"
+                selectedKey="technicians"
+            >
+                <items>
+                    <IconTabFilter
+                        id="techniciansTab"
+                        key="technicians"
+                        text="Technicians"
+                        icon="sap-icon://employee"
+                    >
+                        <VBox
+                            id="techniciansContent"
+                            class="sapUiSmallMargin"
+                        >
+                            <OverflowToolbar id="techniciansToolbar">
+                                <Title
+                                    id="techniciansTitle"
+                                    text="Technicians"
+                                    level="H3"
+                                />
+
+                                <ToolbarSpacer id="techniciansToolbarSpacer" />
+
+                                <Button
+                                    id="refreshTechniciansButton"
+                                    text="Refresh"
+                                    icon="sap-icon://refresh"
+                                    press=".onRefreshTechnicians"
+                                />
+
+                                <Button
+                                    id="createTechnicianButton"
+                                    text="Create Technician"
+                                    type="Emphasized"
+                                    icon="sap-icon://add"
+                                    press=".onCreateTechnician"
+                                />
+                            </OverflowToolbar>
+
+                            <Table
+                                id="techniciansTable"
+                                items="{/Technicians}"
+                                growing="true"
+                                growingScrollToLoad="true"
+                                noDataText="No technicians found"
+                            >
+                                <columns>
+                                    <Column id="technicianUserIdColumnn">
+                                        <Text
+                                            id="technicianUserIdHeader"
+                                            text="User ID"
+                                        />
+                                    </Column>
+
+                                    <Column id="technicianNameColumnn">
+                                        <Text
+                                            id="technicianNameHeader"
+                                            text="Name"
+                                        />
+                                    </Column>
+
+                                    <Column id="technicianEmailColumn">
+                                        <Text
+                                            id="technicianEmailHeader"
+                                            text="Email"
+                                        />
+                                    </Column>
+
+                                    <Column id="technicianSkillColumn">
+                                        <Text
+                                            id="technicianSkillHeader"
+                                            text="Skill"
+                                        />
+                                    </Column>
+
+                                    <Column id="technicianStatusColumn">
+                                        <Text
+                                            id="technicianStatusHeader"
+                                            text="Status"
+                                        />
+                                    </Column>
+
+                                    <Column
+                                        id="technicianActionsColumn"
+                                        hAlign="Center"
+                                        width="6rem"
+                                    >
+                                        <Text
+                                            id="technicianActionsHeader"
+                                            text="Actions"
+                                        />
+                                    </Column>
+                                </columns>
+
+                                <items>
+                                    <ColumnListItem id="technicianRow">
+                                        <cells>
+                                            <Text
+                                                id="technicianUserIdText"
+                                                text="{userId}"
+                                            />
+
+                                            <Text
+                                                id="technicianNameText"
+                                                text="{name}"
+                                            />
+
+                                            <Text
+                                                id="technicianEmailText"
+                                                text="{email}"
+                                            />
+
+                                            <Text
+                                                id="technicianSkillText"
+                                                text="{skill}"
+                                            />
+
+                                            <ObjectStatus
+                                                id="technicianStatus"
+                                                text="{= ${isActive} ? 'Active' : 'Inactive' }"
+                                                state="{= ${isActive} ? 'Success' : 'Error' }"
+                                            />
+
+                                            <Button
+                                                id="editTechnicianButton"
+                                                icon="sap-icon://edit"
+                                                type="Transparent"
+                                                tooltip="Edit Technician"
+                                                press=".onEditTechnician"
+                                            />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </VBox>
+                    </IconTabFilter>
+
+                    <IconTabFilter
+                        id="sparePartsTab"
+                        key="spareParts"
+                        text="Spare Parts"
+                        icon="sap-icon://product"
+                    >
+                        <VBox
+                            id="sparePartsContent"
+                            class="sapUiSmallMargin"
+                        >
+                            <OverflowToolbar id="sparePartsToolbar">
+                                <Title
+                                    id="sparePartsTitle"
+                                    text="Spare Parts"
+                                    level="H3"
+                                />
+
+                                <ToolbarSpacer id="sparePartsToolbarSpacer" />
+
+                                <Button
+                                    id="refreshSparePartsButton"
+                                    text="Refresh"
+                                    icon="sap-icon://refresh"
+                                    press=".onRefreshSpareParts"
+                                />
+
+                                <Button
+                                    id="createSparePartButton"
+                                    text="Create Spare Part"
+                                    type="Emphasized"
+                                    icon="sap-icon://add"
+                                    press=".onCreateSparePart"
+                                />
+                            </OverflowToolbar>
+
+                            <Table
+                                id="sparePartsTable"
+                                items="{/SpareParts}"
+                                growing="true"
+                                growingScrollToLoad="true"
+                                noDataText="No spare parts found"
+                            >
+                                <columns>
+                                    <Column id="sparePartNumberColumn">
+                                        <Text
+                                            id="sparePartNumberHeader"
+                                            text="Part Number"
+                                        />
+                                    </Column>
+
+                                    <Column id="sparePartNameColumn">
+                                        <Text
+                                            id="sparePartNameHeader"
+                                            text="Part Name"
+                                        />
+                                    </Column>
+
+                                    <Column id="sparePartUomColumn">
+                                        <Text
+                                            id="sparePartUomHeader"
+                                            text="Unit"
+                                        />
+                                    </Column>
+
+                                    <Column
+                                        id="sparePartCostColumn"
+                                        hAlign="End"
+                                    >
+                                        <Text
+                                            id="sparePartCostHeader"
+                                            text="Standard Cost"
+                                        />
+                                    </Column>
+
+                                    <Column
+                                        id="sparePartStockColumn"
+                                        hAlign="End"
+                                    >
+                                        <Text
+                                            id="sparePartStockHeader"
+                                            text="Stock Quantity"
+                                        />
+                                    </Column>
+
+                                    <Column
+                                        id="sparePartActionsColumn"
+                                        hAlign="Center"
+                                        width="6rem"
+                                    >
+                                        <Text
+                                            id="sparePartActionsHeader"
+                                            text="Actions"
+                                        />
+                                    </Column>
+                                </columns>
+
+                                <items>
+                                    <ColumnListItem id="sparePartRow">
+                                        <cells>
+                                            <Text
+                                                id="sparePartNumberText"
+                                                text="{partNumber}"
+                                            />
+
+                                            <Text
+                                                id="sparePartNameText"
+                                                text="{partName}"
+                                            />
+
+                                            <Text
+                                                id="sparePartUomText"
+                                                text="{unitOfMeasure}"
+                                            />
+
+                                            <ObjectNumber
+                                                id="sparePartCostText"
+                                                number="{standardCost}"
+                                                unit=""
+                                            />
+
+                                            <ObjectNumber
+                                                id="sparePartStockText"
+                                                number="{stockQuantity}"
+                                                unit="{unitOfMeasure}"
+                                            />
+
+                                            <Button
+                                                id="editSparePartButton"
+                                                icon="sap-icon://edit"
+                                                type="Transparent"
+                                                tooltip="Edit Spare Part"
+                                                press=".onEditSparePart"
+                                            />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </VBox>
+                    </IconTabFilter>
+                </items>
+            </IconTabBar>
+        </content>
+    </Page>
+</mvc:View>

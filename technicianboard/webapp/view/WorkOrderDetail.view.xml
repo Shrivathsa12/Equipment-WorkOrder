@@ -1,0 +1,342 @@
+<mvc:View
+    controllerName="technicianboard.controller.WorkOrderDetail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:f="sap.ui.layout.form"
+>
+    <uxap:ObjectPageLayout
+        id="workOrderObjectPage"
+        showTitleInHeaderContent="true"
+        showHeaderContent="true"
+        upperCaseAnchorBar="false"
+    >
+        <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle id="workOrderDynamicHeader">
+                <uxap:expandedHeading>
+                    <Title
+                        id="workOrderExpandedTitle"
+                        text="{orderNumber}"
+                        level="H1"
+                    />
+                </uxap:expandedHeading>
+
+                <uxap:snappedHeading>
+                    <Title
+                        id="workOrderSnappedTitle"
+                        text="{orderNumber}"
+                        level="H2"
+                    />
+                </uxap:snappedHeading>
+
+                <uxap:navigationActions>
+                    <Button
+                        id="backToWorkOrdersButton"
+                        text="Back"
+                        icon="sap-icon://nav-back"
+                        type="Transparent"
+                        press="onNavBack"
+                    />
+                </uxap:navigationActions>
+
+                <uxap:actions>
+                    <Button
+                        id="completeWorkOrderButton"
+                        text="Complete Work Order"
+                        icon="sap-icon://complete"
+                        type="Accept"
+                        press="onCompleteWorkOrder"
+                        visible="{path: 'status', targetType: 'any', formatter: '.formatter.isCompleteButtonVisible'}"
+                    />
+                </uxap:actions>
+            </uxap:ObjectPageDynamicHeaderTitle>
+        </uxap:headerTitle>
+
+        <uxap:headerContent>
+            <FlexBox
+                id="workOrderHeaderContent"
+                wrap="Wrap"
+                renderType="Div"
+                width="100%"
+            >
+                <VBox
+                    id="workOrderStatusBox"
+                    class="sapUiMediumMarginEnd sapUiSmallMarginBottom"
+                >
+                    <Label
+                        id="workOrderStatusLabel"
+                        text="Status"
+                    />
+                    <ObjectStatus
+                        id="workOrderdetailStatus"
+                        text="{status}"
+                        state="Information"
+                    />
+                </VBox>
+
+                <VBox
+                    id="workOrderPriorityBox"
+                    class="sapUiMediumMarginEnd sapUiSmallMarginBottom"
+                >
+                    <Label
+                        id="workOrderPriorityLabel"
+                        text="Priority"
+                    />
+                    <ObjectStatus
+                        id="workOrderPriority"
+                        text="{priority}"
+                        state="Warning"
+                    />
+                </VBox>
+
+                <VBox
+                    id="workOrderTypeBox"
+                    class="sapUiMediumMarginEnd sapUiSmallMarginBottom"
+                >
+                    <Label
+                        id="workOrderTypeLabel"
+                        text="Order Type"
+                    />
+                    <Text
+                        id="workOrderType"
+                        text="{orderType}"
+                    />
+                </VBox>
+
+                <VBox
+                    id="workOrderEquipmentBox"
+                    class="sapUiMediumMarginEnd sapUiSmallMarginBottom"
+                >
+                    <Label
+                        id="workOrderEquipmentLabel"
+                        text="Equipment"
+                    />
+                    <Text
+                        id="workOrderEquipment"
+                        text="{equipment/equipmentName}"
+                    />
+                </VBox>
+            </FlexBox>
+        </uxap:headerContent>
+
+        <uxap:sections>
+            <uxap:ObjectPageSection
+                id="workOrderGeneralSection"
+                title="General Information"
+            >
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection id="workOrderGeneralSubSection">
+                        <uxap:blocks>
+                            <f:SimpleForm
+                                id="workOrderGeneralForm"
+                                editable="false"
+                                layout="ResponsiveGridLayout"
+                                labelSpanXL="3"
+                                labelSpanL="3"
+                                labelSpanM="3"
+                                labelSpanS="12"
+                                adjustLabelSpan="false"
+                                emptySpanXL="1"
+                                emptySpanL="1"
+                                emptySpanM="1"
+                                emptySpanS="0"
+                                columnsXL="2"
+                                columnsL="2"
+                                columnsM="2"
+                                singleContainerFullSize="false"
+                            >
+                                <f:content>
+                                    <Label
+                                        id="workOrderTitleLabel"
+                                        text="Title"
+                                    />
+                                    <Text
+                                        id="workOrderTitle"
+                                        text="{title}"
+                                    />
+
+                                    <Label
+                                        id="workOrderDescriptionLabel"
+                                        text="Description"
+                                    />
+                                    <Text
+                                        id="workOrderDescription"
+                                        text="{description}"
+                                    />
+
+                                    <Label
+                                        id="workOrderEquipmentCodeLabel"
+                                        text="Equipment Code"
+                                    />
+                                    <Text
+                                        id="workOrderEquipmentCode"
+                                        text="{equipment/equipmentCode}"
+                                    />
+
+                                    <Label
+                                        id="workOrderPlannedStartLabel"
+                                        text="Planned Start Date"
+                                    />
+                                    <Text
+                                        id="workOrderPlannedStart"
+                                        text="{plannedStartDate}"
+                                    />
+
+                                    <Label
+                                        id="workOrderPlannedEndLabel"
+                                        text="Planned End Date"
+                                    />
+                                    <Text
+                                        id="workOrderPlannedEnd"
+                                        text="{plannedEndDate}"
+                                    />
+
+                                    <Label
+                                        id="workOrderPlannedHoursLabel"
+                                        text="Planned Hours"
+                                    />
+                                    <Text
+                                        id="workOrderPlannedHours"
+                                        text="{plannedHours}"
+                                    />
+                                </f:content>
+                            </f:SimpleForm>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <uxap:ObjectPageSection
+                id="workOrderOperationsSection"
+                title="Assigned Operations"
+            >
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection
+                        id="workOrderOperationsSubSection"
+                    >
+                        <uxap:blocks>
+                            <Table
+                                id="workOrderOperationsTable"
+                                width="100%"
+                                items="{operations}"
+                                noDataText="No operations available for this work order"
+                                growing="true"
+                                growingThreshold="20"
+                                fixedLayout="false"
+                                mode="None"
+                            >
+                                <columns>
+                                    <Column id="operationSequenceColumn">
+                                        <Text
+                                            id="operationSequenceColumnText"
+                                            text="Sequence"
+                                        />
+                                    </Column>
+
+                                    <Column id="operationNameColumn">
+                                        <Text
+                                            id="operationNameColumnText"
+                                            text="Operation"
+                                        />
+                                    </Column>
+
+                                    <Column
+                                        id="operationPlannedHoursColumn"
+                                        hAlign="End"
+                                    >
+                                        <Text
+                                            id="operationPlannedHoursColumnText"
+                                            text="Planned Hours"
+                                        />
+                                    </Column>
+
+                                    <Column
+                                        id="operationActualHoursColumn"
+                                        hAlign="End"
+                                    >
+                                        <Text
+                                            id="operationActualHoursColumnText"
+                                            text="Actual Hours"
+                                        />
+                                    </Column>
+
+                                    <Column id="operationMandatoryColumn">
+                                        <Text
+                                            id="operationMandatoryColumnText"
+                                            text="Mandatory"
+                                        />
+                                    </Column>
+
+                                    <Column id="operationStatusColumn">
+                                        <Text
+                                            id="operationStatusColumnText"
+                                            text="Status"
+                                        />
+                                    </Column>
+
+                                    <Column
+                                        id="operationActionColumn"
+                                        width="13rem"
+                                        hAlign="Center"
+                                    >
+                                        <Text
+                                            id="operationActionColumnText"
+                                            text="Action"
+                                        />
+                                    </Column>
+                                </columns>
+
+                                <items>
+                                    <ColumnListItem id="operationRow">
+                                        <cells>
+                                            <Text
+                                                id="operationSequence"
+                                                text="{sequenceNumber}"
+                                            />
+
+                                            <Text
+                                                id="operationName"
+                                                text="{operationName}"
+                                            />
+
+                                            <Text
+                                                id="operationPlannedHours"
+                                                text="{plannedHours}"
+                                            />
+
+                                            <Text
+                                                id="operationActualHours"
+                                                text="{actualHours}"
+                                            />
+
+                                            <ObjectStatus
+                                                id="operationMandatory"
+                                                text="{= ${isMandatory} ? 'Yes' : 'No' }"
+                                                state="{= ${isMandatory} ? 'Warning' : 'None' }"
+                                            />
+
+                                            <ObjectStatus
+                                                id="operationStatus"
+                                                text="{status}"
+                                                state="Information"
+                                            />
+
+                                            <Button
+                                                id="confirmOperationButton"
+                                                text="Confirm Operation"
+                                                icon="sap-icon://complete"
+                                                type="Emphasized"
+                                                press="onConfirmOperation"
+                                                visible="{path: 'status', targetType: 'any', formatter: '.formatter.isOperationActionVisible'}"
+                                            />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+        </uxap:sections>
+    </uxap:ObjectPageLayout>
+</mvc:View>

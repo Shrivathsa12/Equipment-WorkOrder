@@ -1,0 +1,934 @@
+<mvc:View
+    id="maintenanceRequestsView"
+    controllerName="maintanceplanner.controller.MaintenanceRequests"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    core:require="{
+        formatter: 'maintanceplanner/model/formatter'
+    }"
+>
+    <Page
+        id="maintenanceRequestsPage"
+        showHeader="false"
+        enableScrolling="true"
+    >
+        <content>
+            <HBox
+                id="maintenanceRequestsMainLayout"
+                class="plannerMainLayout"
+                fitContainer="true"
+            >
+                <!-- Sidebar -->
+                <VBox
+                    id="maintenanceRequestsSidebar"
+                    class="plannerSidebar"
+                >
+                    <VBox
+                        id="maintenanceRequestsBrand"
+                        class="plannerBrand"
+                    >
+                        <Title
+                            id="maintenanceRequestsBrandTitle"
+                            text="Equipment Maintenance"
+                            level="H3"
+                        />
+                        <Text
+                            id="maintenanceRequestsBrandSubtitle"
+                            text="Maintenance Planner"
+                        />
+                    </VBox>
+
+                    <VBox
+                        id="maintenanceRequestsNavigation"
+                        class="plannerNavigation"
+                    >
+                        <Button
+                            id="maintenanceRequestsDashboardNav"
+                            text="Dashboard"
+                            icon="sap-icon://home"
+                            type="Transparent"
+                            class="plannerNavButton"
+                            press=".onOpenDashboard"
+                        />
+
+                        <Button
+                            id="maintenanceRequestsListNav"
+                            text="Maintenance Requests"
+                            icon="sap-icon://request"
+                            type="Transparent"
+                            class="plannerNavButton plannerNavButtonSelected"
+                            press=".onOpenRequests"
+                        />
+
+                        <Button
+                            id="maintenanceRequestsWorkOrdersNav"
+                            text="Work Orders"
+                            icon="sap-icon://wrench"
+                            type="Transparent"
+                            class="plannerNavButton"
+                            press=".onOpenWorkOrders"
+                        />
+                        <Button
+                            id="maintenanceRequestsAssessRowButton"
+                            text="Assess"
+                            icon="sap-icon://inspection"
+                            type="Emphasized"
+                            visible="{= ${requests>status} === 'Submitted' || ${requests>status} === 'UnderReview' }"
+                            press=".onStartReview"
+                        />
+                    </VBox>
+                </VBox>
+
+                <!-- Main Content -->
+                <VBox
+                    id="maintenanceRequestsContent"
+                    class="plannerContent"
+                >
+                    <!-- Header -->
+                    <OverflowToolbar
+                        id="maintenanceRequestsHeader"
+                        class="plannerHeader"
+                    >
+                        <VBox>
+                            <Title
+                                id="maintenanceRequestsTitle"
+                                text="Maintenance Requests"
+                                level="H2"
+                                class="plannerPageTitle"
+                            />
+                        </VBox>
+
+                        <ToolbarSpacer id="maintenanceRequestsHeaderSpacer" />
+
+                        <Button
+                            id="maintenanceRequestsRefreshButton"
+                            text="Refresh"
+                            icon="sap-icon://refresh"
+                            type="Transparent"
+                            press=".onRefresh"
+                        />
+                    </OverflowToolbar>
+
+                    <!-- Request Table -->
+                    <VBox
+                        id="maintenanceRequestsTableSection"
+                        class="plannerTableSection"
+                    >
+                        <!-- Table Actions and Filters -->
+                        <OverflowToolbar
+                            id="maintenanceRequestsActionToolbar"
+                            class="plannerFilterToolbar"
+                        >
+                            <SearchField
+                                id="maintenanceRequestsSearchField"
+                                width="14rem"
+                                placeholder="Search request or equipment"
+                                liveChange=".onSearch"
+                                search=".onSearch"
+                            />
+
+                            <Select
+                                id="maintenanceRequestsStatusFilter"
+                                width="9rem"
+                                selectedKey="All"
+                                change=".onFilterChange"
+                            >
+                                <core:Item
+                                    id="maintenanceRequestsStatusAll"
+                                    key="All"
+                                    text="All Statuses"
+                                />
+                                <core:Item
+                                    id="maintenanceRequestsStatusSubmitted"
+                                    key="Submitted"
+                                    text="Submitted"
+                                />
+                                <core:Item
+                                    id="maintenanceRequestsStatusReview"
+                                    key="UnderReview"
+                                    text="Under Review"
+                                />
+                                <core:Item
+                                    id="maintenanceRequestsStatusConverted"
+                                    key="Converted"
+                                    text="Converted"
+                                />
+                                <core:Item
+                                    id="maintenanceRequestsStatusRejected"
+                                    key="Rejected"
+                                    text="Rejected"
+                                />
+                            </Select>
+
+                            <Select
+                                id="maintenanceRequestsPriorityFilter"
+                                width="9rem"
+                                selectedKey="All"
+                                change=".onFilterChange"
+                            >
+                                <core:Item
+                                    id="maintenanceRequestsPriorityAll"
+                                    key="All"
+                                    text="All Priorities"
+                                />
+                                <core:Item
+                                    id="maintenanceRequestsPriorityCritical"
+                                    key="Critical"
+                                    text="Critical"
+                                />
+                                <core:Item
+                                    id="maintenanceRequestsPriorityHigh"
+                                    key="High"
+                                    text="High"
+                                />
+                                <core:Item
+                                    id="maintenanceRequestsPriorityMedium"
+                                    key="Medium"
+                                    text="Medium"
+                                />
+                                <core:Item
+                                    id="maintenanceRequestsPriorityLow"
+                                    key="Low"
+                                    text="Low"
+                                />
+                            </Select>
+
+                            <Button
+                                id="maintenanceRequestsClearFiltersButton"
+                                text="Clear Filters"
+                                icon="sap-icon://clear-filter"
+                                type="Transparent"
+                                press=".onClearFilters"
+                            />
+
+                            <ToolbarSpacer
+                                id="maintenanceRequestsActionSpacer"
+                            />
+
+                            <Button
+                                id="maintenanceRequestsBulkConvertButton"
+                                text="Convert to Work Order"
+                                icon="sap-icon://add"
+                                type="Emphasized"
+                                enabled="{= ${requests>/selectedCount} > 0 }"
+                                press=".onBulkConvert"
+                            />
+
+                            <Button
+                                id="maintenanceRequestsBulkRejectButton"
+                                text="Reject"
+                                icon="sap-icon://decline"
+                                type="Reject"
+                                enabled="{= ${requests>/selectedCount} > 0 }"
+                                press=".onBulkReject"
+                            />
+                        </OverflowToolbar>
+
+                        <!-- Requests Table -->
+                        <Table
+                            id="maintenanceRequestsTable"
+                            items="{requests>/items}"
+                            growing="true"
+                            growingThreshold="20"
+                            growingScrollToLoad="true"
+                            noDataText="No maintenance requests found"
+                            mode="SingleSelectLeft"
+                            selectionChange=".onRequestSelectionChange"
+                            class="plannerRequestsTable"
+                        >
+                            <columns>
+                                <Column
+                                    id="maintenanceRequestsNumberColumn"
+                                    width="9rem"
+                                >
+                                    <Text
+                                        id="maintenanceRequestsNumberColumnText"
+                                        text="Request Number"
+                                    />
+                                </Column>
+
+                                <Column
+                                    id="maintenanceRequestsEquipmentColumn"
+                                    width="9rem"
+                                >
+                                    <Text
+                                        id="maintenanceRequestsEquipmentColumnText"
+                                        text="Equipment"
+                                    />
+                                </Column>
+
+                                <Column
+                                    id="maintenanceRequestsIssueColumn"
+                                    width="13rem"
+                                >
+                                    <Text
+                                        id="maintenanceRequestsIssueColumnText"
+                                        text="Reported Issue"
+                                    />
+                                </Column>
+
+                                <Column
+                                    id="maintenanceRequestsPriorityColumn"
+                                    width="7rem"
+                                >
+                                    <Text
+                                        id="maintenanceRequestsPriorityColumnText"
+                                        text="Priority"
+                                    />
+                                </Column>
+
+                                <Column
+                                    id="maintenanceRequestsStatusColumn"
+                                    width="8rem"
+                                >
+                                    <Text
+                                        id="maintenanceRequestsStatusColumnText"
+                                        text="Status"
+                                    />
+                                </Column>
+
+                                <Column
+                                    id="maintenanceRequestsReportedByColumn"
+                                    width="12rem"
+                                >
+                                    <Text
+                                        id="maintenanceRequestsReportedByColumnText"
+                                        text="Reported By"
+                                    />
+                                </Column>
+
+                                <Column
+                                    id="maintenanceRequestsReportedOnColumn"
+                                    width="11rem"
+                                >
+                                    <Text
+                                        id="maintenanceRequestsReportedOnColumnText"
+                                        text="Reported On"
+                                    />
+                                </Column>
+
+                                <Column
+                                    id="maintenanceRequestsActionsColumn"
+                                    width="9rem"
+                                    hAlign="Center"
+                                >
+                                    <Text
+                                        id="maintenanceRequestsActionsColumnText"
+                                        text="Actions"
+                                    />
+                                </Column>
+                            </columns>
+
+                            <items>
+                                <ColumnListItem
+                                    id="maintenanceRequestsRow"
+                                    vAlign="Middle"
+                                >
+                                    <cells>
+                                        <ObjectIdentifier
+                                            id="maintenanceRequestsNumber"
+                                            title="{requests>requestNumber}"
+                                        />
+
+                                        <VBox
+                                            id="maintenanceRequestsEquipmentCell"
+                                        >
+                                            <Text
+                                                id="maintenanceRequestsEquipmentCode"
+                                                text="{requests>equipmentCode}"
+                                                class="plannerTablePrimaryText"
+                                            />
+                                            <Text
+                                                id="maintenanceRequestsEquipmentName"
+                                                text="{requests>equipmentName}"
+                                                class="plannerTableSecondaryText"
+                                            />
+                                        </VBox>
+
+                                        <Text
+                                            id="maintenanceRequestsSymptom"
+                                            text="{requests>symptom}"
+                                            maxLines="2"
+                                        />
+
+                                        <ObjectStatus
+                                            id="maintenanceRequestsPriority"
+                                            text="{requests>priority}"
+                                            state="{
+                                                path: 'requests>priority',
+                                                formatter: 'formatter.priorityState'
+                                            }"
+                                        />
+
+                                        <ObjectStatus
+                                            id="maintenanceRequestsStatus"
+                                            text="{
+                                                path: 'requests>status',
+                                                formatter: 'formatter.requestStatusText'
+                                            }"
+                                            state="{
+                                                path: 'requests>status',
+                                                formatter: 'formatter.requestStatusState'
+                                            }"
+                                        />
+
+                                        <Text
+                                            id="maintenanceRequestsReportedBy"
+                                            text="{requests>reportedBy}"
+                                        />
+
+                                        <Text
+                                            id="maintenanceRequestsReportedAt"
+                                            text="{
+                                                path: 'requests>reportedAt',
+                                                formatter: 'formatter.formatDate'
+                                            }"
+                                        />
+
+                                        <!-- Row Action -->
+                                        <HBox
+                                            id="maintenanceRequestsActionsCell"
+                                            justifyContent="Center"
+                                            alignItems="Center"
+                                            class="plannerRowActions"
+                                        >
+                                            <Button
+                                                id="maintenanceRequestsReviewButton"
+                                                text="Start Review"
+                                                icon="sap-icon://inspection"
+                                                type="Default"
+                                                visible="{= ${requests>status} === 'Submitted' }"
+                                                press=".onStartReview"
+                                            />
+                                        </HBox>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </VBox>
+                </VBox>
+            </HBox>
+        </content>
+    </Page>
+
+    <!-- Request Information Dialog -->
+    <Dialog
+        id="maintenanceRequestInfoDialog"
+        title="{requestInfo>/dialogTitle}"
+        contentWidth="48rem"
+        contentHeight="auto"
+        resizable="true"
+        draggable="true"
+    >
+        <content>
+            <VBox
+                id="maintenanceRequestInfoContent"
+                class="plannerDialogContent"
+            >
+                <Text
+                    id="maintenanceRequestInfoSelectedCount"
+                    text="{requestInfo>/selectionText}"
+                    class="plannerTableSecondaryText"
+                />
+
+                <List
+                    id="maintenanceRequestInfoItems"
+                    items="{requestInfo>/items}"
+                    showSeparators="Inner"
+                    noDataText="No requests selected"
+                >
+                    <CustomListItem id="maintenanceRequestInfoItem">
+                        <VBox
+                            id="maintenanceRequestInfoItemContent"
+                            class="plannerDialogContent"
+                        >
+                            <ObjectHeader
+                                id="maintenanceRequestInfoHeader"
+                                title="{requestInfo>requestNumber}"
+                                intro="{requestInfo>equipmentCode}"
+                            >
+                                <statuses>
+                                    <ObjectStatus
+                                        id="maintenanceRequestInfoStatus"
+                                        text="{
+                                            path: 'requestInfo>status',
+                                            formatter: 'formatter.requestStatusText'
+                                        }"
+                                        state="{
+                                            path: 'requestInfo>status',
+                                            formatter: 'formatter.requestStatusState'
+                                        }"
+                                    />
+
+                                    <ObjectStatus
+                                        id="maintenanceRequestInfoPriority"
+                                        text="{requestInfo>priority}"
+                                        state="{
+                                            path: 'requestInfo>priority',
+                                            formatter: 'formatter.priorityState'
+                                        }"
+                                    />
+                                </statuses>
+                            </ObjectHeader>
+
+                            <f:SimpleForm
+                                id="maintenanceRequestInfoForm"
+                                editable="false"
+                                layout="ResponsiveGridLayout"
+                                labelSpanXL="4"
+                                labelSpanL="4"
+                                labelSpanM="4"
+                                labelSpanS="12"
+                                columnsXL="2"
+                                columnsL="2"
+                                columnsM="2"
+                            >
+                                <Label
+                                    id="maintenanceRequestInfoEquipmentLabel"
+                                    text="Equipment"
+                                />
+                                <Text
+                                    id="maintenanceRequestInfoEquipment"
+                                    text="{requestInfo>equipmentName}"
+                                />
+
+                                <Label
+                                    id="maintenanceRequestInfoCategoryLabel"
+                                    text="Category"
+                                />
+                                <Text
+                                    id="maintenanceRequestInfoCategory"
+                                    text="{requestInfo>category}"
+                                />
+
+                                <Label
+                                    id="maintenanceRequestInfoReportedByLabel"
+                                    text="Reported By"
+                                />
+                                <Text
+                                    id="maintenanceRequestInfoReportedBy"
+                                    text="{requestInfo>reportedBy}"
+                                />
+
+                                <Label
+                                    id="maintenanceRequestInfoReportedAtLabel"
+                                    text="Reported On"
+                                />
+                                <Text
+                                    id="maintenanceRequestInfoReportedAt"
+                                    text="{
+                                        path: 'requestInfo>reportedAt',
+                                        formatter: 'formatter.formatDate'
+                                    }"
+                                />
+
+                                <Label
+                                    id="maintenanceRequestInfoSafetyLabel"
+                                    text="Safety Impact"
+                                />
+                                <Text
+                                    id="maintenanceRequestInfoSafety"
+                                    text="{requestInfo>safetyImpact}"
+                                />
+
+                                <Label
+                                    id="maintenanceRequestInfoProductionLabel"
+                                    text="Production Impact"
+                                />
+                                <Text
+                                    id="maintenanceRequestInfoProduction"
+                                    text="{requestInfo>productionImpact}"
+                                />
+                            </f:SimpleForm>
+
+                            <Title
+                                id="maintenanceRequestInfoIssueTitle"
+                                text="Reported Issue"
+                                level="H5"
+                            />
+
+                            <Text
+                                id="maintenanceRequestInfoSymptom"
+                                text="{requestInfo>symptom}"
+                                wrapping="true"
+                            />
+
+                            <Text
+                                id="maintenanceRequestInfoDescription"
+                                text="{requestInfo>description}"
+                                wrapping="true"
+                            />
+
+                            <Title
+                                id="maintenanceRequestInfoDocumentsTitle"
+                                text="Documents and Photos"
+                                level="H5"
+                            />
+
+                            <List
+                                id="maintenanceRequestInfoDocuments"
+                                items="{requestInfo>documents}"
+                                noDataText="No documents attached"
+                                showSeparators="Inner"
+                            >
+                                <CustomListItem
+                                    id="maintenanceRequestInfoDocumentItem"
+                                >
+                                    <VBox
+                                        id="maintenanceRequestInfoDocumentContent"
+                                        class="plannerDialogContent"
+                                    >
+                                        <HBox
+                                            id="maintenanceRequestInfoDocumentHeader"
+                                            alignItems="Center"
+                                        >
+                                            <core:Icon
+                                                id="maintenanceRequestInfoDocumentIcon"
+                                                src="sap-icon://attachment"
+                                                size="1.2rem"
+                                            />
+
+                                            <VBox
+                                                id="maintenanceRequestInfoDocumentDetails"
+                                            >
+                                                <Text
+                                                    id="maintenanceRequestInfoDocumentName"
+                                                    text="{requestInfo>fileName}"
+                                                    class="plannerTablePrimaryText"
+                                                />
+
+                                                <Text
+                                                    id="maintenanceRequestInfoDocumentType"
+                                                    text="{requestInfo>documentType}"
+                                                    class="plannerTableSecondaryText"
+                                                />
+                                            </VBox>
+
+                                            <ToolbarSpacer
+                                                id="maintenanceRequestInfoDocumentSpacer"
+                                            />
+
+                                            <Text
+                                                id="maintenanceRequestInfoDocumentMimeType"
+                                                text="{requestInfo>mimeType}"
+                                                class="plannerTableSecondaryText"
+                                            />
+                                        </HBox>
+
+                                        <Image
+                                            id="maintenanceRequestInfoDocumentImage"
+                                            src="{requestInfo>contentUrl}"
+                                            visible="{requestInfo>isImage}"
+                                            width="100%"
+                                            height="auto"
+                                            densityAware="false"
+                                            decorative="false"
+                                            class="plannerDocumentImage"
+                                        />
+                                    </VBox>
+                                </CustomListItem>
+                            </List>
+                        </VBox>
+                    </CustomListItem>
+                </List>
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button
+                id="maintenanceRequestInfoCloseButton"
+                text="Cancel"
+                press=".onCloseRequestDialog"
+            />
+        </beginButton>
+
+        <endButton>
+            <Button
+                id="maintenanceRequestInfoActionButton"
+                text="{requestInfo>/actionButtonText}"
+                type="Emphasized"
+                visible="{= !!${requestInfo>/pendingAction} }"
+                press=".onConfirmRequestAction"
+            />
+        </endButton>
+    </Dialog>
+
+    <!-- Convert to Work Order Dialog (alignment fixed: replace the existing dialog block with this one) -->
+    <!-- Convert to Work Order Dialog (alignment fixed: replace the existing dialog block with this one) -->
+    <Dialog
+        id="maintenanceRequestConvertDialog"
+        title="Convert Request to Work Order"
+        contentWidth="54rem"
+        contentHeight="34rem"
+        resizable="true"
+        draggable="true"
+        verticalScrolling="true"
+        horizontalScrolling="false"
+    >
+        <content>
+            <VBox
+                id="maintenanceRequestConvertContent"
+                class="sapUiSmallMarginBeginEnd sapUiSmallMarginTop sapUiSmallMarginBottom"
+            >
+                <!-- Request Information -->
+                <ObjectIdentifier
+                    id="maintenanceRequestConvertRequestNumber"
+                    title="{convert>/requestNumber}"
+                    text="{convert>/symptom}"
+                    class="sapUiSmallMarginBottom"
+                />
+
+                <!-- Work Order Details -->
+                <f:SimpleForm
+                    id="maintenanceRequestConvertForm"
+                    editable="true"
+                    layout="ResponsiveGridLayout"
+                    labelSpanXL="3"
+                    labelSpanL="3"
+                    labelSpanM="3"
+                    labelSpanS="12"
+                    emptySpanXL="0"
+                    emptySpanL="0"
+                    emptySpanM="0"
+                    emptySpanS="0"
+                    columnsXL="1"
+                    columnsL="1"
+                    columnsM="1"
+                    columnsS="1"
+                    adjustLabelSpan="false"
+                    singleContainerFullSize="true"
+                >
+                    <Label
+                        id="maintenanceRequestConvertCategoryLabel"
+                        text="Category"
+                    />
+                    <Text
+                        id="maintenanceRequestConvertCategoryText"
+                        text="{convert>/category}"
+                    />
+
+                    <Label
+                        id="maintenanceRequestConvertOrderTypeLabel"
+                        text="Work Order Type"
+                        required="true"
+                    />
+                    <Select
+                        id="maintenanceRequestConvertOrderType"
+                        selectedKey="{convert>/orderType}"
+                        width="100%"
+                    >
+                        <core:Item
+                            id="maintenanceRequestConvertTypeBreakdown"
+                            key="Breakdown"
+                            text="Breakdown"
+                        />
+                        <core:Item
+                            id="maintenanceRequestConvertTypeCorrective"
+                            key="Corrective"
+                            text="Corrective"
+                        />
+                        <core:Item
+                            id="maintenanceRequestConvertTypePreventive"
+                            key="Preventive"
+                            text="Preventive"
+                        />
+                    </Select>
+
+                    <Label
+                        id="maintenanceRequestConvertStartLabel"
+                        text="Planned Start"
+                        required="true"
+                    />
+                    <DateTimePicker
+                        id="maintenanceRequestConvertStart"
+                        dateValue="{convert>/plannedStartDate}"
+                        displayFormat="dd MMM yyyy, HH:mm"
+                        valueFormat="yyyy-MM-dd'T'HH:mm:ss"
+                        width="100%"
+                    />
+
+                    <Label
+                        id="maintenanceRequestConvertEndLabel"
+                        text="Planned End"
+                        required="true"
+                    />
+                    <DateTimePicker
+                        id="maintenanceRequestConvertEnd"
+                        dateValue="{convert>/plannedEndDate}"
+                        displayFormat="dd MMM yyyy, HH:mm"
+                        valueFormat="yyyy-MM-dd'T'HH:mm:ss"
+                        width="100%"
+                    />
+
+                    <Label
+                        id="maintenanceRequestConvertEstimatedCostLabel"
+                        text="Estimated Cost (₹)"
+                        required="true"
+                    />
+                    <Input
+                        id="maintenanceRequestConvertEstimatedCost"
+                        value="{convert>/estimatedCost}"
+                        type="Number"
+                        placeholder="Enter estimated maintenance cost"
+                        width="100%"
+                    />
+                </f:SimpleForm>
+
+                <!-- Work Order Operations Section -->
+                <VBox
+                    id="maintenanceRequestOperationsSection"
+                    class="sapUiMediumMarginTop"
+                >
+                    <!-- Section Header -->
+                    <HBox
+                        id="maintenanceRequestOperationsHeader"
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                    >
+                        <VBox id="maintenanceRequestOperationsTitleContainer">
+                            <Title
+                                id="maintenanceRequestOperationsTitle"
+                                text="Work Order Operations"
+                                level="H4"
+                            />
+                            <Text
+                                id="maintenanceRequestOperationsDescription"
+                                text="Define the maintenance tasks for the technician."
+                                wrapping="true"
+                            />
+                        </VBox>
+
+                        <Button
+                            id="maintenanceRequestAddOperationButton"
+                            text="Add Operation"
+                            icon="sap-icon://add"
+                            type="Emphasized"
+                            press=".onAddOperation"
+                        />
+                    </HBox>
+
+                    <!-- Dynamic Operations -->
+                    <List
+                        id="maintenanceRequestOperationsList"
+                        items="{
+                            path: 'convert>/operations',
+                            templateShareable: false
+                        }"
+                        showSeparators="Inner"
+                        class="sapUiSmallMarginTop"
+                    >
+                        <CustomListItem id="maintenanceRequestOperationItem">
+                            <VBox
+                                id="maintenanceRequestOperationContent"
+                                class="sapUiSmallMarginTop sapUiSmallMarginBottom"
+                            >
+                                <!-- Operation Header with Delete Button -->
+                                <HBox
+                                    id="maintenanceRequestOperationHeader"
+                                    alignItems="Center"
+                                    justifyContent="SpaceBetween"
+                                >
+                                    <Title
+                                        id="maintenanceRequestOperationSequence"
+                                        text="{= 'Operation ' + ${convert>sequence} }"
+                                        level="H5"
+                                    />
+
+                                    <Button
+                                        id="maintenanceRequestRemoveOperationButton"
+                                        icon="sap-icon://delete"
+                                        type="Transparent"
+                                        tooltip="Delete Operation"
+                                        press=".onRemoveOperation"
+                                    />
+                                </HBox>
+
+                                <!-- Operation fields (same grid as the top form so labels/inputs line up) -->
+                                <f:SimpleForm
+                                    id="maintenanceRequestOperationForm"
+                                    editable="true"
+                                    layout="ResponsiveGridLayout"
+                                    labelSpanXL="3"
+                                    labelSpanL="3"
+                                    labelSpanM="3"
+                                    labelSpanS="12"
+                                    emptySpanXL="0"
+                                    emptySpanL="0"
+                                    emptySpanM="0"
+                                    emptySpanS="0"
+                                    columnsXL="1"
+                                    columnsL="1"
+                                    columnsM="1"
+                                    columnsS="1"
+                                    adjustLabelSpan="false"
+                                    singleContainerFullSize="true"
+                                >
+                                    <Label
+                                        id="maintenanceRequestOperationNameLabel"
+                                        text="Task Description"
+                                        required="true"
+                                    />
+                                    <Input
+                                        id="maintenanceRequestOperationName"
+                                        value="{convert>operationName}"
+                                        placeholder="e.g. Inspect the motor"
+                                        width="100%"
+                                    />
+
+                                    <Label
+                                        id="maintenanceRequestOperationHoursLabel"
+                                        text="Planned Hours"
+                                        required="true"
+                                    />
+                                    <Input
+                                        id="maintenanceRequestOperationHours"
+                                        value="{convert>plannedHours}"
+                                        type="Number"
+                                        placeholder="Enter planned hours"
+                                        width="100%"
+                                        change=".onOperationHoursChange"
+                                    />
+                                </f:SimpleForm>
+                            </VBox>
+                        </CustomListItem>
+                    </List>
+
+                    <!-- Total Planned Hours -->
+                    <HBox
+                        id="maintenanceRequestTotalHoursContainer"
+                        alignItems="Center"
+                        justifyContent="End"
+                        class="sapUiSmallMarginTop"
+                    >
+                        <ObjectNumber
+                            id="maintenanceRequestTotalHours"
+                            number="{convert>/totalPlannedHours}"
+                            unit="Total Planned Hours"
+                            emphasized="true"
+                        />
+                    </HBox>
+                </VBox>
+            </VBox>
+        </content>
+
+        <!-- Footer -->
+        <beginButton>
+            <Button
+                id="maintenanceRequestConvertSubmitButton"
+                text="Create Work Order"
+                type="Emphasized"
+                press=".onConvertToWorkOrder"
+            />
+        </beginButton>
+
+        <endButton>
+            <Button
+                id="maintenanceRequestConvertCancelButton"
+                text="Cancel"
+                press=".onCloseConvertDialog"
+            />
+        </endButton>
+    </Dialog>
+</mvc:View>

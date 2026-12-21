@@ -1,0 +1,248 @@
+<mvc:View
+    controllerName="technicianboard.controller.SparePartConsumption"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        id="sparePartConsumptionPage"
+        title="Spare Part Consumption"
+        showNavButton="true"
+        navButtonPress="onNavBack"
+    >
+        <content>
+            <VBox
+                id="sparePartConsumptionContent"
+                class="sapUiMediumMargin"
+                width="100%"
+            >
+                <Title
+                    id="consumptionFormTitle"
+                    text="Record Spare Part Usage"
+                    level="H2"
+                />
+
+                <Label
+                    id="consumptionTechnicianLabel"
+                    text="Technician"
+                />
+
+                <Input
+                    id="consumptionTechnicianInput"
+                    value="{consumption>/technicianName}"
+                    editable="false"
+                    width="100%"
+                />
+
+                <Label
+                    id="consumptionWorkOrderLabel"
+                    text="Work Order"
+                    required="true"
+                    class="sapUiSmallMarginTop"
+                />
+
+                <Select
+                    id="consumptionWorkOrderSelect"
+                    width="100%"
+                    forceSelection="false"
+                    items="{consumption>/workOrders}"
+                    selectedKey="{consumption>/selectedWorkOrder}"
+                    change="onWorkOrderChange"
+                >
+                    <core:Item
+                        id="consumptionWorkOrderItem"
+                        key="{consumption>ID}"
+                        text="{consumption>orderNumber} - {consumption>title}"
+                    />
+                </Select>
+
+                <Label
+                    id="consumptionOperationLabel"
+                    text="Operation"
+                    required="true"
+                    class="sapUiSmallMarginTop"
+                />
+
+                <Select
+                    id="consumptionOperationSelect"
+                    width="100%"
+                    forceSelection="false"
+                    items="{consumption>/operations}"
+                    selectedKey="{consumption>/selectedOperation}"
+                >
+                    <core:Item
+                        id="consumptionOperationItem"
+                        key="{consumption>ID}"
+                        text="{consumption>sequenceNumber} - {consumption>operationName}"
+                    />
+                </Select>
+
+                <Label
+                    id="consumptionSparePartLabel"
+                    text="Spare Part"
+                    required="true"
+                    class="sapUiSmallMarginTop"
+                />
+
+                <Select
+                    id="consumptionSparePartSelect"
+                    width="100%"
+                    forceSelection="false"
+                    items="{consumption>/spareParts}"
+                    selectedKey="{consumption>/selectedSparePart}"
+                    change="onSparePartChange"
+                >
+                    <core:Item
+                        id="consumptionSparePartItem"
+                        key="{consumption>ID}"
+                        text="{consumption>partNumber} - {consumption>partName}"
+                    />
+                </Select>
+
+                <Label
+                    id="consumptionStockLabel"
+                    text="Available Stock"
+                    class="sapUiSmallMarginTop"
+                />
+
+                <Input
+                    id="consumptionStockInput"
+                    value="{consumption>/availableStock}"
+                    editable="false"
+                    width="100%"
+                />
+
+                <Label
+                    id="consumptionQuantityLabel"
+                    text="Quantity to Consume"
+                    required="true"
+                    class="sapUiSmallMarginTop"
+                />
+
+                <Input
+                    id="consumptionQuantityInput"
+                    type="Number"
+                    value="{consumption>/quantity}"
+                    placeholder="Enter quantity"
+                    width="100%"
+                />
+
+                <Button
+                    id="consumeSparePartButton"
+                    text="Consume Spare Part"
+                    type="Emphasized"
+                    icon="sap-icon://cart"
+                    press="onConsumePart"
+                    class="sapUiMediumMarginTop"
+                />
+
+                <Title
+                    id="consumptionHistoryTitle"
+                    text="Consumption History"
+                    level="H2"
+                    class="sapUiLargeMarginTop"
+                />
+
+                <Table
+                    id="consumptionHistoryTable"
+                    items="{consumption>/history}"
+                    growing="true"
+                    growingScrollToLoad="true"
+                    fixedLayout="true"
+                    width="100%"
+                >
+                    <columns>
+                        <Column
+                            id="historyWorkOrderColumn"
+                            width="18%"
+                        >
+                            <Text
+                                id="historyWorkOrderHeader"
+                                text="Work Order"
+                                wrapping="true"
+                            />
+                        </Column>
+
+                        <Column
+                            id="historyPartColumn"
+                            width="17%"
+                        >
+                            <Text
+                                id="historyPartHeader"
+                                text="Spare Part"
+                                wrapping="true"
+                            />
+                        </Column>
+
+                        <Column
+                            id="historyOperationColumn"
+                            width="35%"
+                        >
+                            <Text
+                                id="historyOperationHeader"
+                                text="Operation"
+                                wrapping="true"
+                            />
+                        </Column>
+
+                        <Column
+                            id="historyQuantityColumn"
+                            width="12%"
+                            hAlign="Center"
+                        >
+                            <Text
+                                id="historyQuantityHeader"
+                                text="Quantity"
+                                wrapping="true"
+                            />
+                        </Column>
+
+                        <Column
+                            id="historyCostColumn"
+                            width="18%"
+                            hAlign="Center"
+                        >
+                            <Text
+                                id="historyCostHeader"
+                                text="Total Cost"
+                                wrapping="true"
+                            />
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem id="consumptionHistoryRow">
+                            <cells>
+                                <Text
+                                    id="historyWorkOrderValue"
+                                    text="{consumption>workOrder/orderNumber}"
+                                    wrapping="true"
+                                />
+                                <Text
+                                    id="historyPartValue"
+                                    text="{consumption>sparePart/partNumber}"
+                                    wrapping="true"
+                                />
+                                <Text
+                                    id="historyOperationValue"
+                                    text="{consumption>operation/operationName}"
+                                    wrapping="true"
+                                />
+                                <Text
+                                    id="historyQuantityValue"
+                                    text="{consumption>quantity}"
+                                    textAlign="Center"
+                                />
+                                <Text
+                                    id="historyCostValue"
+                                    text="{consumption>totalCost}"
+                                    textAlign="Center"
+                                />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

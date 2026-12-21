@@ -1,0 +1,107 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        id="locationManagementDialog"
+        title="Manage Equipment Locations"
+        contentWidth="55rem"
+        contentHeight="32rem"
+        draggable="true"
+        resizable="true"
+    >
+        <content>
+            <VBox
+                id="locationManagementContent"
+                class="sapUiSmallMargin"
+                width="100%"
+            >
+                <OverflowToolbar id="locationToolbar">
+                    <Title
+                        id="locationTableTitle"
+                        text="Equipment Locations"
+                        level="H3"
+                    />
+
+                    <ToolbarSpacer id="locationToolbarSpacer" />
+
+                    <Button
+                        id="createLocationButton"
+                        text="Create Location"
+                        icon="sap-icon://add"
+                        type="Emphasized"
+                        press=".onCreateLocation"
+                    />
+                </OverflowToolbar>
+
+                <Table
+                    id="locationsTable"
+                    width="100%"
+                    items="{locations>/items}"
+                    growing="true"
+                    growingScrollToLoad="true"
+                    noDataText="No equipment locations available"
+                >
+                    <columns>
+                        <Column
+                            id="locationCodeColumn"
+                            width="10rem"
+                        >
+                            <Text text="Location Code" />
+                        </Column>
+
+                        <Column id="locationNameColumn">
+                            <Text text="Location Name" />
+                        </Column>
+
+                        <Column id="parentLocationColumn">
+                            <Text text="Parent Location" />
+                        </Column>
+
+                        <Column
+                            id="locationActionsColumn"
+                            width="5rem"
+                            hAlign="Center"
+                        >
+                            <Text text="Actions" />
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem
+                            id="locationRow"
+                            vAlign="Middle"
+                        >
+                            <cells>
+                                <Text text="{locations>locationCode}" />
+
+                                <Text text="{locations>locationName}" />
+
+                                <Text
+                                    text="{locations>parentLocation/locationName}"
+                                    wrapping="false"
+                                />
+
+                                <Button
+                                    id="editLocationButton"
+                                    icon="sap-icon://edit"
+                                    type="Transparent"
+                                    tooltip="Edit Location"
+                                    press=".onEditLocation"
+                                />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+
+        <endButton>
+            <Button
+                id="locationManagementCloseButton"
+                text="Close"
+                press=".onCloseLocationManagement"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

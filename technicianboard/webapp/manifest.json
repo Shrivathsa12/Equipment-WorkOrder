@@ -1,0 +1,151 @@
+{
+  "_version": "1.90.0",
+  "sap.app": {
+    "id": "technicianboard",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.34.0",
+      "toolsId": "9c0ff5c7-4333-4442-b3b2-b9f996636fc3"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/equipment-maintenance/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.154.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "technicianboard.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "technicianboard.view",
+        "async": true,
+        "viewPath": "technicianboard.view"
+      },
+      "routes": [
+        {
+          "name": "Routetechnician",
+          "pattern": ":?query:",
+          "target": [
+            "Targettechnician"
+          ]
+        },
+        {
+          "name": "RouteWorkOrderDetail",
+          "pattern": "workOrder/{workOrderId}",
+          "target": [
+            "TargetWorkOrderDetail"
+          ]
+        },
+        {
+          "name": "RouteMyWorkOrders",
+          "pattern": "my-work-orders",
+          "target": [
+            "MyWorkOrders"
+          ]
+        },
+        {
+          "name": "RouteSparePartConsumption",
+          "pattern": "spare-part-consumption",
+          "target": [
+            "TargetSparePartConsumption"
+          ]
+        }
+      ],
+      "targets": {
+        "Targettechnician": {
+          "id": "technician",
+          "name": "technician"
+        },
+        "TargetWorkOrderDetail": {
+          "id": "workOrderDetail",
+          "name": "WorkOrderDetail"
+        },
+        "MyWorkOrders": {
+          "id": "myWorkOrdersView",
+          "name": "MyWorkOrders"
+        },
+        "TargetSparePartConsumption": {
+          "id": "sparePartConsumption",
+          "name": "SparePartConsumption"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "technicianboard.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

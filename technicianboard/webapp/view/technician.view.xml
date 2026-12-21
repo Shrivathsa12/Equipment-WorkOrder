@@ -1,0 +1,514 @@
+<mvc:View
+    controllerName="technicianboard.controller.technician"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        id="technicianPage"
+        title="Technician Portal"
+        showHeader="false"
+        enableScrolling="false"
+        class="technicianDashboardPage"
+    >
+        <content>
+            <HBox
+                id="technicianMainLayout"
+                width="100%"
+                height="100%"
+                alignItems="Stretch"
+                class="technicianLayout"
+            >
+                <VBox
+                    id="technicianSidebar"
+                    width="16rem"
+                    class="technicianSidebar"
+                >
+                    <VBox
+                        id="technicianBrand"
+                        class="technicianBrand"
+                    >
+                        <HBox
+                            id="technicianBrandRow"
+                            alignItems="Center"
+                            class="technicianBrandRow"
+                        >
+                            <core:Icon
+                                id="technicianBrandIcon"
+                                src="sap-icon://factory"
+                                size="1.4rem"
+                                color="#ffffff"
+                                class="technicianBrandIcon"
+                            />
+                            <VBox id="technicianBrandText">
+                                <Title
+                                    id="technicianBrandTitle"
+                                    text="Equipment"
+                                    level="H2"
+                                    class="technicianBrandTitle"
+                                />
+                                <Text
+                                    id="technicianBrandSubtitle"
+                                    text="MAINTENANCE PORTAL"
+                                    class="technicianBrandSubtitle"
+                                />
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    <Text
+                        id="technicianWorkspaceLabel"
+                        text="WORKSPACE"
+                        class="technicianWorkspaceLabel"
+                    />
+
+                    <Button
+                        id="technicianDashboardNav"
+                        text="Dashboard"
+                        icon="sap-icon://home"
+                        type="Emphasized"
+                        width="100%"
+                        press="onNavDashboard"
+                        class="technicianNavButton"
+                    />
+
+                    <Button
+                        id="technicianWorkOrdersNav"
+                        text="My Work Orders"
+                        icon="sap-icon://list"
+                        type="Transparent"
+                        width="100%"
+                        press="onNavWorkOrders"
+                        class="technicianNavButton"
+                    />
+                    <Button
+    id="technicianSparePartConsumptionNav"
+    text="Spare Part Consumption"
+    icon="sap-icon://product"
+    type="Transparent"
+    width="100%"
+    press="onNavSparePartConsumption"/>
+
+                    <VBox
+                        id="technicianSidebarFooter"
+                        class="technicianSidebarFooter"
+                    >
+                        <Text
+                            id="technicianSidebarFooterText"
+                            text="Technician Workspace"
+                        />
+                    </VBox>
+                </VBox>
+
+                <VBox
+                    id="technicianDashboardContent"
+                    width="100%"
+                    class="technicianDashboardContent"
+                >
+                    <HBox
+                        id="technicianWelcomeBanner"
+                        justifyContent="SpaceBetween"
+                        alignItems="Center"
+                        class="technicianWelcomeBanner"
+                        wrap="Wrap"
+                    >
+                        <VBox
+                            id="technicianWelcomeText"
+                            width="70%"
+                            class="technicianWelcomeText"
+                        >
+                            <Text
+                                id="technicianWelcomeEyebrow"
+                                text="TECHNICIAN WORKSPACE"
+                                class="technicianBannerEyebrow"
+                            />
+                            <Title
+                                id="technicianWelcomeTitle"
+                                text="Manage your maintenance work"
+                                level="H2"
+                                class="technicianBannerTitle"
+                            />
+                            <Text
+                                id="technicianWelcomeDescription"
+                                text="View assigned work orders, execute operations, record spare parts and track completion."
+                                class="technicianBannerDescription"
+                            />
+                        </VBox>
+
+                        <Button
+                            id="viewWorkOrdersButton"
+                            text="View My Work Orders"
+                            icon="sap-icon://list"
+                            type="Emphasized"
+                            press="onNavWorkOrders"
+                            class="technicianBannerButton"
+                        />
+                    </HBox>
+
+                    <Title
+                        id="technicianOverviewTitle"
+                        text="Work Order Overview"
+                        level="H2"
+                        class="technicianSectionTitle"
+                    />
+
+                    <HBox
+                        id="technicianKpiContainer"
+                        wrap="Wrap"
+                        class="technicianKpiContainer"
+                    >
+                        <VBox
+                            id="assignedKpiCard"
+                            class="technicianKpiCard technicianKpiBlue"
+                        >
+                            <HBox
+                                id="assignedKpiHeading"
+                                alignItems="Center"
+                                class="technicianKpiHeading"
+                            >
+                                <core:Icon
+                                    id="assignedKpiIcon"
+                                    src="sap-icon://assignment"
+                                    color="#075A9C"
+                                    size="1.3rem"
+                                />
+                                <Text
+                                    id="assignedKpiLabel"
+                                    text="Assigned"
+                                    class="technicianKpiLabel"
+                                />
+                            </HBox>
+                            <ObjectNumber
+                                id="assignedNumber"
+                                number="{dashboard>/assigned}"
+                                state="Information"
+                                class="technicianKpiNumber"
+                            />
+                            <Text
+                                id="assignedKpiDescription"
+                                text="Assigned and released work"
+                                class="technicianKpiDescription"
+                            />
+                        </VBox>
+
+                        <VBox
+                            id="inProgressKpiCard"
+                            class="technicianKpiCard technicianKpiOrange"
+                        >
+                            <HBox
+                                id="inProgressKpiHeading"
+                                alignItems="Center"
+                                class="technicianKpiHeading"
+                            >
+                                <core:Icon
+                                    id="inProgressKpiIcon"
+                                    src="sap-icon://process"
+                                    color="#C77700"
+                                    size="1.3rem"
+                                />
+                                <Text
+                                    id="inProgressKpiLabel"
+                                    text="In Progress"
+                                    class="technicianKpiLabel"
+                                />
+                            </HBox>
+                            <ObjectNumber
+                                id="inProgressNumber"
+                                number="{dashboard>/inProgress}"
+                                state="Warning"
+                                class="technicianKpiNumber"
+                            />
+                            <Text
+                                id="inProgressKpiDescription"
+                                text="Currently executing"
+                                class="technicianKpiDescription"
+                            />
+                        </VBox>
+
+                        <VBox
+                            id="completedKpiCard"
+                            class="technicianKpiCard technicianKpiGreen"
+                        >
+                            <HBox
+                                id="completedKpiHeading"
+                                alignItems="Center"
+                                class="technicianKpiHeading"
+                            >
+                                <core:Icon
+                                    id="completedKpiIcon"
+                                    src="sap-icon://accept"
+                                    color="#18864B"
+                                    size="1.3rem"
+                                />
+                                <Text
+                                    id="completedKpiLabel"
+                                    text="Completed"
+                                    class="technicianKpiLabel"
+                                />
+                            </HBox>
+                            <ObjectNumber
+                                id="completedNumber"
+                                number="{dashboard>/completed}"
+                                state="Success"
+                                class="technicianKpiNumber"
+                            />
+                            <Text
+                                id="completedKpiDescription"
+                                text="Completed and closed"
+                                class="technicianKpiDescription"
+                            />
+                        </VBox>
+
+                        <VBox
+                            id="totalKpiCard"
+                            class="technicianKpiCard technicianKpiPurple"
+                        >
+                            <HBox
+                                id="totalKpiHeading"
+                                alignItems="Center"
+                                class="technicianKpiHeading"
+                            >
+                                <core:Icon
+                                    id="totalKpiIcon"
+                                    src="sap-icon://bar-chart"
+                                    color="#7057A3"
+                                    size="1.3rem"
+                                />
+                                <Text
+                                    id="totalKpiLabel"
+                                    text="Total Work Orders"
+                                    class="technicianKpiLabel"
+                                />
+                            </HBox>
+                            <ObjectNumber
+                                id="totalNumber"
+                                number="{dashboard>/total}"
+                                state="None"
+                                class="technicianKpiNumber"
+                            />
+                            <Text
+                                id="totalKpiDescription"
+                                text="All assigned work orders"
+                                class="technicianKpiDescription"
+                            />
+                        </VBox>
+                    </HBox>
+
+                    <VBox
+                        id="workOrdersSection"
+                        class="technicianWorkOrdersSection"
+                    >
+                        <HBox
+                            id="workOrdersSectionHeader"
+                            justifyContent="SpaceBetween"
+                            alignItems="Center"
+                            wrap="Wrap"
+                        >
+                            <VBox id="workOrdersHeading">
+                                <Title
+                                    id="workOrdersTitle"
+                                    text="My Assigned Work Orders"
+                                    level="H2"
+                                    class="technicianCardTitle"
+                                />
+                                <Text
+                                    id="workOrdersSubtitle"
+                                    text="View and execute your assigned maintenance tasks."
+                                    class="technicianPageSubtitle"
+                                />
+                            </VBox>
+
+                            <HBox
+                                id="workOrdersHeaderActions"
+                                alignItems="Center"
+                                class="technicianWorkOrdersHeaderActions"
+                            >
+                                <ObjectStatus
+                                    id="workOrdersCount"
+                                    text="{= ${dashboard>/items}.length + ' Work Orders' }"
+                                    state="Information"
+                                    class="technicianCountBadge"
+                                />
+
+                                <Button
+                                    id="refreshButton"
+                                    text="Refresh"
+                                    icon="sap-icon://refresh"
+                                    type="Default"
+                                    press="onRefresh"
+                                    class="technicianRefreshButton"
+                                />
+                            </HBox>
+                        </HBox>
+
+                        <HBox
+                            id="workOrderFilters"
+                            alignItems="Center"
+                            wrap="Wrap"
+                            class="technicianWorkOrderFilters"
+                        >
+                            <SearchField
+                                id="workOrderSearch"
+                                width="22rem"
+                                placeholder="Search work order or equipment"
+                                liveChange="onFilterWorkOrders"
+                            />
+
+                            <Select
+                                id="workOrderStatusFilter"
+                                width="12rem"
+                                selectedKey="All"
+                                change="onFilterWorkOrders"
+                            >
+                                <core:Item
+                                    id="statusFilterAll"
+                                    key="All"
+                                    text="All Statuses"
+                                />
+                                <core:Item
+                                    id="statusFilterAssigned"
+                                    key="Assigned"
+                                    text="Assigned"
+                                />
+                                <core:Item
+                                    id="statusFilterReleased"
+                                    key="Released"
+                                    text="Released"
+                                />
+                                <core:Item
+                                    id="statusFilterProgress"
+                                    key="InProgress"
+                                    text="In Progress"
+                                />
+                                <core:Item
+                                    id="statusFilterCompleted"
+                                    key="Completed"
+                                    text="Completed"
+                                />
+                                <core:Item
+                                    id="statusFilterClosed"
+                                    key="Closed"
+                                    text="Closed"
+                                />
+                            </Select>
+                        </HBox>
+
+                        <Table
+                            id="workOrdersTable"
+                            items="{dashboard>/items}"
+                            growing="true"
+                            growingThreshold="20"
+                            noDataText="No work orders assigned to you"
+                            class="technicianWorkOrdersTable"
+                            sticky="ColumnHeaders"
+                        >
+                            <columns>
+                                <Column
+                                    id="workOrderColumn"
+                                    width="10rem"
+                                >
+                                    <Text
+                                        id="workOrderColumnText"
+                                        text="Work Order"
+                                    />
+                                </Column>
+
+                                <Column id="equipmentColumn">
+                                    <Text
+                                        id="equipmentColumnText"
+                                        text="Equipment"
+                                    />
+                                </Column>
+
+                                <Column
+                                    id="titleColumn"
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true"
+                                >
+                                    <Text
+                                        id="titleColumnText"
+                                        text="Description"
+                                    />
+                                </Column>
+
+                                <Column
+                                    id="typeColumn"
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true"
+                                    width="9rem"
+                                >
+                                    <Text
+                                        id="typeColumnText"
+                                        text="Type"
+                                    />
+                                </Column>
+
+                                <Column
+                                    id="priorityColumn"
+                                    width="8rem"
+                                >
+                                    <Text
+                                        id="priorityColumnText"
+                                        text="Priority"
+                                    />
+                                </Column>
+
+                                <Column
+                                    id="statusColumn"
+                                    width="8rem"
+                                >
+                                    <Text
+                                        id="statusColumnText"
+                                        text="Status"
+                                    />
+                                </Column>
+                            </columns>
+
+                            <items>
+                                <ColumnListItem
+                                    id="workOrderRow"
+                                    type="Navigation"
+                                    press="onWorkOrderPress"
+                                >
+                                    <cells>
+                                        <ObjectIdentifier
+                                            id="workOrderIdentifier"
+                                            title="{dashboard>orderNumber}"
+                                        />
+
+                                        <Text
+                                            id="equipmentNameText"
+                                            text="{dashboard>equipment/equipmentName}"
+                                        />
+
+                                        <Text
+                                            id="workOrderTitleText"
+                                            text="{dashboard>title}"
+                                        />
+
+                                        <Text
+                                            id="workOrderTypeText"
+                                            text="{dashboard>orderType}"
+                                        />
+
+                                        <ObjectStatus
+                                            id="workOrderPriorityStatus"
+                                            text="{dashboard>priority}"
+                                            state="{path: 'dashboard>priority', formatter: '.formatPriorityState'}"
+                                        />
+
+                                        <ObjectStatus
+                                            id="workOrderStatus"
+                                            text="{dashboard>status}"
+                                            state="{path: 'dashboard>status', formatter: '.formatStatusState'}"
+                                        />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </VBox>
+                </VBox>
+            </HBox>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,93 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+>
+    <Dialog
+        id="workOrderScheduleDialog"
+        title="Plan / Reschedule Work Order"
+        contentWidth="32rem"
+        draggable="true"
+        resizable="true"
+    >
+        <content>
+            <VBox
+                id="workOrderScheduleContent"
+                class="sapUiMediumMargin"
+            >
+                <Label
+                    id="scheduleOrderNumberLabel"
+                    text="Work Order"
+                />
+                <Text
+                    id="scheduleOrderNumber"
+                    text="{schedule>/orderNumber}"
+                />
+
+                <Label
+                    id="scheduleEquipmentLabel"
+                    text="Equipment"
+                    class="sapUiSmallMarginTop"
+                />
+                <Text
+                    id="scheduleEquipment"
+                    text="{schedule>/equipmentName}"
+                />
+
+                <Label
+                    id="scheduleStatusLabel"
+                    text="Current Status"
+                    class="sapUiSmallMarginTop"
+                />
+                <ObjectStatus
+                    id="scheduleStatus"
+                    text="{schedule>/status}"
+                />
+
+                <Label
+                    id="scheduleStartDateLabel"
+                    text="Planned Start Date and Time"
+                    required="true"
+                    class="sapUiSmallMarginTop"
+                />
+                <DateTimePicker
+                    id="scheduleStartDate"
+                    dateValue="{schedule>/plannedStartDate}"
+                    displayFormat="dd-MM-yyyy HH:mm"
+                    placeholder="Select start date and time"
+                    width="100%"
+                />
+
+                <Label
+                    id="scheduleEndDateLabel"
+                    text="Planned End Date and Time"
+                    required="true"
+                    class="sapUiSmallMarginTop"
+                />
+                <DateTimePicker
+                    id="scheduleEndDate"
+                    dateValue="{schedule>/plannedEndDate}"
+                    displayFormat="dd-MM-yyyy HH:mm"
+                    placeholder="Select end date and time"
+                    width="100%"
+                />
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button
+                id="saveWorkOrderScheduleButton"
+                text="Save Schedule"
+                type="Emphasized"
+                press=".onSaveWorkOrderSchedule"
+            />
+        </beginButton>
+
+        <endButton>
+            <Button
+                id="cancelWorkOrderScheduleButton"
+                text="Cancel"
+                press=".onCancelWorkOrderSchedule"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

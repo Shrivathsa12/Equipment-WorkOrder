@@ -1,0 +1,342 @@
+<mvc:View
+    id="reportBreakdownView"
+    controllerName="productionuser.controller.ReportBreakdown"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:unified="sap.ui.unified"
+    xmlns:form="sap.ui.layout.form"
+>
+    <Page
+        id="reportBreakdownPage"
+        title="Report Equipment Breakdown"
+        showNavButton="true"
+        navButtonPress=".onNavBack"
+        enableScrolling="true"
+        class="reportBreakdownPage"
+    >
+        <content>
+            <VBox
+                id="reportBreakdownContainer"
+                width="100%"
+                class="reportPageContent"
+            >
+                <VBox
+                    id="reportPageHeader"
+                    class="reportPageHeader"
+                >
+                    <Title
+                        id="reportPageTitle"
+                        text="Report a Breakdown"
+                        level="H1"
+                    />
+
+                    <Text
+                        id="reportPageSubtitle"
+                        text="Submit an equipment issue to the maintenance team. Provide the details below to create a maintenance request."
+                    />
+                </VBox>
+
+                <MessageStrip
+                    id="reportBreakdownInfo"
+                    text="Fields marked with an asterisk (*) are mandatory."
+                    type="Information"
+                    showIcon="true"
+                    showCloseButton="false"
+                    class="reportInfoStrip"
+                />
+
+                <Panel
+                    id="equipmentDetailsPanel"
+                    headerText="1. Equipment Details"
+                    expandable="false"
+                    backgroundDesign="Solid"
+                    class="reportFormPanel"
+                >
+                    <content>
+                        <form:SimpleForm
+                            id="equipmentDetailsForm"
+                            editable="true"
+                            layout="ResponsiveGridLayout"
+                            labelSpanXL="4"
+                            labelSpanL="4"
+                            labelSpanM="4"
+                            labelSpanS="12"
+                            columnsXL="2"
+                            columnsL="2"
+                            columnsM="2"
+                            adjustLabelSpan="false"
+                            singleContainerFullSize="false"
+                        >
+                            <Label
+                                id="equipmentLabel"
+                                text="Equipment"
+                                required="true"
+                            />
+
+                            <Select
+                                id="equipmentSelect"
+                                width="100%"
+                                forceSelection="false"
+                                selectedKey="{form>/equipment}"
+                                change=".onEquipmentChange"
+                                items="{
+                                    path: '/Equipment',
+                                    parameters: {
+                                        $select: 'ID,equipmentCode,equipmentName',
+                                        $expand: 'location($select=locationName)'
+                                    }
+                                }"
+                            >
+                                <core:Item
+                                    id="equipmentItem"
+                                    key="{ID}"
+                                    text="{= ${equipmentCode} + ' - ' + ${equipmentName} }"
+                                />
+                            </Select>
+
+                            <Label
+                                id="locationLabel"
+                                text="Equipment Location"
+                            />
+
+                            <Input
+                                id="equipmentLocation"
+                                value="{form>/location}"
+                                editable="false"
+                                placeholder="Automatically populated after equipment selection"
+                            />
+                        </form:SimpleForm>
+                    </content>
+                </Panel>
+
+                <Panel
+                    id="breakdownInformationPanel"
+                    headerText="2. Breakdown Information"
+                    expandable="false"
+                    backgroundDesign="Solid"
+                    class="reportFormPanel"
+                >
+                    <content>
+                        <form:SimpleForm
+                            id="breakdownInformationForm"
+                            editable="true"
+                            layout="ResponsiveGridLayout"
+                            labelSpanXL="4"
+                            labelSpanL="4"
+                            labelSpanM="4"
+                            labelSpanS="12"
+                            columnsXL="2"
+                            columnsL="2"
+                            columnsM="2"
+                            adjustLabelSpan="false"
+                            singleContainerFullSize="false"
+                        >
+                            <Label
+                                id="symptomLabel"
+                                text="Symptom"
+                                required="true"
+                            />
+
+                            <Input
+                                id="symptomInput"
+                                value="{form>/symptom}"
+                                maxLength="255"
+                                placeholder="Example: Abnormal vibration"
+                            />
+
+                            <Label
+                                id="categoryLabel"
+                                text="Category"
+                                required="true"
+                            />
+
+                            <Select
+                                id="categorySelect"
+                                selectedKey="{form>/category}"
+                                width="100%"
+                            >
+                                <core:Item
+                                    key="Mechanical"
+                                    text="Mechanical"
+                                />
+                                <core:Item
+                                    key="Electrical"
+                                    text="Electrical"
+                                />
+                                <core:Item
+                                    key="Instrumentation"
+                                    text="Instrumentation"
+                                />
+                                <core:Item
+                                    key="Other"
+                                    text="Other"
+                                />
+                            </Select>
+
+                            <Label
+                                id="descriptionLabel"
+                                text="Problem Description"
+                            />
+
+                            <TextArea
+                                id="descriptionInput"
+                                value="{form>/description}"
+                                rows="4"
+                                maxLength="1000"
+                                width="100%"
+                                placeholder="Describe what happened and any observations"
+                            />
+
+                            <Label
+                                id="priorityLabel"
+                                text="Requested Priority"
+                                required="true"
+                            />
+
+                            <Select
+                                id="prioritySelect"
+                                selectedKey="{form>/requestedPriority}"
+                                width="100%"
+                            >
+                                <core:Item
+                                    key="Low"
+                                    text="Low"
+                                />
+                                <core:Item
+                                    key="Medium"
+                                    text="Medium"
+                                />
+                                <core:Item
+                                    key="High"
+                                    text="High"
+                                />
+                                <core:Item
+                                    key="Critical"
+                                    text="Critical"
+                                />
+                            </Select>
+
+                            <Label
+                                id="safetyImpactLabel"
+                                text="Safety Impact"
+                            />
+
+                            <Select
+                                id="safetyImpactSelect"
+                                selectedKey="{form>/safetyImpact}"
+                                width="100%"
+                            >
+                                <core:Item
+                                    key="None"
+                                    text="None"
+                                />
+                                <core:Item
+                                    key="Low"
+                                    text="Low"
+                                />
+                                <core:Item
+                                    key="Medium"
+                                    text="Medium"
+                                />
+                                <core:Item
+                                    key="High"
+                                    text="High"
+                                />
+                            </Select>
+
+                            <Label
+                                id="productionImpactLabel"
+                                text="Production Impact"
+                            />
+
+                            <Select
+                                id="productionImpactSelect"
+                                selectedKey="{form>/productionImpact}"
+                                width="100%"
+                            >
+                                <core:Item
+                                    key="None"
+                                    text="None"
+                                />
+                                <core:Item
+                                    key="Low"
+                                    text="Low"
+                                />
+                                <core:Item
+                                    key="Medium"
+                                    text="Medium"
+                                />
+                                <core:Item
+                                    key="High"
+                                    text="High"
+                                />
+                            </Select>
+                        </form:SimpleForm>
+                    </content>
+                </Panel>
+
+                <Panel
+                    id="breakdownPhotosPanel"
+                    headerText="3. Supporting Photos"
+                    expandable="false"
+                    backgroundDesign="Solid"
+                    class="reportFormPanel"
+                >
+                    <content>
+                        <VBox
+                            id="breakdownPhotosContainer"
+                            class="reportPhotoContent"
+                        >
+                            <Text
+                                id="photoDescription"
+                                text="Attach photos of the damaged equipment or affected area (maximum 3 images)."
+                            />
+
+                            <unified:FileUploader
+                                id="breakdownPhotoUploader"
+                                name="photos"
+                                buttonText="Choose Photos"
+                                multiple="true"
+                                fileType="jpg,jpeg,png"
+                                change=".onPhotoChange"
+                                width="100%"
+                            />
+
+                            <Text
+                                id="selectedPhotosText"
+                                text="{form>/photoSummary}"
+                                class="photoSummaryText"
+                            />
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <HBox
+                    id="breakdownActionButtons"
+                    justifyContent="End"
+                    alignItems="Center"
+                    wrap="Wrap"
+                    class="reportActionButtons"
+                >
+                    <Button
+                        id="clearBreakdownButton"
+                        text="Clear Form"
+                        icon="sap-icon://refresh"
+                        type="Transparent"
+                        press=".onClearForm"
+                        class="sapUiSmallMarginEnd"
+                    />
+
+                    <Button
+                        id="submitBreakdownButton"
+                        text="Submit Request"
+                        type="Emphasized"
+                        icon="sap-icon://paper-plane"
+                        press=".onSubmitBreakdown"
+                    />
+                </HBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

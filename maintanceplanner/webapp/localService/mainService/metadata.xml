@@ -1,0 +1,1634 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml">
+        <edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+        <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+        <edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Validation.V1.xml">
+        <edmx:Include Alias="Validation" Namespace="Org.OData.Validation.V1"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="EquipmentMaintenance" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+            <Annotation Term="Core.Links">
+                <Collection>
+                    <Record>
+                        <PropertyValue Property="rel" String="author"/>
+                        <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+                    </Record>
+                </Collection>
+            </Annotation>
+            <EntityContainer Name="EntityContainer">
+                <EntitySet Name="EquipmentLocations" EntityType="EquipmentMaintenance.EquipmentLocations">
+                    <NavigationPropertyBinding Path="parentLocation" Target="EquipmentLocations"/>
+                </EntitySet>
+                <EntitySet Name="Equipment" EntityType="EquipmentMaintenance.Equipment">
+                    <NavigationPropertyBinding Path="location" Target="EquipmentLocations"/>
+                    <NavigationPropertyBinding Path="parentEquipment" Target="Equipment"/>
+                    <NavigationPropertyBinding Path="childEquipment" Target="Equipment"/>
+                    <NavigationPropertyBinding Path="maintenancePlans" Target="MaintenancePlans"/>
+                    <NavigationPropertyBinding Path="readings" Target="EquipmentReadings"/>
+                    <NavigationPropertyBinding Path="documents" Target="MaintenanceDocuments"/>
+                </EntitySet>
+                <EntitySet Name="MaintenancePlans" EntityType="EquipmentMaintenance.MaintenancePlans">
+                    <NavigationPropertyBinding Path="equipment" Target="Equipment"/>
+                </EntitySet>
+                <EntitySet Name="EquipmentReadings" EntityType="EquipmentMaintenance.EquipmentReadings">
+                    <NavigationPropertyBinding Path="equipment" Target="Equipment"/>
+                </EntitySet>
+                <EntitySet Name="MaintenanceDocuments" EntityType="EquipmentMaintenance.MaintenanceDocuments">
+                    <NavigationPropertyBinding Path="equipment" Target="Equipment"/>
+                    <NavigationPropertyBinding Path="maintenanceRequest" Target="MaintenanceRequests"/>
+                    <NavigationPropertyBinding Path="workOrder" Target="WorkOrders"/>
+                </EntitySet>
+                <EntitySet Name="MaintenanceRequests" EntityType="EquipmentMaintenance.MaintenanceRequests">
+                    <NavigationPropertyBinding Path="equipment" Target="Equipment"/>
+                    <NavigationPropertyBinding Path="location" Target="EquipmentLocations"/>
+                    <NavigationPropertyBinding Path="workOrder" Target="WorkOrders"/>
+                    <NavigationPropertyBinding Path="documents" Target="MaintenanceDocuments"/>
+                </EntitySet>
+                <EntitySet Name="WorkOrders" EntityType="EquipmentMaintenance.WorkOrders">
+                    <NavigationPropertyBinding Path="equipment" Target="Equipment"/>
+                    <NavigationPropertyBinding Path="maintenanceRequest" Target="MaintenanceRequests"/>
+                    <NavigationPropertyBinding Path="maintenancePlan" Target="MaintenancePlans"/>
+                    <NavigationPropertyBinding Path="operations" Target="WorkOrderOperations"/>
+                    <NavigationPropertyBinding Path="assignments" Target="TechnicianAssignments"/>
+                    <NavigationPropertyBinding Path="confirmations" Target="TimeConfirmations"/>
+                    <NavigationPropertyBinding Path="partConsumptions" Target="PartConsumptions"/>
+                    <NavigationPropertyBinding Path="documents" Target="MaintenanceDocuments"/>
+                </EntitySet>
+                <EntitySet Name="WorkOrderOperations" EntityType="EquipmentMaintenance.WorkOrderOperations">
+                    <NavigationPropertyBinding Path="workOrder" Target="WorkOrders"/>
+                </EntitySet>
+                <EntitySet Name="TechnicianAssignments" EntityType="EquipmentMaintenance.TechnicianAssignments">
+                    <NavigationPropertyBinding Path="workOrder" Target="WorkOrders"/>
+                    <NavigationPropertyBinding Path="technician" Target="Technicians"/>
+                </EntitySet>
+                <EntitySet Name="Technicians" EntityType="EquipmentMaintenance.Technicians"/>
+                <EntitySet Name="TimeConfirmations" EntityType="EquipmentMaintenance.TimeConfirmations">
+                    <NavigationPropertyBinding Path="workOrder" Target="WorkOrders"/>
+                    <NavigationPropertyBinding Path="operation" Target="WorkOrderOperations"/>
+                    <NavigationPropertyBinding Path="technician" Target="Technicians"/>
+                </EntitySet>
+                <EntitySet Name="PartConsumptions" EntityType="EquipmentMaintenance.PartConsumptions">
+                    <NavigationPropertyBinding Path="workOrder" Target="WorkOrders"/>
+                    <NavigationPropertyBinding Path="operation" Target="WorkOrderOperations"/>
+                    <NavigationPropertyBinding Path="sparePart" Target="SpareParts"/>
+                </EntitySet>
+                <EntitySet Name="SpareParts" EntityType="EquipmentMaintenance.SpareParts"/>
+                <EntitySet Name="DowntimeEvents" EntityType="EquipmentMaintenance.DowntimeEvents">
+                    <NavigationPropertyBinding Path="equipment" Target="Equipment"/>
+                    <NavigationPropertyBinding Path="workOrder" Target="WorkOrders"/>
+                </EntitySet>
+                <EntitySet Name="EquipmentHistory" EntityType="EquipmentMaintenance.EquipmentHistory"/>
+                <EntitySet Name="RepeatFailures" EntityType="EquipmentMaintenance.RepeatFailures"/>
+                <ActionImport Name="reportBreakdown" Action="EquipmentMaintenance.reportBreakdown" EntitySet="MaintenanceRequests"/>
+                <ActionImport Name="createPreventiveOrder" Action="EquipmentMaintenance.createPreventiveOrder" EntitySet="WorkOrders"/>
+                <ActionImport Name="convertToWorkOrder" Action="EquipmentMaintenance.convertToWorkOrder" EntitySet="WorkOrders"/>
+                <ActionImport Name="assignTechnician" Action="EquipmentMaintenance.assignTechnician" EntitySet="WorkOrders"/>
+                <ActionImport Name="releaseOrder" Action="EquipmentMaintenance.releaseOrder" EntitySet="WorkOrders"/>
+                <ActionImport Name="confirmOperation" Action="EquipmentMaintenance.confirmOperation" EntitySet="WorkOrderOperations"/>
+                <ActionImport Name="completeOrder" Action="EquipmentMaintenance.completeOrder" EntitySet="WorkOrders"/>
+                <ActionImport Name="closeOrder" Action="EquipmentMaintenance.closeOrder" EntitySet="WorkOrders"/>
+                <ActionImport Name="consumePart" Action="EquipmentMaintenance.consumePart" EntitySet="PartConsumptions"/>
+                <ActionImport Name="approveWorkOrder" Action="EquipmentMaintenance.approveWorkOrder" EntitySet="WorkOrders"/>
+                <ActionImport Name="rejectWorkOrder" Action="EquipmentMaintenance.rejectWorkOrder" EntitySet="WorkOrders"/>
+                <ActionImport Name="checkSLABreaches" Action="EquipmentMaintenance.checkSLABreaches"/>
+            </EntityContainer>
+            <EntityType Name="EquipmentLocations">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="locationCode" Type="Edm.String" MaxLength="30" Nullable="false"/>
+                <Property Name="locationName" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <NavigationProperty Name="parentLocation" Type="EquipmentMaintenance.EquipmentLocations">
+                    <ReferentialConstraint Property="parentLocation_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="parentLocation_ID" Type="Edm.Guid"/>
+            </EntityType>
+            <EntityType Name="Equipment">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="equipmentCode" Type="Edm.String" MaxLength="30" Nullable="false"/>
+                <Property Name="equipmentName" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="description" Type="Edm.String" MaxLength="500"/>
+                <Property Name="manufacturer" Type="Edm.String" MaxLength="100"/>
+                <Property Name="serialNumber" Type="Edm.String" MaxLength="100"/>
+                <Property Name="criticality" Type="Edm.String" DefaultValue="Low"/>
+                <Property Name="warrantyEndDate" Type="Edm.Date"/>
+                <Property Name="meterUnit" Type="Edm.String" MaxLength="20"/>
+                <Property Name="currentReading" Type="Edm.Decimal" Precision="15" Scale="3" DefaultValue="0"/>
+                <NavigationProperty Name="location" Type="EquipmentMaintenance.EquipmentLocations" Nullable="false">
+                    <ReferentialConstraint Property="location_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="location_ID" Type="Edm.Guid" Nullable="false"/>
+                <NavigationProperty Name="parentEquipment" Type="EquipmentMaintenance.Equipment" Partner="childEquipment">
+                    <ReferentialConstraint Property="parentEquipment_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="parentEquipment_ID" Type="Edm.Guid"/>
+                <NavigationProperty Name="childEquipment" Type="Collection(EquipmentMaintenance.Equipment)" Partner="parentEquipment"/>
+                <NavigationProperty Name="maintenancePlans" Type="Collection(EquipmentMaintenance.MaintenancePlans)" Partner="equipment">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+                <NavigationProperty Name="readings" Type="Collection(EquipmentMaintenance.EquipmentReadings)" Partner="equipment">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+                <NavigationProperty Name="documents" Type="Collection(EquipmentMaintenance.MaintenanceDocuments)" Partner="equipment">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="MaintenancePlans">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="planCode" Type="Edm.String" MaxLength="30" Nullable="false"/>
+                <Property Name="planName" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="triggerType" Type="Edm.String" Nullable="false"/>
+                <Property Name="intervalValue" Type="Edm.Decimal" Precision="15" Scale="3" Nullable="false"/>
+                <Property Name="leadDays" Type="Edm.Int32" DefaultValue="7"/>
+                <Property Name="lastMaintenanceDate" Type="Edm.Date"/>
+                <Property Name="lastMaintenanceReading" Type="Edm.Decimal" Precision="15" Scale="3"/>
+                <Property Name="nextDueDate" Type="Edm.Date"/>
+                <Property Name="nextDueReading" Type="Edm.Decimal" Precision="15" Scale="3"/>
+                <Property Name="isActive" Type="Edm.Boolean" DefaultValue="true"/>
+                <NavigationProperty Name="equipment" Type="EquipmentMaintenance.Equipment" Nullable="false" Partner="maintenancePlans">
+                    <ReferentialConstraint Property="equipment_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="equipment_ID" Type="Edm.Guid" Nullable="false"/>
+            </EntityType>
+            <EntityType Name="EquipmentReadings">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="readingValue" Type="Edm.Decimal" Precision="15" Scale="3" Nullable="false"/>
+                <Property Name="readingDate" Type="Edm.DateTimeOffset" Precision="7" Nullable="false"/>
+                <NavigationProperty Name="equipment" Type="EquipmentMaintenance.Equipment" Nullable="false" Partner="readings">
+                    <ReferentialConstraint Property="equipment_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="equipment_ID" Type="Edm.Guid" Nullable="false"/>
+            </EntityType>
+            <EntityType Name="MaintenanceDocuments">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="fileName" Type="Edm.String" MaxLength="255" Nullable="false"/>
+                <Property Name="mimeType" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="documentType" Type="Edm.String" DefaultValue="Photo"/>
+                <Property Name="fileSize" Type="Edm.Int64"/>
+                <Property Name="content" Type="Edm.Stream"/>
+                <NavigationProperty Name="equipment" Type="EquipmentMaintenance.Equipment" Partner="documents">
+                    <ReferentialConstraint Property="equipment_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="equipment_ID" Type="Edm.Guid"/>
+                <NavigationProperty Name="maintenanceRequest" Type="EquipmentMaintenance.MaintenanceRequests" Partner="documents">
+                    <ReferentialConstraint Property="maintenanceRequest_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="maintenanceRequest_ID" Type="Edm.Guid"/>
+                <NavigationProperty Name="workOrder" Type="EquipmentMaintenance.WorkOrders" Partner="documents">
+                    <ReferentialConstraint Property="workOrder_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="workOrder_ID" Type="Edm.Guid"/>
+            </EntityType>
+            <EntityType Name="MaintenanceRequests">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="requestNumber" Type="Edm.String" MaxLength="30" Nullable="false"/>
+                <Property Name="reportedBy" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="reportedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="symptom" Type="Edm.String" MaxLength="255" Nullable="false"/>
+                <Property Name="description" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="requestedPriority" Type="Edm.String"/>
+                <Property Name="priority" Type="Edm.String"/>
+                <Property Name="priorityScore" Type="Edm.Int32"/>
+                <Property Name="safetyImpact" Type="Edm.String" DefaultValue="None"/>
+                <Property Name="productionImpact" Type="Edm.String" DefaultValue="None"/>
+                <Property Name="category" Type="Edm.String"/>
+                <Property Name="status" Type="Edm.String" DefaultValue="Submitted"/>
+                <NavigationProperty Name="equipment" Type="EquipmentMaintenance.Equipment" Nullable="false">
+                    <ReferentialConstraint Property="equipment_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="equipment_ID" Type="Edm.Guid" Nullable="false"/>
+                <NavigationProperty Name="location" Type="EquipmentMaintenance.EquipmentLocations">
+                    <ReferentialConstraint Property="location_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="location_ID" Type="Edm.Guid"/>
+                <NavigationProperty Name="workOrder" Type="EquipmentMaintenance.WorkOrders">
+                    <ReferentialConstraint Property="workOrder_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="workOrder_ID" Type="Edm.Guid"/>
+                <NavigationProperty Name="documents" Type="Collection(EquipmentMaintenance.MaintenanceDocuments)" Partner="maintenanceRequest">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="WorkOrders">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="orderNumber" Type="Edm.String" MaxLength="30" Nullable="false"/>
+                <Property Name="orderType" Type="Edm.String" Nullable="false"/>
+                <Property Name="title" Type="Edm.String" MaxLength="150" Nullable="false"/>
+                <Property Name="description" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="priority" Type="Edm.String"/>
+                <Property Name="priorityScore" Type="Edm.Int32"/>
+                <Property Name="status" Type="Edm.String" DefaultValue="Created"/>
+                <Property Name="plannedStartDate" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="plannedEndDate" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="actualStartDate" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="actualEndDate" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="plannedHours" Type="Edm.Decimal" Precision="10" Scale="2"/>
+                <Property Name="actualHours" Type="Edm.Decimal" Precision="10" Scale="2"/>
+                <Property Name="estimatedCost" Type="Edm.Decimal" Precision="15" Scale="2" DefaultValue="0"/>
+                <Property Name="actualCost" Type="Edm.Decimal" Precision="15" Scale="2" DefaultValue="0"/>
+                <Property Name="approvalStatus" Type="Edm.String" DefaultValue="NotRequired"/>
+                <Property Name="approvedBy" Type="Edm.String" MaxLength="100"/>
+                <Property Name="approvalAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="approvalRemarks" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="closureCode" Type="Edm.String"/>
+                <Property Name="completionRemarks" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="completedBy" Type="Edm.String" MaxLength="100"/>
+                <Property Name="closedBy" Type="Edm.String" MaxLength="100"/>
+                <Property Name="closedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <NavigationProperty Name="equipment" Type="EquipmentMaintenance.Equipment" Nullable="false">
+                    <ReferentialConstraint Property="equipment_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="equipment_ID" Type="Edm.Guid" Nullable="false"/>
+                <NavigationProperty Name="maintenanceRequest" Type="EquipmentMaintenance.MaintenanceRequests">
+                    <ReferentialConstraint Property="maintenanceRequest_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="maintenanceRequest_ID" Type="Edm.Guid"/>
+                <NavigationProperty Name="maintenancePlan" Type="EquipmentMaintenance.MaintenancePlans">
+                    <ReferentialConstraint Property="maintenancePlan_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="maintenancePlan_ID" Type="Edm.Guid"/>
+                <NavigationProperty Name="operations" Type="Collection(EquipmentMaintenance.WorkOrderOperations)" Partner="workOrder">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+                <NavigationProperty Name="assignments" Type="Collection(EquipmentMaintenance.TechnicianAssignments)" Partner="workOrder">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+                <NavigationProperty Name="confirmations" Type="Collection(EquipmentMaintenance.TimeConfirmations)" Partner="workOrder">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+                <NavigationProperty Name="partConsumptions" Type="Collection(EquipmentMaintenance.PartConsumptions)" Partner="workOrder">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+                <NavigationProperty Name="documents" Type="Collection(EquipmentMaintenance.MaintenanceDocuments)" Partner="workOrder">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="WorkOrderOperations">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="sequenceNumber" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="operationName" Type="Edm.String" MaxLength="150" Nullable="false"/>
+                <Property Name="plannedHours" Type="Edm.Decimal" Precision="10" Scale="2" DefaultValue="0"/>
+                <Property Name="actualHours" Type="Edm.Decimal" Precision="10" Scale="2"/>
+                <Property Name="isMandatory" Type="Edm.Boolean" DefaultValue="true"/>
+                <Property Name="status" Type="Edm.String" DefaultValue="Pending"/>
+                <NavigationProperty Name="workOrder" Type="EquipmentMaintenance.WorkOrders" Nullable="false" Partner="operations">
+                    <ReferentialConstraint Property="workOrder_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="workOrder_ID" Type="Edm.Guid" Nullable="false"/>
+            </EntityType>
+            <EntityType Name="TechnicianAssignments">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="technicianUserId" Type="Edm.String" MaxLength="100"/>
+                <Property Name="isLead" Type="Edm.Boolean" DefaultValue="false"/>
+                <Property Name="assignedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <NavigationProperty Name="workOrder" Type="EquipmentMaintenance.WorkOrders" Nullable="false" Partner="assignments">
+                    <ReferentialConstraint Property="workOrder_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="workOrder_ID" Type="Edm.Guid" Nullable="false"/>
+                <NavigationProperty Name="technician" Type="EquipmentMaintenance.Technicians" Nullable="false">
+                    <ReferentialConstraint Property="technician_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="technician_ID" Type="Edm.Guid" Nullable="false"/>
+            </EntityType>
+            <EntityType Name="Technicians">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="userId" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="name" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="email" Type="Edm.String" MaxLength="150"/>
+                <Property Name="skill" Type="Edm.String" MaxLength="100"/>
+                <Property Name="isActive" Type="Edm.Boolean" DefaultValue="true"/>
+            </EntityType>
+            <EntityType Name="TimeConfirmations">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="technicianUserId" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="startTime" Type="Edm.DateTimeOffset" Precision="7" Nullable="false"/>
+                <Property Name="stopTime" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="actualHours" Type="Edm.Decimal" Precision="10" Scale="2"/>
+                <Property Name="workDescription" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="findings" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="meterReading" Type="Edm.Decimal" Precision="15" Scale="3"/>
+                <NavigationProperty Name="workOrder" Type="EquipmentMaintenance.WorkOrders" Nullable="false" Partner="confirmations">
+                    <ReferentialConstraint Property="workOrder_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="workOrder_ID" Type="Edm.Guid" Nullable="false"/>
+                <NavigationProperty Name="operation" Type="EquipmentMaintenance.WorkOrderOperations" Nullable="false">
+                    <ReferentialConstraint Property="operation_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="operation_ID" Type="Edm.Guid" Nullable="false"/>
+                <NavigationProperty Name="technician" Type="EquipmentMaintenance.Technicians" Nullable="false">
+                    <ReferentialConstraint Property="technician_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="technician_ID" Type="Edm.Guid" Nullable="false"/>
+            </EntityType>
+            <EntityType Name="PartConsumptions">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="quantity" Type="Edm.Decimal" Precision="15" Scale="3" Nullable="false"/>
+                <Property Name="unitCost" Type="Edm.Decimal" Precision="15" Scale="2"/>
+                <Property Name="totalCost" Type="Edm.Decimal" Precision="15" Scale="2"/>
+                <Property Name="consumedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <NavigationProperty Name="workOrder" Type="EquipmentMaintenance.WorkOrders" Nullable="false" Partner="partConsumptions">
+                    <ReferentialConstraint Property="workOrder_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="workOrder_ID" Type="Edm.Guid" Nullable="false"/>
+                <NavigationProperty Name="operation" Type="EquipmentMaintenance.WorkOrderOperations">
+                    <ReferentialConstraint Property="operation_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="operation_ID" Type="Edm.Guid"/>
+                <NavigationProperty Name="sparePart" Type="EquipmentMaintenance.SpareParts" Nullable="false">
+                    <ReferentialConstraint Property="sparePart_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="sparePart_ID" Type="Edm.Guid" Nullable="false"/>
+            </EntityType>
+            <EntityType Name="SpareParts">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="partNumber" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="partName" Type="Edm.String" MaxLength="150" Nullable="false"/>
+                <Property Name="unitOfMeasure" Type="Edm.String" MaxLength="20"/>
+                <Property Name="standardCost" Type="Edm.Decimal" Precision="15" Scale="2" DefaultValue="0"/>
+                <Property Name="stockQuantity" Type="Edm.Decimal" Precision="15" Scale="3" DefaultValue="0"/>
+            </EntityType>
+            <EntityType Name="DowntimeEvents">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="startTime" Type="Edm.DateTimeOffset" Precision="7" Nullable="false"/>
+                <Property Name="endTime" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="durationMinutes" Type="Edm.Int32"/>
+                <Property Name="reason" Type="Edm.String" MaxLength="500"/>
+                <Property Name="isPlanned" Type="Edm.Boolean" DefaultValue="false"/>
+                <NavigationProperty Name="equipment" Type="EquipmentMaintenance.Equipment" Nullable="false">
+                    <ReferentialConstraint Property="equipment_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="equipment_ID" Type="Edm.Guid" Nullable="false"/>
+                <NavigationProperty Name="workOrder" Type="EquipmentMaintenance.WorkOrders">
+                    <ReferentialConstraint Property="workOrder_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="workOrder_ID" Type="Edm.Guid"/>
+            </EntityType>
+            <EntityType Name="EquipmentHistory">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="equipmentID" Type="Edm.Guid"/>
+                <Property Name="equipmentCode" Type="Edm.String" MaxLength="30"/>
+                <Property Name="equipmentName" Type="Edm.String" MaxLength="100"/>
+                <Property Name="orderNumber" Type="Edm.String" MaxLength="30" Nullable="false"/>
+                <Property Name="orderType" Type="Edm.String" Nullable="false"/>
+                <Property Name="title" Type="Edm.String" MaxLength="150" Nullable="false"/>
+                <Property Name="priority" Type="Edm.String"/>
+                <Property Name="status" Type="Edm.String" DefaultValue="Created"/>
+                <Property Name="plannedStartDate" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="actualStartDate" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="actualEndDate" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="plannedHours" Type="Edm.Decimal" Precision="10" Scale="2"/>
+                <Property Name="actualHours" Type="Edm.Decimal" Precision="10" Scale="2"/>
+                <Property Name="actualCost" Type="Edm.Decimal" Precision="15" Scale="2" DefaultValue="0"/>
+                <Property Name="closureCode" Type="Edm.String"/>
+            </EntityType>
+            <EntityType Name="RepeatFailures">
+                <Key>
+                    <PropertyRef Name="equipmentID"/>
+                </Key>
+                <Property Name="equipmentID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="equipmentCode" Type="Edm.String" MaxLength="30"/>
+                <Property Name="equipmentName" Type="Edm.String" MaxLength="100"/>
+                <Property Name="breakdowns" Type="Edm.Int32"/>
+            </EntityType>
+            <ComplexType Name="ap_EquipmentMaintenance_reportBreakdown_photos">
+                <Property Name="fileName" Type="Edm.String" MaxLength="255"/>
+                <Property Name="mimeType" Type="Edm.String" MaxLength="100"/>
+                <Property Name="content" Type="Edm.Binary"/>
+            </ComplexType>
+            <ComplexType Name="ap_EquipmentMaintenance_convertToWorkOrder_operations">
+                <Property Name="operationName" Type="Edm.String" MaxLength="150"/>
+                <Property Name="plannedHours" Type="Edm.Decimal" Precision="10" Scale="2"/>
+                <Property Name="isMandatory" Type="Edm.Boolean"/>
+            </ComplexType>
+            <Action Name="reportBreakdown" IsBound="false">
+                <Parameter Name="equipment" Type="Edm.Guid"/>
+                <Parameter Name="symptom" Type="Edm.String" MaxLength="255"/>
+                <Parameter Name="description" Type="Edm.String" MaxLength="1000"/>
+                <Parameter Name="requestedPriority" Type="Edm.String"/>
+                <Parameter Name="safetyImpact" Type="Edm.String"/>
+                <Parameter Name="productionImpact" Type="Edm.String"/>
+                <Parameter Name="category" Type="Edm.String"/>
+                <Parameter Name="reportedBy" Type="Edm.String" MaxLength="255"/>
+                <Parameter Name="photos" Type="Collection(EquipmentMaintenance.ap_EquipmentMaintenance_reportBreakdown_photos)" Nullable="true"/>
+                <ReturnType Type="EquipmentMaintenance.MaintenanceRequests"/>
+            </Action>
+            <Action Name="createPreventiveOrder" IsBound="false">
+                <ReturnType Type="Collection(EquipmentMaintenance.WorkOrders)"/>
+            </Action>
+            <Action Name="convertToWorkOrder" IsBound="false">
+                <Parameter Name="RequestID" Type="Edm.Guid"/>
+                <Parameter Name="orderType" Type="Edm.String"/>
+                <Parameter Name="category" Type="Edm.String"/>
+                <Parameter Name="plannedStartDate" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Parameter Name="plannedEndDate" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Parameter Name="estimatedCost" Type="Edm.Decimal" Precision="15" Scale="2"/>
+                <Parameter Name="operations" Type="Collection(EquipmentMaintenance.ap_EquipmentMaintenance_convertToWorkOrder_operations)" Nullable="true"/>
+                <ReturnType Type="EquipmentMaintenance.WorkOrders"/>
+            </Action>
+            <Action Name="assignTechnician" IsBound="false">
+                <Parameter Name="WorkOrderID" Type="Edm.Guid"/>
+                <Parameter Name="TechnicianID" Type="Edm.Guid"/>
+                <Parameter Name="isLead" Type="Edm.Boolean"/>
+                <ReturnType Type="EquipmentMaintenance.WorkOrders"/>
+            </Action>
+            <Action Name="releaseOrder" IsBound="false">
+                <Parameter Name="WorkOrderID" Type="Edm.Guid"/>
+                <ReturnType Type="EquipmentMaintenance.WorkOrders"/>
+            </Action>
+            <Action Name="confirmOperation" IsBound="false">
+                <Parameter Name="WorkOrderID" Type="Edm.Guid"/>
+                <Parameter Name="OperationID" Type="Edm.Guid"/>
+                <Parameter Name="TechnicianID" Type="Edm.Guid"/>
+                <Parameter Name="startTime" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Parameter Name="stopTime" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Parameter Name="workDescription" Type="Edm.String" MaxLength="1000"/>
+                <Parameter Name="findings" Type="Edm.String" MaxLength="1000"/>
+                <Parameter Name="meterReading" Type="Edm.Decimal" Precision="15" Scale="3"/>
+                <Parameter Name="markCompleted" Type="Edm.Boolean"/>
+                <ReturnType Type="EquipmentMaintenance.WorkOrderOperations"/>
+            </Action>
+            <Action Name="completeOrder" IsBound="false">
+                <Parameter Name="WorkOrderID" Type="Edm.Guid"/>
+                <Parameter Name="completionRemarks" Type="Edm.String"/>
+                <Parameter Name="closureCode" Type="Edm.String" MaxLength="30"/>
+                <ReturnType Type="EquipmentMaintenance.WorkOrders"/>
+            </Action>
+            <Action Name="closeOrder" IsBound="false">
+                <Parameter Name="WorkOrderID" Type="Edm.Guid"/>
+                <ReturnType Type="EquipmentMaintenance.WorkOrders"/>
+            </Action>
+            <Action Name="consumePart" IsBound="false">
+                <Parameter Name="WorkOrderID" Type="Edm.Guid"/>
+                <Parameter Name="OperationID" Type="Edm.Guid"/>
+                <Parameter Name="SparePartID" Type="Edm.Guid"/>
+                <Parameter Name="TechnicianID" Type="Edm.Guid"/>
+                <Parameter Name="quantity" Type="Edm.Decimal" Precision="15" Scale="3"/>
+                <ReturnType Type="EquipmentMaintenance.PartConsumptions"/>
+            </Action>
+            <Action Name="approveWorkOrder" IsBound="false">
+                <Parameter Name="WorkOrderID" Type="Edm.Guid"/>
+                <Parameter Name="remarks" Type="Edm.String" MaxLength="500"/>
+                <ReturnType Type="EquipmentMaintenance.WorkOrders"/>
+            </Action>
+            <Action Name="rejectWorkOrder" IsBound="false">
+                <Parameter Name="WorkOrderID" Type="Edm.Guid"/>
+                <Parameter Name="remarks" Type="Edm.String" MaxLength="500"/>
+                <ReturnType Type="EquipmentMaintenance.WorkOrders"/>
+            </Action>
+            <Action Name="checkSLABreaches" IsBound="false">
+                <ReturnType Type="Edm.Int32"/>
+            </Action>
+            <Annotations Target="EquipmentMaintenance.EquipmentLocations/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.EquipmentLocations/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.EquipmentLocations/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.EquipmentLocations/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.EquipmentLocations/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.Equipment/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.Equipment/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.Equipment/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.Equipment/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.Equipment/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.Equipment/criticality">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Low"/>
+                            <PropertyValue Property="Value" String="Low"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Medium"/>
+                            <PropertyValue Property="Value" String="Medium"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="High"/>
+                            <PropertyValue Property="Value" String="High"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Critical"/>
+                            <PropertyValue Property="Value" String="Critical"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.MaintenancePlans/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.MaintenancePlans/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.MaintenancePlans/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.MaintenancePlans/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.MaintenancePlans/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.MaintenancePlans/triggerType">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Calendar"/>
+                            <PropertyValue Property="Value" String="Calendar"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Meter"/>
+                            <PropertyValue Property="Value" String="Meter"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.EquipmentReadings/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.EquipmentReadings/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.EquipmentReadings/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.EquipmentReadings/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.EquipmentReadings/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.MaintenanceDocuments/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.MaintenanceDocuments/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.MaintenanceDocuments/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.MaintenanceDocuments/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.MaintenanceDocuments/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.MaintenanceDocuments/mimeType">
+                <Annotation Term="Core.IsMediaType" Bool="true"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.MaintenanceDocuments/documentType">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Photo"/>
+                            <PropertyValue Property="Value" String="Photo"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Manual"/>
+                            <PropertyValue Property="Value" String="Manual"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Report"/>
+                            <PropertyValue Property="Value" String="Report"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.MaintenanceDocuments/content">
+                <Annotation Term="Core.MediaType" Path="mimeType"/>
+                <Annotation Term="Core.ContentDisposition">
+                    <Record Type="Core.ContentDispositionType">
+                        <PropertyValue Property="Filename" Path="fileName"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.MaintenanceRequests/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.MaintenanceRequests/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.MaintenanceRequests/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.MaintenanceRequests/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.MaintenanceRequests/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.MaintenanceRequests/requestedPriority">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Low"/>
+                            <PropertyValue Property="Value" String="Low"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Medium"/>
+                            <PropertyValue Property="Value" String="Medium"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="High"/>
+                            <PropertyValue Property="Value" String="High"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Critical"/>
+                            <PropertyValue Property="Value" String="Critical"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.MaintenanceRequests/priority">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Low"/>
+                            <PropertyValue Property="Value" String="Low"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Medium"/>
+                            <PropertyValue Property="Value" String="Medium"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="High"/>
+                            <PropertyValue Property="Value" String="High"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Critical"/>
+                            <PropertyValue Property="Value" String="Critical"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.MaintenanceRequests/safetyImpact">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="None"/>
+                            <PropertyValue Property="Value" String="None"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Low"/>
+                            <PropertyValue Property="Value" String="Low"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Medium"/>
+                            <PropertyValue Property="Value" String="Medium"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="High"/>
+                            <PropertyValue Property="Value" String="High"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.MaintenanceRequests/productionImpact">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="None"/>
+                            <PropertyValue Property="Value" String="None"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Low"/>
+                            <PropertyValue Property="Value" String="Low"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Medium"/>
+                            <PropertyValue Property="Value" String="Medium"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="High"/>
+                            <PropertyValue Property="Value" String="High"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.MaintenanceRequests/category">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Mechanical"/>
+                            <PropertyValue Property="Value" String="Mechanical"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Electrical"/>
+                            <PropertyValue Property="Value" String="Electrical"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Instrumentation"/>
+                            <PropertyValue Property="Value" String="Instrumentation"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Other"/>
+                            <PropertyValue Property="Value" String="Other"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.MaintenanceRequests/status">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Submitted"/>
+                            <PropertyValue Property="Value" String="Submitted"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="UnderReview"/>
+                            <PropertyValue Property="Value" String="UnderReview"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Converted"/>
+                            <PropertyValue Property="Value" String="Converted"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Rejected"/>
+                            <PropertyValue Property="Value" String="Rejected"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.WorkOrders/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.WorkOrders/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.WorkOrders/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.WorkOrders/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.WorkOrders/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.WorkOrders/orderType">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Breakdown"/>
+                            <PropertyValue Property="Value" String="Breakdown"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Corrective"/>
+                            <PropertyValue Property="Value" String="Corrective"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Preventive"/>
+                            <PropertyValue Property="Value" String="Preventive"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.WorkOrders/priority">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Low"/>
+                            <PropertyValue Property="Value" String="Low"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Medium"/>
+                            <PropertyValue Property="Value" String="Medium"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="High"/>
+                            <PropertyValue Property="Value" String="High"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Critical"/>
+                            <PropertyValue Property="Value" String="Critical"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.WorkOrders/status">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Created"/>
+                            <PropertyValue Property="Value" String="Created"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Planned"/>
+                            <PropertyValue Property="Value" String="Planned"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Assigned"/>
+                            <PropertyValue Property="Value" String="Assigned"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Released"/>
+                            <PropertyValue Property="Value" String="Released"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="InProgress"/>
+                            <PropertyValue Property="Value" String="InProgress"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Completed"/>
+                            <PropertyValue Property="Value" String="Completed"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Closed"/>
+                            <PropertyValue Property="Value" String="Closed"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.WorkOrders/approvalStatus">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="NotRequired"/>
+                            <PropertyValue Property="Value" String="NotRequired"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Pending"/>
+                            <PropertyValue Property="Value" String="Pending"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Approved"/>
+                            <PropertyValue Property="Value" String="Approved"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Rejected"/>
+                            <PropertyValue Property="Value" String="Rejected"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.WorkOrders/closureCode">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Repaired"/>
+                            <PropertyValue Property="Value" String="Repaired"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Replaced"/>
+                            <PropertyValue Property="Value" String="Replaced"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Adjusted"/>
+                            <PropertyValue Property="Value" String="Adjusted"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="NoFaultFound"/>
+                            <PropertyValue Property="Value" String="NoFaultFound"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Other"/>
+                            <PropertyValue Property="Value" String="Other"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.WorkOrderOperations/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.WorkOrderOperations/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.WorkOrderOperations/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.WorkOrderOperations/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.WorkOrderOperations/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.WorkOrderOperations/status">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Pending"/>
+                            <PropertyValue Property="Value" String="Pending"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="InProgress"/>
+                            <PropertyValue Property="Value" String="InProgress"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Completed"/>
+                            <PropertyValue Property="Value" String="Completed"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.TechnicianAssignments/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.TechnicianAssignments/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.TechnicianAssignments/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.TechnicianAssignments/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.TechnicianAssignments/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.Technicians/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.Technicians/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.Technicians/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.Technicians/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.Technicians/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.TimeConfirmations/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.TimeConfirmations/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.TimeConfirmations/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.TimeConfirmations/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.TimeConfirmations/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.PartConsumptions/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.PartConsumptions/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.PartConsumptions/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.PartConsumptions/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.PartConsumptions/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.SpareParts/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.SpareParts/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.SpareParts/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.SpareParts/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.SpareParts/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.DowntimeEvents/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.DowntimeEvents/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.DowntimeEvents/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.DowntimeEvents/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.DowntimeEvents/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.reportBreakdown()/requestedPriority">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Low"/>
+                            <PropertyValue Property="Value" String="Low"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Medium"/>
+                            <PropertyValue Property="Value" String="Medium"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="High"/>
+                            <PropertyValue Property="Value" String="High"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Critical"/>
+                            <PropertyValue Property="Value" String="Critical"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.reportBreakdown()/safetyImpact">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="None"/>
+                            <PropertyValue Property="Value" String="None"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Low"/>
+                            <PropertyValue Property="Value" String="Low"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Medium"/>
+                            <PropertyValue Property="Value" String="Medium"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="High"/>
+                            <PropertyValue Property="Value" String="High"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.reportBreakdown()/productionImpact">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="None"/>
+                            <PropertyValue Property="Value" String="None"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Low"/>
+                            <PropertyValue Property="Value" String="Low"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Medium"/>
+                            <PropertyValue Property="Value" String="Medium"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="High"/>
+                            <PropertyValue Property="Value" String="High"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.reportBreakdown()/category">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Mechanical"/>
+                            <PropertyValue Property="Value" String="Mechanical"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Electrical"/>
+                            <PropertyValue Property="Value" String="Electrical"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Instrumentation"/>
+                            <PropertyValue Property="Value" String="Instrumentation"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Other"/>
+                            <PropertyValue Property="Value" String="Other"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.convertToWorkOrder()/orderType">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Breakdown"/>
+                            <PropertyValue Property="Value" String="Breakdown"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Corrective"/>
+                            <PropertyValue Property="Value" String="Corrective"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Preventive"/>
+                            <PropertyValue Property="Value" String="Preventive"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.convertToWorkOrder()/category">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Mechanical"/>
+                            <PropertyValue Property="Value" String="Mechanical"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Electrical"/>
+                            <PropertyValue Property="Value" String="Electrical"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Instrumentation"/>
+                            <PropertyValue Property="Value" String="Instrumentation"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Other"/>
+                            <PropertyValue Property="Value" String="Other"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.EntityContainer/EquipmentHistory">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.EquipmentHistory/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.EquipmentHistory/orderType">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Breakdown"/>
+                            <PropertyValue Property="Value" String="Breakdown"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Corrective"/>
+                            <PropertyValue Property="Value" String="Corrective"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Preventive"/>
+                            <PropertyValue Property="Value" String="Preventive"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.EquipmentHistory/priority">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Low"/>
+                            <PropertyValue Property="Value" String="Low"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Medium"/>
+                            <PropertyValue Property="Value" String="Medium"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="High"/>
+                            <PropertyValue Property="Value" String="High"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Critical"/>
+                            <PropertyValue Property="Value" String="Critical"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.EquipmentHistory/status">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Created"/>
+                            <PropertyValue Property="Value" String="Created"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Planned"/>
+                            <PropertyValue Property="Value" String="Planned"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Assigned"/>
+                            <PropertyValue Property="Value" String="Assigned"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Released"/>
+                            <PropertyValue Property="Value" String="Released"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="InProgress"/>
+                            <PropertyValue Property="Value" String="InProgress"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Completed"/>
+                            <PropertyValue Property="Value" String="Completed"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Closed"/>
+                            <PropertyValue Property="Value" String="Closed"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.EquipmentHistory/closureCode">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Repaired"/>
+                            <PropertyValue Property="Value" String="Repaired"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Replaced"/>
+                            <PropertyValue Property="Value" String="Replaced"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Adjusted"/>
+                            <PropertyValue Property="Value" String="Adjusted"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="NoFaultFound"/>
+                            <PropertyValue Property="Value" String="NoFaultFound"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Other"/>
+                            <PropertyValue Property="Value" String="Other"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.EntityContainer/RepeatFailures">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.RepeatFailures/equipmentID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="EquipmentMaintenance.RepeatFailures/breakdowns">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

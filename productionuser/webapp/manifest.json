@@ -1,0 +1,151 @@
+{
+  "_version": "1.90.0",
+  "sap.app": {
+    "id": "productionuser",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.34.0",
+      "toolsId": "26d9d151-cf67-4c6e-994a-509490dca4e0"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/equipment-maintenance/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.154.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "productionuser.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "productionuser.view",
+        "async": true,
+        "viewPath": "productionuser.view"
+      },
+      "routes": [
+        {
+          "name": "RouteReportBreakdown",
+          "pattern": "report-breakdown",
+          "target": [
+            "TargetReportBreakdown"
+          ]
+        },
+        {
+          "name": "RouteMyRequests",
+          "pattern": "my-requests",
+          "target": [
+            "TargetMyRequests"
+          ]
+        },
+        {
+          "name": "RouteProductionUser",
+          "pattern": ":?query:",
+          "target": [
+            "TargetProductionUser"
+          ]
+        },
+        {
+          "name": "RouteRequestDetails",
+          "pattern": "request/{requestId}",
+          "target": [
+            "TargetRequestDetails"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetProductionUser": {
+          "id": "ProductionUser",
+          "name": "ProductionUser"
+        },
+        "TargetReportBreakdown": {
+          "id": "ReportBreakdown",
+          "name": "ReportBreakdown"
+        },
+        "TargetMyRequests": {
+          "id": "MyRequests",
+          "name": "MyRequests"
+        },
+        "TargetRequestDetails": {
+          "id": "RequestDetails",
+          "name": "RequestDetails"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "productionuser.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

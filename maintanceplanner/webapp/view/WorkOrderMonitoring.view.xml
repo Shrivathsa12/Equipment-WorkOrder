@@ -1,0 +1,438 @@
+<mvc:View
+    id="workOrderMonitoringView"
+    controllerName="maintanceplanner.controller.WorkOrderMonitoring"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        id="workOrderMonitoringPage"
+        title="Work Order Monitoring"
+        showNavButton="true"
+        navButtonPress=".onNavBack"
+    >
+        <content>
+            <VBox
+                id="workOrderMonitoringContent"
+                class="sapUiContentPadding"
+                width="100%"
+            >
+                <HBox
+                    id="monitoringHeader"
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                    wrap="Wrap"
+                >
+                    <VBox id="monitoringHeaderText">
+                        <Title
+                            id="monitoringTitle"
+                            text="Work Order Overview"
+                            level="H2"
+                        />
+                        <Text
+                            id="monitoringSubtitle"
+                            text="Monitor work order status, schedules and approvals"
+                        />
+                    </VBox>
+
+                    <Button
+                        id="monitoringRefreshButton"
+                        text="Refresh"
+                        icon="sap-icon://refresh"
+                        press=".onRefresh"
+                    />
+                </HBox>
+
+                <Title
+                    id="monitoringKpiTitle"
+                    text="Work Order Summary"
+                    level="H3"
+                    class="sapUiMediumMarginTop sapUiSmallMarginBottom"
+                />
+
+                <HBox
+                    id="monitoringKpiContainer"
+                    wrap="Wrap"
+                    class="sapUiSmallMarginBottom"
+                >
+                    <VBox
+                        id="totalOrdersCard"
+                        class="plannerKpiCard"
+                    >
+                        <Text
+                            id="totalOrdersLabel"
+                            text="Total Work Orders"
+                        />
+                        <Title
+                            id="totalOrdersValue"
+                            text="{monitoring>/total}"
+                            level="H1"
+                        />
+                    </VBox>
+
+                    <VBox
+                        id="createdOrdersCard"
+                        class="plannerKpiCard"
+                    >
+                        <Text
+                            id="createdOrdersLabel"
+                            text="Created"
+                        />
+                        <Title
+                            id="createdOrdersValue"
+                            text="{monitoring>/created}"
+                            level="H1"
+                        />
+                    </VBox>
+
+                    <VBox
+                        id="plannedOrdersCard"
+                        class="plannerKpiCard"
+                    >
+                        <Text
+                            id="plannedOrdersLabel"
+                            text="Planned"
+                        />
+                        <Title
+                            id="plannedOrdersValue"
+                            text="{monitoring>/planned}"
+                            level="H1"
+                        />
+                    </VBox>
+
+                    <VBox
+                        id="assignedOrdersCard"
+                        class="plannerKpiCard"
+                    >
+                        <Text
+                            id="assignedOrdersLabel"
+                            text="Assigned"
+                        />
+                        <Title
+                            id="assignedOrdersValue"
+                            text="{monitoring>/assigned}"
+                            level="H1"
+                        />
+                    </VBox>
+
+                    <VBox
+                        id="releasedOrdersCard"
+                        class="plannerKpiCard"
+                    >
+                        <Text
+                            id="releasedOrdersLabel"
+                            text="Released"
+                        />
+                        <Title
+                            id="releasedOrdersValue"
+                            text="{monitoring>/released}"
+                            level="H1"
+                        />
+                    </VBox>
+
+                    <VBox
+                        id="inProgressOrdersCard"
+                        class="plannerKpiCard"
+                    >
+                        <Text
+                            id="inProgressOrdersLabel"
+                            text="In Progress"
+                        />
+                        <Title
+                            id="inProgressOrdersValue"
+                            text="{monitoring>/inProgress}"
+                            level="H1"
+                        />
+                    </VBox>
+
+                    <VBox
+                        id="overdueOrdersCard"
+                        class="plannerKpiCard"
+                    >
+                        <Text
+                            id="overdueOrdersLabel"
+                            text="Overdue"
+                        />
+                        <Title
+                            id="overdueOrdersValue"
+                            text="{monitoring>/overdue}"
+                            level="H1"
+                        />
+                    </VBox>
+
+                    <VBox
+                        id="pendingApprovalCard"
+                        class="plannerKpiCard"
+                    >
+                        <Text
+                            id="pendingApprovalLabel"
+                            text="Pending Approval"
+                        />
+                        <Title
+                            id="pendingApprovalValue"
+                            text="{monitoring>/pendingApproval}"
+                            level="H1"
+                        />
+                    </VBox>
+                </HBox>
+
+                <Title
+                    id="monitoringListTitle"
+                    text="Work Orders"
+                    level="H3"
+                    class="sapUiMediumMarginTop sapUiSmallMarginBottom"
+                />
+
+                <HBox
+                    id="monitoringFilterContainer"
+                    wrap="Wrap"
+                    alignItems="Center"
+                    class="sapUiSmallMarginBottom"
+                >
+                    <SearchField
+                        id="workOrderSearchField"
+                        width="18rem"
+                        placeholder="Search order or equipment"
+                        liveChange=".onSearch"
+                    />
+
+                    <Select
+                        id="workOrderStatusFilter"
+                        width="12rem"
+                        selectedKey="All"
+                        change=".onFilterChange"
+                        class="sapUiSmallMarginBegin"
+                    >
+                        <core:Item
+                            id="statusAllItem"
+                            key="All"
+                            text="All Statuses"
+                        />
+                        <core:Item
+                            id="statusCreatedItem"
+                            key="Created"
+                            text="Created"
+                        />
+                        <core:Item
+                            id="statusPlannedItem"
+                            key="Planned"
+                            text="Planned"
+                        />
+                        <core:Item
+                            id="statusAssignedItem"
+                            key="Assigned"
+                            text="Assigned"
+                        />
+                        <core:Item
+                            id="statusReleasedItem"
+                            key="Released"
+                            text="Released"
+                        />
+                        <core:Item
+                            id="statusInProgressItem"
+                            key="InProgress"
+                            text="In Progress"
+                        />
+                        <core:Item
+                            id="statusCompletedItem"
+                            key="Completed"
+                            text="Completed"
+                        />
+                        <core:Item
+                            id="statusClosedItem"
+                            key="Closed"
+                            text="Closed"
+                        />
+                    </Select>
+
+                    <Select
+                        id="workOrderPriorityFilter"
+                        width="10rem"
+                        selectedKey="All"
+                        change=".onFilterChange"
+                        class="sapUiSmallMarginBegin"
+                    >
+                        <core:Item
+                            id="priorityAllItem"
+                            key="All"
+                            text="All Priorities"
+                        />
+                        <core:Item
+                            id="priorityCriticalItem"
+                            key="Critical"
+                            text="Critical"
+                        />
+                        <core:Item
+                            id="priorityHighItem"
+                            key="High"
+                            text="High"
+                        />
+                        <core:Item
+                            id="priorityMediumItem"
+                            key="Medium"
+                            text="Medium"
+                        />
+                        <core:Item
+                            id="priorityLowItem"
+                            key="Low"
+                            text="Low"
+                        />
+                    </Select>
+
+                    <Select
+                        id="workOrderTypeFilter"
+                        width="12rem"
+                        selectedKey="All"
+                        change=".onFilterChange"
+                        class="sapUiSmallMarginBegin"
+                    >
+                        <core:Item
+                            id="typeAllItem"
+                            key="All"
+                            text="All Types"
+                        />
+                        <core:Item
+                            id="typeBreakdownItem"
+                            key="Breakdown"
+                            text="Breakdown"
+                        />
+                        <core:Item
+                            id="typeCorrectiveItem"
+                            key="Corrective"
+                            text="Corrective"
+                        />
+                        <core:Item
+                            id="typePreventiveItem"
+                            key="Preventive"
+                            text="Preventive"
+                        />
+                    </Select>
+                </HBox>
+
+                <Table
+                    id="workOrderMonitoringTable"
+                    items="{monitoring>/filteredOrders}"
+                    growing="true"
+                    growingThreshold="20"
+                    noDataText="No work orders found"
+                    mode="None"
+                    inset="false"
+                >
+                    <columns>
+                        <Column id="monitoringOrderColumn">
+                            <Text
+                                id="monitoringOrderColumnText"
+                                text="Order Number"
+                            />
+                        </Column>
+                        <Column id="monitoringEquipmentColumn">
+                            <Text
+                                id="monitoringEquipmentColumnText"
+                                text="Equipment"
+                            />
+                        </Column>
+                        <Column id="monitoringTypeColumn">
+                            <Text
+                                id="monitoringTypeColumnText"
+                                text="Type"
+                            />
+                        </Column>
+                        <Column id="monitoringPriorityColumn">
+                            <Text
+                                id="monitoringPriorityColumnText"
+                                text="Priority"
+                            />
+                        </Column>
+                        <Column id="monitoringStatusColumn">
+                            <Text
+                                id="monitoringStatusColumnText"
+                                text="Status"
+                            />
+                        </Column>
+                        <Column id="monitoringStartColumn">
+                            <Text
+                                id="monitoringStartColumnText"
+                                text="Planned Start"
+                            />
+                        </Column>
+                        <Column id="monitoringEndColumn">
+                            <Text
+                                id="monitoringEndColumnText"
+                                text="Planned End"
+                            />
+                        </Column>
+                        <Column id="monitoringApprovalColumn">
+                            <Text
+                                id="monitoringApprovalColumnText"
+                                text="Approval"
+                            />
+                        </Column>
+                        <Column id="monitoringOverdueColumn">
+                            <Text
+                                id="monitoringOverdueColumnText"
+                                text="Schedule"
+                            />
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem
+                            id="monitoringWorkOrderRow"
+                            type="Navigation"
+                            press=".onOpenWorkOrder"
+                        >
+                            <cells>
+                                <Text
+                                    id="monitoringOrderNumber"
+                                    text="{monitoring>orderNumber}"
+                                />
+                                <VBox id="monitoringEquipmentCell">
+                                    <Text
+                                        id="monitoringEquipmentCode"
+                                        text="{monitoring>equipmentCode}"
+                                    />
+                                    <Text
+                                        id="monitoringEquipmentName"
+                                        text="{monitoring>equipmentName}"
+                                    />
+                                </VBox>
+                                <Text
+                                    id="monitoringOrderType"
+                                    text="{monitoring>orderType}"
+                                />
+                                <ObjectStatus
+                                    id="monitoringPriority"
+                                    text="{monitoring>priority}"
+                                    state="{monitoring>priorityState}"
+                                />
+                                <ObjectStatus
+                                    id="monitoringStatus"
+                                    text="{monitoring>statusText}"
+                                    state="{monitoring>statusState}"
+                                />
+                                <Text
+                                    id="monitoringPlannedStart"
+                                    text="{monitoring>plannedStartText}"
+                                />
+                                <Text
+                                    id="monitoringPlannedEnd"
+                                    text="{monitoring>plannedEndText}"
+                                />
+                                <ObjectStatus
+                                    id="monitoringApproval"
+                                    text="{monitoring>approvalText}"
+                                    state="{monitoring>approvalState}"
+                                />
+                                <ObjectStatus
+                                    id="monitoringScheduleStatus"
+                                    text="{monitoring>scheduleText}"
+                                    state="{monitoring>scheduleState}"
+                                />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

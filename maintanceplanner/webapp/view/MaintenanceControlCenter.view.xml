@@ -1,0 +1,565 @@
+<mvc:View
+    controllerName="maintanceplanner.controller.MaintenanceControlCenter"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        id="maintenanceControlCenterPage"
+        title="Preventive Maintenance Control Center"
+        showNavButton="true"
+        navButtonPress=".onNavBack"
+        busy="{maintenanceControl>/busy}"
+    >
+        <content>
+            <IconTabBar
+                id="maintenanceControlTabBar"
+                expandable="false"
+                selectedKey="duePlans"
+            >
+                <items>
+                    <IconTabFilter
+                        id="mccDuePlansTab"
+                        key="duePlans"
+                        text="Maintenance Due Plans"
+                        icon="sap-icon://calendar"
+                    >
+                        <content>
+                            <Table
+                                id="mccDuePlansTable"
+                                items="{maintenanceControl>/plans}"
+                                growing="true"
+                                growingThreshold="20"
+                                inset="false"
+                            >
+                                <headerToolbar>
+                                    <OverflowToolbar id="mccDuePlansToolbar">
+                                        <Title
+                                            id="mccDuePlansTitle"
+                                            text="Maintenance Due Plans"
+                                            level="H3"
+                                        />
+                                        <ToolbarSpacer id="mccDuePlansSpacer" />
+                                        <Button
+                                            id="mccDuePlansRefresh"
+                                            text="Refresh"
+                                            icon="sap-icon://refresh"
+                                            press=".onRefresh"
+                                        />
+                                    </OverflowToolbar>
+                                </headerToolbar>
+                                <columns>
+                                    <Column id="mccPlanCodeColumn">
+                                        <Text
+                                            id="mccPlanCodeHeader"
+                                            text="Plan Code"
+                                        />
+                                    </Column>
+                                    <Column id="mccPlanNameColumn">
+                                        <Text
+                                            id="mccPlanNameHeader"
+                                            text="Plan Name"
+                                        />
+                                    </Column>
+                                    <Column id="mccPlanEquipmentColumn">
+                                        <Text
+                                            id="mccPlanEquipmentHeader"
+                                            text="Equipment"
+                                        />
+                                    </Column>
+                                    <Column id="mccPlanEquipmentCodeColumn">
+                                        <Text
+                                            id="mccPlanEquipmentCodeHeader"
+                                            text="Equipment Code"
+                                        />
+                                    </Column>
+                                    <Column id="mccPlanTriggerColumn">
+                                        <Text
+                                            id="mccPlanTriggerHeader"
+                                            text="Trigger Type"
+                                        />
+                                    </Column>
+                                    <Column id="mccPlanDueDateColumn">
+                                        <Text
+                                            id="mccPlanDueDateHeader"
+                                            text="Next Due Date"
+                                        />
+                                    </Column>
+                                    <Column id="mccPlanDueReadingColumn">
+                                        <Text
+                                            id="mccPlanDueReadingHeader"
+                                            text="Next Due Reading"
+                                        />
+                                    </Column>
+                                    <Column id="mccPlanCurrentReadingColumn">
+                                        <Text
+                                            id="mccPlanCurrentReadingHeader"
+                                            text="Current Reading"
+                                        />
+                                    </Column>
+                                    <Column id="mccPlanDueStatusColumn">
+                                        <Text
+                                            id="mccPlanDueStatusHeader"
+                                            text="Due Status"
+                                        />
+                                    </Column>
+                                    <Column id="mccPlanActiveColumn">
+                                        <Text
+                                            id="mccPlanActiveHeader"
+                                            text="Active"
+                                        />
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem id="mccDuePlanRow">
+                                        <cells>
+                                            <Text
+                                                id="mccPlanCodeCell"
+                                                text="{maintenanceControl>planCode}"
+                                            />
+                                            <Text
+                                                id="mccPlanNameCell"
+                                                text="{maintenanceControl>planName}"
+                                            />
+                                            <Text
+                                                id="mccPlanEquipmentCell"
+                                                text="{maintenanceControl>equipment/equipmentName}"
+                                            />
+                                            <Text
+                                                id="mccPlanEquipmentCodeCell"
+                                                text="{maintenanceControl>equipment/equipmentCode}"
+                                            />
+                                            <Text
+                                                id="mccPlanTriggerCell"
+                                                text="{maintenanceControl>triggerType}"
+                                            />
+                                            <Text
+                                                id="mccPlanDueDateCell"
+                                                text="{
+                                                    path: 'maintenanceControl>nextDueDate',
+                                                    formatter: '.formatter.formatDateOnly'
+                                                }"
+                                            />
+                                            <Text
+                                                id="mccPlanDueReadingCell"
+                                                text="{
+                                                    path: 'maintenanceControl>nextDueReading',
+                                                    formatter: '.formatter.formatNumber'
+                                                }"
+                                            />
+                                            <Text
+                                                id="mccPlanCurrentReadingCell"
+                                                text="{
+                                                    path: 'maintenanceControl>equipment/currentReading',
+                                                    formatter: '.formatter.formatNumber'
+                                                }"
+                                            />
+                                            <ObjectStatus
+                                                id="mccPlanDueStatusCell"
+                                                text="{maintenanceControl>dueStatusText}"
+                                                state="{maintenanceControl>dueStatusState}"
+                                            />
+                                            <ObjectStatus
+                                                id="mccPlanActiveCell"
+                                                text="{
+                                                    path: 'maintenanceControl>isActive',
+                                                    formatter: '.formatter.activeText'
+                                                }"
+                                                state="{
+                                                    path: 'maintenanceControl>isActive',
+                                                    formatter: '.formatter.activeState'
+                                                }"
+                                            />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </content>
+                    </IconTabFilter>
+
+                    <IconTabFilter
+                        id="mccPreventiveOrdersTab"
+                        key="preventiveOrders"
+                        text="Preventive Work Orders"
+                        icon="sap-icon://wrench"
+                    >
+                        <content>
+                            <Table
+                                id="mccPreventiveOrdersTable"
+                                items="{maintenanceControl>/preventiveOrders}"
+                                growing="true"
+                                growingThreshold="20"
+                                inset="false"
+                            >
+                                <headerToolbar>
+                                    <OverflowToolbar
+                                        id="mccPreventiveOrdersToolbar"
+                                    >
+                                        <Title
+                                            id="mccPreventiveOrdersTitle"
+                                            text="Preventive Work Orders"
+                                            level="H3"
+                                        />
+                                        <ToolbarSpacer
+                                            id="mccPreventiveOrdersSpacer"
+                                        />
+                                        <Button
+                                            id="mccPreventiveOrdersRefresh"
+                                            text="Refresh"
+                                            icon="sap-icon://refresh"
+                                            press=".onRefresh"
+                                        />
+                                    </OverflowToolbar>
+                                </headerToolbar>
+                                <columns>
+                                    <Column id="mccOrderNumberColumn">
+                                        <Text
+                                            id="mccOrderNumberHeader"
+                                            text="Order Number"
+                                        />
+                                    </Column>
+                                    <Column id="mccOrderTitleColumn">
+                                        <Text
+                                            id="mccOrderTitleHeader"
+                                            text="Title"
+                                        />
+                                    </Column>
+                                    <Column id="mccOrderEquipmentColumn">
+                                        <Text
+                                            id="mccOrderEquipmentHeader"
+                                            text="Equipment"
+                                        />
+                                    </Column>
+                                    <Column id="mccOrderEquipmentCodeColumn">
+                                        <Text
+                                            id="mccOrderEquipmentCodeHeader"
+                                            text="Equipment Code"
+                                        />
+                                    </Column>
+                                    <Column id="mccOrderStartColumn">
+                                        <Text
+                                            id="mccOrderStartHeader"
+                                            text="Planned Start"
+                                        />
+                                    </Column>
+                                    <Column id="mccOrderEndColumn">
+                                        <Text
+                                            id="mccOrderEndHeader"
+                                            text="Planned End"
+                                        />
+                                    </Column>
+                                    <Column id="mccOrderStatusColumn">
+                                        <Text
+                                            id="mccOrderStatusHeader"
+                                            text="Status"
+                                        />
+                                    </Column>
+                                    <Column id="mccOrderPriorityColumn">
+                                        <Text
+                                            id="mccOrderPriorityHeader"
+                                            text="Priority"
+                                        />
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem id="mccPreventiveOrderRow">
+                                        <cells>
+                                            <Text
+                                                id="mccOrderNumberCell"
+                                                text="{maintenanceControl>orderNumber}"
+                                            />
+                                            <Text
+                                                id="mccOrderTitleCell"
+                                                text="{maintenanceControl>title}"
+                                            />
+                                            <Text
+                                                id="mccOrderEquipmentCell"
+                                                text="{maintenanceControl>equipment/equipmentName}"
+                                            />
+                                            <Text
+                                                id="mccOrderEquipmentCodeCell"
+                                                text="{maintenanceControl>equipment/equipmentCode}"
+                                            />
+                                            <Text
+                                                id="mccOrderStartCell"
+                                                text="{
+                                                    path: 'maintenanceControl>plannedStartDate',
+                                                    formatter: '.formatter.formatDate'
+                                                }"
+                                            />
+                                            <Text
+                                                id="mccOrderEndCell"
+                                                text="{
+                                                    path: 'maintenanceControl>plannedEndDate',
+                                                    formatter: '.formatter.formatDate'
+                                                }"
+                                            />
+                                            <ObjectStatus
+                                                id="mccOrderStatusCell"
+                                                text="{
+                                                    path: 'maintenanceControl>status',
+                                                    formatter: '.formatter.workOrderStatusText'
+                                                }"
+                                                state="{
+                                                    path: 'maintenanceControl>status',
+                                                    formatter: '.formatter.workOrderStatusState'
+                                                }"
+                                            />
+                                            <ObjectStatus
+                                                id="mccOrderPriorityCell"
+                                                text="{maintenanceControl>priority}"
+                                                state="{
+                                                    path: 'maintenanceControl>priority',
+                                                    formatter: '.formatter.priorityState'
+                                                }"
+                                            />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </content>
+                    </IconTabFilter>
+
+                    <IconTabFilter
+                        id="mccReportsTab"
+                        key="reports"
+                        text="Maintenance Reports"
+                        icon="sap-icon://business-objects-experience"
+                    >
+                        <content>
+                            <VBox id="mccReportsContainer">
+                                <Table
+                                    id="mccEquipmentHistoryTable"
+                                    items="{maintenanceControl>/equipmentHistory}"
+                                    growing="true"
+                                    growingThreshold="20"
+                                    inset="false"
+                                >
+                                    <headerToolbar>
+                                        <OverflowToolbar
+                                            id="mccEquipmentHistoryToolbar"
+                                        >
+                                            <Title
+                                                id="mccEquipmentHistoryTitle"
+                                                text="Equipment History"
+                                                level="H3"
+                                            />
+                                            <ToolbarSpacer
+                                                id="mccEquipmentHistorySpacer"
+                                            />
+                                            <Button
+                                                id="mccEquipmentHistoryRefresh"
+                                                text="Refresh"
+                                                icon="sap-icon://refresh"
+                                                press=".onRefresh"
+                                            />
+                                        </OverflowToolbar>
+                                    </headerToolbar>
+                                    <columns>
+                                        <Column
+                                            id="mccHistoryEquipmentCodeColumn"
+                                        >
+                                            <Text
+                                                id="mccHistoryEquipmentCodeHeader"
+                                                text="Equipment Code"
+                                            />
+                                        </Column>
+                                        <Column
+                                            id="mccHistoryEquipmentNameColumn"
+                                        >
+                                            <Text
+                                                id="mccHistoryEquipmentNameHeader"
+                                                text="Equipment"
+                                            />
+                                        </Column>
+                                        <Column
+                                            id="mccHistoryOrderNumberColumn"
+                                        >
+                                            <Text
+                                                id="mccHistoryOrderNumberHeader"
+                                                text="Order Number"
+                                            />
+                                        </Column>
+                                        <Column id="mccHistoryOrderTypeColumn">
+                                            <Text
+                                                id="mccHistoryOrderTypeHeader"
+                                                text="Order Type"
+                                            />
+                                        </Column>
+                                        <Column id="mccHistoryTitleColumn">
+                                            <Text
+                                                id="mccHistoryTitleHeader"
+                                                text="Title"
+                                            />
+                                        </Column>
+                                        <Column id="mccHistoryStatusColumn">
+                                            <Text
+                                                id="mccHistoryStatusHeader"
+                                                text="Status"
+                                            />
+                                        </Column>
+                                        <Column id="mccHistoryHoursColumn">
+                                            <Text
+                                                id="mccHistoryHoursHeader"
+                                                text="Actual Hours"
+                                            />
+                                        </Column>
+                                        <Column id="mccHistoryCostColumn">
+                                            <Text
+                                                id="mccHistoryCostHeader"
+                                                text="Actual Cost"
+                                            />
+                                        </Column>
+                                        <Column id="mccHistoryClosureColumn">
+                                            <Text
+                                                id="mccHistoryClosureHeader"
+                                                text="Closure Code"
+                                            />
+                                        </Column>
+                                    </columns>
+                                    <items>
+                                        <ColumnListItem
+                                            id="mccEquipmentHistoryRow"
+                                        >
+                                            <cells>
+                                                <Text
+                                                    id="mccHistoryEquipmentCodeCell"
+                                                    text="{maintenanceControl>equipmentCode}"
+                                                />
+                                                <Text
+                                                    id="mccHistoryEquipmentNameCell"
+                                                    text="{maintenanceControl>equipmentName}"
+                                                />
+                                                <Text
+                                                    id="mccHistoryOrderNumberCell"
+                                                    text="{maintenanceControl>orderNumber}"
+                                                />
+                                                <Text
+                                                    id="mccHistoryOrderTypeCell"
+                                                    text="{maintenanceControl>orderType}"
+                                                />
+                                                <Text
+                                                    id="mccHistoryTitleCell"
+                                                    text="{maintenanceControl>title}"
+                                                />
+                                                <Text
+                                                    id="mccHistoryStatusCell"
+                                                    text="{maintenanceControl>status}"
+                                                />
+                                                <Text
+                                                    id="mccHistoryHoursCell"
+                                                    text="{maintenanceControl>actualHours}"
+                                                />
+                                                <Text
+                                                    id="mccHistoryCostCell"
+                                                    text="{maintenanceControl>actualCost}"
+                                                />
+                                                <Text
+                                                    id="mccHistoryClosureCell"
+                                                    text="{maintenanceControl>closureCode}"
+                                                />
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+                                </Table>
+
+                                <Table
+                                    id="mccDowntimeSummaryTable"
+                                    items="{maintenanceControl>/downtimeSummary}"
+                                    growing="true"
+                                    growingThreshold="20"
+                                    inset="false"
+                                >
+                                    <headerToolbar>
+                                        <OverflowToolbar
+                                            id="mccDowntimeSummaryToolbar"
+                                        >
+                                            <Title
+                                                id="mccDowntimeSummaryTitle"
+                                                text="Downtime Summary"
+                                                level="H3"
+                                            />
+                                            <ToolbarSpacer
+                                                id="mccDowntimeSummarySpacer"
+                                            />
+                                            <Button
+                                                id="mccDowntimeSummaryRefresh"
+                                                text="Refresh"
+                                                icon="sap-icon://refresh"
+                                                press=".onRefresh"
+                                            />
+                                        </OverflowToolbar>
+                                    </headerToolbar>
+                                    <columns>
+                                        <Column
+                                            id="mccDowntimeEquipmentCodeColumn"
+                                        >
+                                            <Text
+                                                id="mccDowntimeEquipmentCodeHeader"
+                                                text="Equipment Code"
+                                            />
+                                        </Column>
+                                        <Column
+                                            id="mccDowntimeEquipmentNameColumn"
+                                        >
+                                            <Text
+                                                id="mccDowntimeEquipmentNameHeader"
+                                                text="Equipment"
+                                            />
+                                        </Column>
+                                        <Column id="mccDowntimeEventsColumn">
+                                            <Text
+                                                id="mccDowntimeEventsHeader"
+                                                text="Total Events"
+                                            />
+                                        </Column>
+                                        <Column id="mccDowntimeMinutesColumn">
+                                            <Text
+                                                id="mccDowntimeMinutesHeader"
+                                                text="Total Downtime (Minutes)"
+                                            />
+                                        </Column>
+                                        <Column id="mccDowntimeOpenColumn">
+                                            <Text
+                                                id="mccDowntimeOpenHeader"
+                                                text="Open Events"
+                                            />
+                                        </Column>
+                                    </columns>
+                                    <items>
+                                        <ColumnListItem
+                                            id="mccDowntimeSummaryRow"
+                                        >
+                                            <cells>
+                                                <Text
+                                                    id="mccDowntimeEquipmentCodeCell"
+                                                    text="{maintenanceControl>equipmentCode}"
+                                                />
+                                                <Text
+                                                    id="mccDowntimeEquipmentNameCell"
+                                                    text="{maintenanceControl>equipmentName}"
+                                                />
+                                                <Text
+                                                    id="mccDowntimeEventsCell"
+                                                    text="{maintenanceControl>events}"
+                                                />
+                                                <Text
+                                                    id="mccDowntimeMinutesCell"
+                                                    text="{maintenanceControl>totalMinutes}"
+                                                />
+                                                <Text
+                                                    id="mccDowntimeOpenCell"
+                                                    text="{maintenanceControl>openEvents}"
+                                                />
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+                                </Table>
+                            </VBox>
+                        </content>
+                    </IconTabFilter>
+                </items>
+            </IconTabBar>
+        </content>
+    </Page>
+</mvc:View>

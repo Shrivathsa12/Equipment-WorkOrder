@@ -1,0 +1,166 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        id="maintenancePlanDialog"
+        title="{planForm>/dialogTitle}"
+        contentWidth="35rem"
+        draggable="true"
+        resizable="true"
+    >
+        <content>
+            <VBox
+                id="maintenancePlanDialogContent"
+                class="sapUiMediumMargin"
+                gap="0.75rem"
+            >
+                <Label
+                    id="planCodeLabel"
+                    text="Plan Code"
+                />
+                <Input
+                    id="planCodeInput"
+                    value="{planForm>/planCode}"
+                    editable="false"
+                />
+
+                <Label
+                    id="planNameLabel"
+                    text="Plan Name"
+                    required="true"
+                />
+                <Input
+                    id="planNameInput"
+                    value="{planForm>/planName}"
+                    placeholder="Enter plan name"
+                />
+
+                <Label
+                    id="planEquipmentLabel"
+                    text="Equipment"
+                    required="true"
+                />
+                <Select
+                    id="planEquipmentSelect"
+                    width="100%"
+                    selectedKey="{planForm>/equipment_ID}"
+                    items="{equipment>/items}"
+                >
+                    <core:Item
+                        key="{equipment>ID}"
+                        text="{equipment>equipmentCode} - {equipment>equipmentName}"
+                    />
+                </Select>
+
+                <Label
+                    id="planTriggerLabel"
+                    text="Trigger Type"
+                    required="true"
+                />
+                <Select
+                    id="planTriggerSelect"
+                    width="100%"
+                    selectedKey="{planForm>/triggerType}"
+                    change=".onPlanTriggerChange"
+                >
+                    <items>
+                        <core:Item
+                            key="Calendar"
+                            text="Calendar"
+                        />
+                        <core:Item
+                            key="Meter"
+                            text="Meter"
+                        />
+                    </items>
+                </Select>
+
+                <Label
+                    id="planIntervalLabel"
+                    text="{= ${planForm>/triggerType} === 'Calendar' ? 'Interval (Days)' : 'Interval (Meter Units)' }"
+                    required="true"
+                />
+                <Input
+                    id="planIntervalInput"
+                    value="{planForm>/intervalValue}"
+                    type="Number"
+                    placeholder="Enter interval value"
+                />
+
+                <Label
+                    id="planLeadDaysLabel"
+                    text="Lead Days"
+                />
+                <Input
+                    id="planLeadDaysInput"
+                    value="{planForm>/leadDays}"
+                    type="Number"
+                />
+
+                <VBox
+                    id="calendarDueDateContainer"
+                    visible="{= ${planForm>/triggerType} === 'Calendar' }"
+                    gap="0.5rem"
+                >
+                    <Label
+                        id="planNextDueDateLabel"
+                        text="Next Due Date"
+                        required="true"
+                    />
+
+                    <DatePicker
+                        id="planNextDueDatePicker"
+                        value="{planForm>/nextDueDate}"
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="medium"
+                        width="100%"
+                    />
+                </VBox>
+
+                <VBox
+                    id="meterDueReadingContainer"
+                    visible="{= ${planForm>/triggerType} === 'Meter' }"
+                    gap="0.5rem"
+                >
+                    <Label
+                        id="planNextDueReadingLabel"
+                        text="Next Due Reading"
+                        required="true"
+                    />
+
+                    <Input
+                        id="planNextDueReadingInput"
+                        value="{planForm>/nextDueReading}"
+                        type="Number"
+                        placeholder="Enter next due meter reading"
+                    />
+                </VBox>
+
+                <CheckBox
+                    id="planActiveCheckbox"
+                    text="Active"
+                    selected="{planForm>/isActive}"
+                />
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button
+                id="saveMaintenancePlanButton"
+                text="Save"
+                type="Emphasized"
+                icon="sap-icon://save"
+                press=".onSavePlan"
+            />
+        </beginButton>
+
+        <endButton>
+            <Button
+                id="cancelMaintenancePlanButton"
+                text="Cancel"
+                press=".onCancelPlan"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

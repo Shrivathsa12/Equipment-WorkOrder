@@ -1,0 +1,819 @@
+/* =========================================
+   MAINTENANCE PLANNER - GLOBAL LAYOUT
+========================================= */
+
+.plannerMainLayout {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    background: #f5f7fa;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   FIXED SIDEBAR
+========================================= */
+
+.plannerSidebar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 245px;
+    min-width: 245px;
+    height: 100vh;
+
+    padding: 1.25rem 0.9rem;
+
+    background: #172b4d;
+    box-sizing: border-box;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    z-index: 1000;
+}
+
+.plannerBrand {
+    padding: 0.75rem 0.6rem 1.8rem;
+    flex-shrink: 0;
+}
+
+.plannerBrand .sapMTitle {
+    color: #ffffff !important;
+    font-size: 1.1rem !important;
+    font-weight: 700;
+}
+
+.plannerBrand .sapMText {
+    color: #c7d3e3 !important;
+    font-size: 0.8rem;
+    margin-top: 0.3rem;
+}
+
+.plannerBrandTitle {
+    color: #ffffff !important;
+    font-size: 1.1rem !important;
+}
+
+.plannerBrandSubtitle {
+    color: #c7d3e3 !important;
+    font-size: 0.8rem;
+}
+
+.plannerMenuLabel {
+    color: #91a4bd !important;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08rem;
+    padding: 0.7rem 0.6rem;
+}
+
+/* =========================================
+   SIDEBAR NAVIGATION
+========================================= */
+
+.plannerNavigation {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.5rem 0;
+    flex-shrink: 0;
+}
+
+.plannerNavButton {
+    width: 100%;
+    margin-bottom: 0.35rem;
+}
+
+.plannerNavButton .sapMBtnInner {
+    height: 2.8rem;
+    border: none;
+    border-radius: 0.45rem;
+    background: transparent;
+
+    justify-content: flex-start;
+    text-align: left;
+    padding-left: 0.8rem;
+}
+
+.plannerNavButton .sapMBtnContent,
+.plannerNavButton .sapMBtnIcon {
+    color: #dce6f2 !important;
+}
+
+.plannerNavButton:hover .sapMBtnInner {
+    background: #263f60;
+}
+
+.plannerNavButtonSelected .sapMBtnInner,
+.plannerNavActive .sapMBtnInner {
+    background: #285b91 !important;
+}
+
+.plannerNavButtonSelected .sapMBtnContent,
+.plannerNavButtonSelected .sapMBtnIcon,
+.plannerNavActive .sapMBtnContent,
+.plannerNavActive .sapMBtnIcon {
+    color: #ffffff !important;
+}
+
+.plannerSidebarFooter {
+    margin-top: auto;
+    padding: 1rem 0.6rem;
+    border-top: 1px solid #38506f;
+    gap: 0.6rem;
+}
+
+.plannerSidebarFooterText {
+    color: #dce6f2 !important;
+    font-size: 0.8rem;
+}
+
+/* =========================================
+   MAIN CONTENT - SIDEBAR OFFSET
+========================================= */
+
+.plannerContent,
+.plannerDashboardContent {
+    display: block;
+
+    width: calc(100% - 245px);
+    min-width: 0;
+    min-height: 100vh;
+
+    margin-left: 245px;
+    padding: 1.5rem 2rem;
+
+    background: #f5f7fa;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   PAGE HEADERS
+========================================= */
+
+.plannerHeader {
+    min-height: 4rem;
+
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #d5dce5;
+
+    padding: 0 0 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.plannerTopHeader {
+    min-height: 5.5rem;
+    padding: 1rem 2rem;
+
+    background: #ffffff;
+    border-bottom: 1px solid #e5e9ef;
+}
+
+.plannerPageTitle {
+    color: #172b4d !important;
+    font-size: 1.6rem !important;
+    font-weight: 700;
+}
+
+.plannerPageSubtitle {
+    color: #778399 !important;
+    font-size: 0.82rem;
+    margin-top: 0.2rem;
+}
+
+/* =========================================
+   DASHBOARD BODY
+========================================= */
+
+.plannerDashboardBody {
+    padding: 1.6rem 2rem 2rem;
+}
+
+.plannerSectionTitle {
+    color: #26364d !important;
+    font-size: 1.1rem !important;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+/* =========================================
+   KPI CARDS
+========================================= */
+
+.plannerKpiContainer {
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+}
+
+.plannerKpiCard {
+    flex: 1 1 190px;
+    min-width: 190px;
+
+    padding: 1.2rem;
+    background: #ffffff;
+
+    border: 1px solid #e4e9f0;
+    border-radius: 0.65rem;
+
+    box-sizing: border-box;
+    box-shadow: 0 2px 7px rgba(30, 50, 80, 0.04);
+}
+
+.plannerKpiLabel {
+    color: #65758b !important;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.plannerKpiIcon {
+    font-size: 1.2rem;
+    padding: 0.55rem;
+    border-radius: 0.5rem;
+}
+
+.plannerKpiBlue {
+    color: #2875c7 !important;
+    background: #eaf3fc;
+}
+
+.plannerKpiOrange {
+    color: #d88b17 !important;
+    background: #fff4df;
+}
+
+.plannerKpiRed {
+    color: #d04444 !important;
+    background: #ffeded;
+}
+
+.plannerKpiGreen {
+    color: #21966b !important;
+    background: #e6f6ef;
+}
+
+.plannerKpiValue {
+    color: #172b4d !important;
+    font-size: 1.8rem !important;
+    font-weight: 700;
+    margin-top: 0.5rem;
+}
+
+.plannerKpiDescription {
+    color: #8792a3 !important;
+    font-size: 0.75rem;
+    margin-top: 0.2rem;
+}
+
+/* =========================================
+   REQUEST SUMMARY
+========================================= */
+
+.plannerSummaryTitle {
+    margin-top: 0.3rem;
+}
+
+.plannerSummaryContainer {
+    display: flex;
+
+    background: #ffffff;
+    border: 1px solid #e8edf3;
+    border-radius: 0.65rem;
+
+    margin-bottom: 1.8rem;
+    padding: 1.1rem 0.5rem;
+}
+
+.plannerSummaryItem {
+    flex: 1 1 140px;
+    padding: 0.5rem 1.2rem;
+    border-right: 1px solid #edf0f4;
+}
+
+.plannerSummaryLabel {
+    color: #778399 !important;
+    font-size: 0.82rem;
+}
+
+.plannerSummaryValue {
+    color: #26364d !important;
+    font-size: 1.6rem !important;
+    font-weight: 700;
+    margin-top: 0.3rem;
+}
+
+/* =========================================
+   TABLE CONTAINERS
+========================================= */
+
+.plannerTableContainer,
+.plannerTableSection {
+    width: 100%;
+    min-width: 0;
+
+    background: #ffffff;
+    border: 1px solid #e4e9f0;
+    border-radius: 0.65rem;
+
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+
+    box-sizing: border-box;
+
+    box-shadow: 0 2px 8px rgba(20, 45, 78, 0.04);
+}
+
+.plannerRecentHeader {
+    margin-bottom: 1rem;
+}
+
+/* =========================================
+   FILTER TOOLBAR
+========================================= */
+
+.plannerFilterToolbar {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+
+    background: #ffffff;
+    border: 1px solid #e4e9f0;
+    border-radius: 0.5rem;
+
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+
+    min-height: 3.5rem;
+    box-sizing: border-box;
+}
+
+.plannerFilterToolbar .sapMSFF,
+.plannerFilterToolbar .sapMSlt {
+    border-radius: 0.4rem;
+}
+
+/* =========================================
+   TABLE ACTION TOOLBAR
+========================================= */
+
+.plannerTableSection .sapMOTB {
+    width: 100%;
+    min-width: 0;
+    min-height: 3.75rem;
+
+    padding: 0.35rem 0.5rem;
+
+    background: #ffffff;
+    border-bottom: 1px solid #dce3eb;
+
+    box-sizing: border-box;
+}
+
+.plannerTableSection .sapMOTB .sapMBtn {
+    flex-shrink: 0;
+}
+
+.plannerTableSection .sapMOTB .sapMBtnInner {
+    border-radius: 0.4rem;
+    white-space: nowrap;
+}
+
+.plannerTableSection .sapMOTB .sapMText,
+.plannerTableSection .sapMOTB .sapMTitle {
+    white-space: nowrap;
+}
+
+.plannerTableSection .sapMSF,
+.plannerTableSection .sapMSFF {
+    border-radius: 0.4rem;
+}
+
+.plannerTableSection .sapMSlt {
+    border-radius: 0.4rem;
+    background: #ffffff;
+}
+
+/* =========================================
+   WORK ORDERS - TOOLBAR CONTAINER
+========================================= */
+
+.plannerWorkOrdersToolbar {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+
+    background: #ffffff;
+    border: 1px solid #e4e9f0;
+    border-radius: 0.5rem;
+
+    box-sizing: border-box;
+}
+
+/* Filter Row */
+
+.plannerWorkOrdersFilterRow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    width: 100%;
+}
+
+/* Action Row */
+
+.plannerWorkOrdersActionRow {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+
+    width: 100%;
+
+    padding-top: 0.65rem;
+    border-top: 1px solid #edf0f4;
+
+    box-sizing: border-box;
+}
+
+/* Work Orders Buttons */
+
+.plannerWorkOrdersToolbar .sapMBtn {
+    flex-shrink: 0;
+}
+
+.plannerWorkOrdersToolbar .sapMBtnInner {
+    min-height: 2.5rem;
+    border-radius: 0.4rem;
+    white-space: nowrap;
+}
+
+.plannerWorkOrdersToolbar .sapMSFF,
+.plannerWorkOrdersToolbar .sapMSlt {
+    border-radius: 0.4rem;
+}
+
+/* =========================================
+   MAINTENANCE REQUESTS TABLE
+========================================= */
+
+.plannerRequestsTable {
+    width: 100%;
+    min-width: 0;
+    background: #ffffff;
+    table-layout: fixed;
+}
+
+.plannerRequestsTable .sapMListTbl {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+}
+
+/* Table Header */
+
+.plannerRequestsTable .sapMListTblHeaderCell,
+.plannerTableContainer .sapMListTblHeaderCell {
+    background: #f5f7fa;
+    border-bottom: 1px solid #d5dce5;
+
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+}
+
+.plannerRequestsTable .sapMListTblHeaderCell .sapMText,
+.plannerTableContainer .sapMListTblHeaderCell .sapMText {
+    color: #52647b;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+/* Table Rows */
+
+.plannerRequestsTable .sapMListTblRow {
+    height: 4.25rem;
+    transition: background-color 0.15s ease;
+}
+
+.plannerRequestsTable .sapMListTblCell,
+.plannerTableContainer .sapMListTblCell {
+    padding: 0.85rem 0.75rem;
+    vertical-align: middle;
+
+    border-bottom: 1px solid #e6eaf0;
+    box-sizing: border-box;
+
+    overflow-wrap: anywhere;
+}
+
+/* Row Hover */
+
+.plannerRequestsTable .sapMListTblRow:hover {
+    background-color: #f7faff;
+}
+
+/* Selected Row */
+
+.plannerRequestsTable .sapMLIBSelected {
+    background: #eaf5fc !important;
+}
+
+/* =========================================
+   TABLE TEXT
+========================================= */
+
+.plannerRequestsTable .sapMObjectIdentifierTitle {
+    color: #172f4d;
+    font-weight: 700;
+}
+
+.plannerTablePrimaryText {
+    color: #26364d !important;
+    font-weight: 600;
+}
+
+.plannerTableSecondaryText {
+    color: #8792a3 !important;
+    font-size: 0.78rem;
+}
+
+.plannerRequestsTable .sapMText {
+    line-height: 1.4;
+}
+
+.plannerRequestsTable .sapMListTblCell .sapMText {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* =========================================
+   PRIORITY AND STATUS
+========================================= */
+
+.plannerRequestsTable .sapMObjStatus {
+    font-weight: 600;
+}
+
+/* =========================================
+   ROW ACTIONS AND SELECTION
+========================================= */
+
+.plannerRowActions {
+    display: flex;
+    width: 100%;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 0.25rem;
+}
+
+.plannerRowActions .sapMBtn {
+    flex-shrink: 0;
+    max-width: 100%;
+}
+
+.plannerRowActions .sapMBtnInner {
+    min-width: 7.5rem;
+    border-radius: 0.4rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.plannerRequestsTable .sapMLIBSelectM {
+    vertical-align: middle;
+}
+
+/* =========================================
+   DASHBOARD TABLE
+========================================= */
+
+.plannerTableContainer {
+    overflow-x: auto;
+}
+
+.plannerTableContainer .sapMListTblHeaderCell {
+    background: #f8fafc;
+}
+
+.plannerTableContainer .sapMListTblHeaderCell .sapMText {
+    color: #56647a;
+    font-weight: 700;
+    font-size: 0.78rem;
+}
+
+.plannerTableContainer .sapMListTblCell {
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+}
+
+/* =========================================
+   DIALOGS
+========================================= */
+
+.plannerDialogContent {
+    padding: 1rem 1.25rem;
+    gap: 1rem;
+}
+
+.plannerDialogContent .sapMTitle {
+    color: #172b4d;
+    font-weight: 600;
+}
+
+.plannerOperationsContainer {
+    gap: 0.6rem;
+}
+
+.plannerOperationRow {
+    gap: 0.5rem;
+}
+
+.plannerOperationRow .sapMInputBase {
+    min-width: 0;
+}
+
+/* =========================================
+   MAINTENANCE REQUEST PHOTOS
+========================================= */
+
+.plannerDocumentImage {
+    display: block;
+    max-width: 50%;
+    max-height: 250px;
+    object-fit: contain;
+
+    margin-top: 0.75rem;
+
+    border: 1px solid #e4e9f0;
+    border-radius: 0.5rem;
+
+    background: #f8fafc;
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media screen and (max-width: 1100px) {
+
+    .plannerContent,
+    .plannerDashboardContent {
+        padding: 1rem;
+    }
+
+    .plannerTableSection {
+        overflow-x: auto;
+    }
+
+    .plannerRequestsTable {
+        min-width: 1050px;
+    }
+
+    .plannerDashboardBody {
+        padding: 1.2rem;
+    }
+
+    .plannerTopHeader {
+        padding: 1rem 1.2rem;
+    }
+}
+
+/* =========================================
+   RESPONSIVE - SMALL DESKTOP / TABLET
+========================================= */
+
+@media screen and (max-width: 900px) {
+
+    .plannerSidebar {
+        width: 200px;
+        min-width: 200px;
+    }
+
+    .plannerContent,
+    .plannerDashboardContent {
+        width: calc(100% - 200px);
+        margin-left: 200px;
+    }
+
+    .plannerDashboardBody {
+        padding: 1.2rem;
+    }
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    .plannerMainLayout {
+        display: block;
+    }
+
+    .plannerSidebar {
+        position: relative !important;
+
+        top: auto;
+        left: auto;
+        bottom: auto;
+
+        width: 100%;
+        min-width: 100%;
+
+        height: auto;
+        min-height: auto;
+
+        padding: 0.7rem;
+    }
+
+    .plannerBrand {
+        padding: 0.5rem;
+    }
+
+    .plannerMenuLabel {
+        display: none;
+    }
+
+    .plannerNavigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .plannerNavButton {
+        width: auto;
+    }
+
+    .plannerSidebarFooter {
+        display: none;
+    }
+
+    .plannerContent,
+    .plannerDashboardContent {
+        width: 100%;
+        min-height: auto;
+
+        margin-left: 0;
+        padding: 0.75rem;
+    }
+
+    .plannerDashboardBody {
+        padding: 1rem;
+    }
+
+    .plannerTopHeader {
+        padding: 1rem;
+    }
+
+    .plannerPageTitle {
+        font-size: 1.3rem !important;
+    }
+
+    .plannerSummaryItem {
+        flex-basis: 40%;
+        border-right: none;
+    }
+
+    .plannerFilterToolbar {
+        height: auto;
+        flex-wrap: wrap;
+    }
+
+    .plannerTableSection {
+        overflow-x: auto;
+    }
+
+    .plannerRequestsTable {
+        min-width: 1050px;
+    }
+
+    /* Work Orders Filters */
+
+    .plannerWorkOrdersFilterRow {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .plannerWorkOrdersFilterRow .sapMSF,
+    .plannerWorkOrdersFilterRow .sapMSlt {
+        width: 100% !important;
+    }
+
+    /* Work Orders Actions */
+
+    .plannerWorkOrdersActionRow {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+}

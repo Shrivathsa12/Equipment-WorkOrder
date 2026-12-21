@@ -1,0 +1,97 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        id="technicianDialog"
+        title="{technicianForm>/dialogTitle}"
+        contentWidth="32rem"
+        draggable="true"
+        resizable="true"
+    >
+        <content>
+            <VBox
+                id="technicianDialogContent"
+                class="sapUiMediumMargin"
+                gap="0.5rem"
+            >
+                <Label
+                    id="technicianDialogUserIdLabel"
+                    text="User ID"
+                    required="true"
+                />
+
+                <Input
+                    id="technicianDialogUserIdInput"
+                    value="{technicianForm>/userId}"
+                    editable="false"
+                    maxLength="100"
+                />
+
+                <Label
+                    id="technicianDialogNameLabel"
+                    text="Name"
+                    required="true"
+                />
+
+                <Input
+                    id="technicianDialogNameInput"
+                    value="{technicianForm>/name}"
+                    maxLength="100"
+                />
+
+                <Label
+                    id="technicianDialogEmailLabel"
+                    text="Email"
+                />
+
+                <Input
+                    id="technicianDialogEmailInput"
+                    value="{technicianForm>/email}"
+                    type="Email"
+                    maxLength="255"
+                />
+
+                <Label
+                    id="technicianDialogSkillLabel"
+                    text="Skill"
+                />
+
+                <Input
+                    id="technicianDialogSkillInput"
+                    value="{technicianForm>/skill}"
+                    maxLength="150"
+                />
+
+                <Label
+                    id="technicianDialogActiveLabel"
+                    text="Active"
+                />
+
+                <Switch
+                    id="technicianDialogActiveSwitch"
+                    state="{technicianForm>/isActive}"
+                    customTextOn="Yes"
+                    customTextOff="No"
+                />
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button
+                id="technicianDialogSaveButton"
+                text="Save"
+                type="Emphasized"
+                press=".onSaveTechnician"
+            />
+        </beginButton>
+
+        <endButton>
+            <Button
+                id="technicianDialogCancelButton"
+                text="Cancel"
+                press=".onCancelTechnician"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

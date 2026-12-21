@@ -1,0 +1,445 @@
+<mvc:View
+    id="workOrdersView"
+    controllerName="maintanceplanner.controller.WorkOrders"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    core:require="{
+        formatter: 'maintanceplanner/model/formatter'
+    }"
+>
+    <Page
+        id="workOrdersPage"
+        showHeader="false"
+        enableScrolling="true"
+    >
+        <content>
+            <HBox
+                id="workOrdersMainLayout"
+                class="plannerMainLayout"
+                fitContainer="true"
+            >
+                <VBox
+                    id="workOrdersSidebar"
+                    class="plannerSidebar"
+                >
+                    <VBox
+                        id="workOrdersBrand"
+                        class="plannerBrand"
+                    >
+                        <Title
+                            id="workOrdersBrandTitle"
+                            text="Equipment Maintenance"
+                            level="H3"
+                        />
+                        <Text
+                            id="workOrdersBrandSubtitle"
+                            text="Maintenance Planner"
+                        />
+                    </VBox>
+
+                    <VBox
+                        id="workOrdersNavigation"
+                        class="plannerNavigation"
+                    >
+                        <Button
+                            id="workOrdersDashboardNav"
+                            text="Dashboard"
+                            icon="sap-icon://home"
+                            type="Transparent"
+                            class="plannerNavButton"
+                            press=".onOpenDashboard"
+                        />
+
+                        <Button
+                            id="workOrdersRequestsNav"
+                            text="Maintenance Requests"
+                            icon="sap-icon://request"
+                            type="Transparent"
+                            class="plannerNavButton"
+                            press=".onOpenRequests"
+                        />
+
+                        <Button
+                            id="workOrdersListNav"
+                            text="Work Orders"
+                            icon="sap-icon://wrench"
+                            type="Transparent"
+                            class="plannerNavButton plannerNavButtonSelected"
+                            press=".onOpenWorkOrders"
+                        />
+                    </VBox>
+                </VBox>
+
+                <VBox
+                    id="workOrdersContent"
+                    class="plannerContent"
+                >
+                    <OverflowToolbar
+                        id="workOrdersHeader"
+                        class="plannerHeader"
+                    >
+                        <Title
+                            id="workOrdersTitle"
+                            text="Work Orders"
+                            level="H2"
+                            class="plannerPageTitle"
+                        />
+
+                        <ToolbarSpacer id="workOrdersHeaderSpacer" />
+
+                        <Button
+                            id="workOrdersRefreshButton"
+                            text="Refresh"
+                            icon="sap-icon://refresh"
+                            type="Transparent"
+                            press=".onRefresh"
+                        />
+                    </OverflowToolbar>
+
+                    <VBox
+                        id="workOrdersTableSection"
+                        class="plannerTableSection"
+                    >
+                        <VBox
+                            id="workOrdersToolbarContainer"
+                            class="plannerWorkOrdersToolbar"
+                        >
+                            <HBox
+                                id="workOrdersFilterRow"
+                                class="plannerWorkOrdersFilterRow"
+                                alignItems="Center"
+                                wrap="Wrap"
+                            >
+                                <SearchField
+                                    id="workOrdersSearchField"
+                                    width="16rem"
+                                    placeholder="Search order, equipment or title"
+                                    liveChange=".onSearch"
+                                    search=".onSearch"
+                                />
+
+                                <Select
+                                    id="workOrdersStatusFilter"
+                                    width="10rem"
+                                    selectedKey="All"
+                                    change=".onFilterChange"
+                                >
+                                    <core:Item
+                                        id="workOrdersStatusAll"
+                                        key="All"
+                                        text="All Statuses"
+                                    />
+                                    <core:Item
+                                        id="workOrdersStatusCreated"
+                                        key="Created"
+                                        text="Created"
+                                    />
+                                    <core:Item
+                                        id="workOrdersStatusPlanned"
+                                        key="Planned"
+                                        text="Planned"
+                                    />
+                                    <core:Item
+                                        id="workOrdersStatusAssigned"
+                                        key="Assigned"
+                                        text="Assigned"
+                                    />
+                                    <core:Item
+                                        id="workOrdersStatusReleased"
+                                        key="Released"
+                                        text="Released"
+                                    />
+                                    <core:Item
+                                        id="workOrdersStatusInProgress"
+                                        key="InProgress"
+                                        text="In Progress"
+                                    />
+                                    <core:Item
+                                        id="workOrdersStatusCompleted"
+                                        key="Completed"
+                                        text="Completed"
+                                    />
+                                    <core:Item
+                                        id="workOrdersStatusClosed"
+                                        key="Closed"
+                                        text="Closed"
+                                    />
+                                </Select>
+
+                                <Button
+                                    id="workOrdersClearFiltersButton"
+                                    text="Clear Filters"
+                                    icon="sap-icon://clear-filter"
+                                    type="Transparent"
+                                    press=".onClearFilters"
+                                />
+                            </HBox>
+
+                            <HBox
+                                id="workOrdersActionRow"
+                                class="plannerWorkOrdersActionRow"
+                                justifyContent="End"
+                                alignItems="Center"
+                                wrap="Wrap"
+                            >
+                                <Button
+                                    id="assignTechnicianButton"
+                                    text="Assign Technician"
+                                    icon="sap-icon://employee"
+                                    type="Emphasized"
+                                    visible="{ui>/hasSelection}"
+                                    enabled="{ui>/hasSelection}"
+                                    press=".onAssignTechnician"
+                                />
+                                <Button
+                                    id="planWorkOrderButton"
+                                    text="Plan / Reschedule"
+                                    icon="sap-icon://calendar"
+                                    type="Emphasized"
+                                    enabled="{ui>/hasSelection}"
+                                    press=".onOpenScheduleDialog"
+                                />
+                            </HBox>
+                        </VBox>
+
+                        <Table
+                            id="workOrdersTable"
+                            items="{workOrders>/items}"
+                            mode="SingleSelectLeft"
+                            selectionChange=".onSelectionChange"
+                            growing="true"
+                            growingThreshold="10"
+                            noDataText="No Work Orders Found"
+                        >
+                            <columns>
+                                <Column id="workOrdersNumberColumn">
+                                    <Text
+                                        id="workOrdersNumberColumnText"
+                                        text="Order Number"
+                                    />
+                                </Column>
+
+                                <Column id="workOrdersTypeColumn">
+                                    <Text
+                                        id="workOrdersTypeColumnText"
+                                        text="Order Type"
+                                    />
+                                </Column>
+
+                                <Column id="workOrdersEquipmentColumn">
+                                    <Text
+                                        id="workOrdersEquipmentColumnText"
+                                        text="Equipment"
+                                    />
+                                </Column>
+
+                                <Column
+                                    id="workOrdersTitleColumn"
+                                    width="15rem"
+                                >
+                                    <Text
+                                        id="workOrdersTitleColumnText"
+                                        text="Description"
+                                    />
+                                </Column>
+
+                                <Column id="workOrdersPriorityColumn">
+                                    <Text
+                                        id="workOrdersPriorityColumnText"
+                                        text="Priority"
+                                    />
+                                </Column>
+
+                                <Column id="workOrdersStatusColumn">
+                                    <Text
+                                        id="workOrdersStatusColumnText"
+                                        text="Status"
+                                    />
+                                </Column>
+
+                                <Column id="workOrdersStartColumn">
+                                    <Text
+                                        id="workOrdersStartColumnText"
+                                        text="Planned Start"
+                                    />
+                                </Column>
+
+                                <Column id="workOrdersEndColumn">
+                                    <Text
+                                        id="workOrdersEndColumnText"
+                                        text="Planned End"
+                                    />
+                                </Column>
+
+                                <Column
+                                    id="workOrdersNavigationColumn"
+                                    width="3rem"
+                                    hAlign="Center"
+                                >
+                                    <Text
+                                        id="workOrdersNavigationColumnText"
+                                        text=""
+                                    />
+                                </Column>
+                            </columns>
+
+                            <items>
+                                <ColumnListItem
+                                    id="workOrdersRow"
+                                    type="Inactive"
+                                    vAlign="Middle"
+                                >
+                                    <cells>
+                                        <ObjectIdentifier
+                                            id="workOrdersNumber"
+                                            title="{workOrders>orderNumber}"
+                                        />
+
+                                        <Text
+                                            id="workOrdersType"
+                                            text="{workOrders>orderType}"
+                                        />
+
+                                        <VBox id="workOrdersEquipmentCell">
+                                            <Text
+                                                id="workOrdersEquipmentCode"
+                                                text="{workOrders>equipmentCode}"
+                                                class="plannerTablePrimaryText"
+                                            />
+                                            <Text
+                                                id="workOrdersEquipmentName"
+                                                text="{workOrders>equipmentName}"
+                                                class="plannerTableSecondaryText"
+                                            />
+                                        </VBox>
+
+                                        <VBox id="workOrdersDescriptionCell">
+                                            <Text
+                                                id="workOrdersDescription"
+                                                text="{workOrders>title}"
+                                                class="plannerTablePrimaryText"
+                                                maxLines="1"
+                                            />
+                                            <Text
+                                                id="workOrdersDescriptionDetails"
+                                                text="{workOrders>description}"
+                                                class="plannerTableSecondaryText"
+                                                maxLines="2"
+                                            />
+                                        </VBox>
+
+                                        <ObjectStatus
+                                            id="workOrdersPriority"
+                                            text="{workOrders>priority}"
+                                            state="{
+                                                path: 'workOrders>priority',
+                                                formatter: 'formatter.priorityState'
+                                            }"
+                                        />
+
+                                        <ObjectStatus
+                                            id="workOrdersStatus"
+                                            text="{workOrders>status}"
+                                            state="{
+                                                path: 'workOrders>status',
+                                                formatter: 'formatter.workOrderStatusState'
+                                            }"
+                                        />
+
+                                        <Text
+                                            id="workOrdersPlannedStart"
+                                            text="{
+                                                path: 'workOrders>plannedStartDate',
+                                                formatter: 'formatter.formatDate'
+                                            }"
+                                        />
+
+                                        <Text
+                                            id="workOrdersPlannedEnd"
+                                            text="{
+                                                path: 'workOrders>plannedEndDate',
+                                                formatter: 'formatter.formatDate'
+                                            }"
+                                        />
+
+                                        <Button
+                                            id="openWorkOrderDetailsButton"
+                                            icon="sap-icon://navigation-right-arrow"
+                                            type="Transparent"
+                                            tooltip="Open Work Order Details"
+                                            press=".onOpenWorkOrderDetails"
+                                        />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </VBox>
+                </VBox>
+            </HBox>
+        </content>
+    </Page>
+
+    <Dialog
+        id="workOrdersAssignDialog"
+        title="Assign Technician"
+        contentWidth="30rem"
+        resizable="true"
+        draggable="true"
+    >
+        <content>
+            <VBox
+                id="workOrdersAssignDialogContent"
+                class="plannerDialogContent"
+            >
+                <ObjectIdentifier
+                    id="workOrdersAssignOrderNumber"
+                    title="{assignment>/orderNumber}"
+                    text="{assignment>/orderTitle}"
+                />
+
+                <Label
+                    id="workOrdersTechnicianLabel"
+                    text="Technician"
+                    required="true"
+                />
+
+                <Select
+                    id="workOrdersTechnicianSelect"
+                    width="100%"
+                    selectedKey="{assignment>/technicianId}"
+                    items="{technicians>/items}"
+                >
+                    <core:Item
+                        id="workOrdersTechnicianItem"
+                        key="{technicians>ID}"
+                        text="{technicians>name}"
+                    />
+                </Select>
+
+                <CheckBox
+                    id="workOrdersLeadTechnician"
+                    text="Assign as Lead Technician"
+                    selected="{assignment>/isLead}"
+                />
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button
+                id="workOrdersConfirmAssignButton"
+                text="Assign"
+                type="Emphasized"
+                press=".onConfirmAssignTechnician"
+            />
+        </beginButton>
+
+        <endButton>
+            <Button
+                id="workOrdersCancelAssignButton"
+                text="Cancel"
+                press=".onCloseAssignDialog"
+            />
+        </endButton>
+    </Dialog>
+</mvc:View>

@@ -1,0 +1,248 @@
+<mvc:View
+    id="myWorkOrdersMainView"
+    controllerName="technicianboard.controller.MyWorkOrders"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        id="myWorkOrdersMainPage"
+        title="Technician Portal"
+        showNavButton="true"
+        navButtonPress="onNavBack"
+        class="technicianDashboardPage"
+        enableScrolling="true"
+    >
+        <content>
+            <VBox
+                id="myWorkOrdersMainContent"
+                width="100%"
+                class="sapUiResponsiveContentPadding"
+            >
+                <HBox
+                    id="myWorkOrdersMainHeader"
+                    width="100%"
+                    alignItems="Center"
+                    justifyContent="SpaceBetween"
+                    class="sapUiSmallMarginBottom"
+                >
+                    <VBox id="myWorkOrdersMainHeading">
+                        <Title
+                            id="myWorkOrdersMainTitle"
+                            text="My Assigned Work Orders"
+                            level="H2"
+                            class="technicianPageTitle"
+                        />
+
+                        <Text
+                            id="myWorkOrdersMainSubtitle"
+                            text="View and manage your assigned maintenance work orders"
+                            class="technicianPageSubtitle"
+                        />
+                    </VBox>
+
+                    <Button
+                        id="myWorkOrdersRefreshButton"
+                        text="Refresh"
+                        icon="sap-icon://refresh"
+                        type="Transparent"
+                        press="onRefresh"
+                    />
+                </HBox>
+
+                <HBox
+                    id="myWorkOrdersFilterBar"
+                    width="100%"
+                    alignItems="Center"
+                    wrap="Wrap"
+                    class="sapUiSmallMarginBottom technicianWorkOrderFilters"
+                >
+                    <SearchField
+                        id="myWorkOrdersSearchInput"
+                        width="22rem"
+                        placeholder="Search work orders..."
+                        liveChange="onFilterWorkOrders"
+                        class="sapUiSmallMarginEnd sapUiSmallMarginBottom"
+                    />
+
+                    <Select
+                        id="myWorkOrdersStatusSelect"
+                        width="12rem"
+                        selectedKey="All"
+                        change="onFilterWorkOrders"
+                        class="sapUiSmallMarginEnd sapUiSmallMarginBottom"
+                    >
+                        <core:Item
+                            id="myWorkOrdersAllStatusItem"
+                            key="All"
+                            text="All Statuses"
+                        />
+
+                        <core:Item
+                            id="myWorkOrdersAssignedStatusItem"
+                            key="Assigned"
+                            text="Assigned"
+                        />
+
+                        <core:Item
+                            id="myWorkOrdersReleasedStatusItem"
+                            key="Released"
+                            text="Released"
+                        />
+
+                        <core:Item
+                            id="myWorkOrdersInProgressStatusItem"
+                            key="InProgress"
+                            text="In Progress"
+                        />
+
+                        <core:Item
+                            id="myWorkOrdersCompletedStatusItem"
+                            key="Completed"
+                            text="Completed"
+                        />
+                    </Select>
+                </HBox>
+
+                <Table
+                    id="myWorkOrdersMainTable"
+                    width="100%"
+                    fixedLayout="true"
+                    growing="true"
+                    growingScrollToLoad="true"
+                    items="{workOrders>/items}"
+                    class="technicianWorkOrdersTable"
+                    noDataText="No assigned work orders found"
+                >
+                    <columns>
+                        <Column
+                            id="myWorkOrdersNumberColumn"
+                            width="11rem"
+                            hAlign="Begin"
+                        >
+                            <Text
+                                id="myWorkOrdersNumberHeader"
+                                text="Work Order"
+                            />
+                        </Column>
+
+                        <Column
+                            id="myWorkOrdersEquipmentColumn"
+                            width="15rem"
+                            hAlign="Begin"
+                        >
+                            <Text
+                                id="myWorkOrdersEquipmentHeader"
+                                text="Equipment"
+                            />
+                        </Column>
+
+                        <Column
+                            id="myWorkOrdersDescriptionColumn"
+                            hAlign="Begin"
+                        >
+                            <Text
+                                id="myWorkOrdersDescriptionHeader"
+                                text="Description"
+                            />
+                        </Column>
+
+                        <Column
+                            id="myWorkOrdersTypeColumn"
+                            width="10rem"
+                            hAlign="Center"
+                        >
+                            <Text
+                                id="myWorkOrdersTypeHeader"
+                                text="Type"
+                            />
+                        </Column>
+
+                        <Column
+                            id="myWorkOrdersPriorityColumn"
+                            width="9rem"
+                            hAlign="Center"
+                        >
+                            <Text
+                                id="myWorkOrdersPriorityHeader"
+                                text="Priority"
+                            />
+                        </Column>
+
+                        <Column
+                            id="myWorkOrdersStatusColumn"
+                            width="10rem"
+                            hAlign="Center"
+                        >
+                            <Text
+                                id="myWorkOrdersStatusHeader"
+                                text="Status"
+                            />
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem
+                            id="myWorkOrdersMainRow"
+                            type="Navigation"
+                            press="onWorkOrderPress"
+                        >
+                            <cells>
+                                <Text
+                                    id="myWorkOrdersNumberCell"
+                                    text="{workOrders>orderNumber}"
+                                    wrapping="false"
+                                />
+
+                                <Text
+                                    id="myWorkOrdersEquipmentCell"
+                                    text="{workOrders>equipment/equipmentCode}"
+                                    wrapping="false"
+                                />
+
+                                <Text
+                                    id="myWorkOrdersDescriptionCell"
+                                    text="{workOrders>description}"
+                                    wrapping="true"
+                                />
+
+                                <Text
+                                    id="myWorkOrdersTypeCell"
+                                    text="{workOrders>orderType}"
+                                    wrapping="false"
+                                    textAlign="Center"
+                                />
+
+                                <HBox
+                                    id="myWorkOrdersPriorityCell"
+                                    width="100%"
+                                    justifyContent="Center"
+                                    alignItems="Center"
+                                >
+                                    <ObjectStatus
+                                        id="myWorkOrdersPriorityStatus"
+                                        text="{workOrders>priority}"
+                                        state="{path: 'workOrders>priority', formatter: '.formatPriorityState'}"
+                                    />
+                                </HBox>
+
+                                <HBox
+                                    id="myWorkOrdersStatusCell"
+                                    width="100%"
+                                    justifyContent="Center"
+                                    alignItems="Center"
+                                >
+                                    <ObjectStatus
+                                        id="myWorkOrdersStatusObject"
+                                        text="{workOrders>status}"
+                                        state="{path: 'workOrders>status', formatter: '.formatStatusState'}"
+                                    />
+                                </HBox>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

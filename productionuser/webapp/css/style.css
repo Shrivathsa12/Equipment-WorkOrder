@@ -1,0 +1,771 @@
+/* ================================
+   APPLICATION LAYOUT
+================================ */
+
+html,
+body,
+#content,
+#container,
+.sapUiBody {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+.dashboardSidebar {
+    width: 15rem !important;
+    min-width: 15rem;
+    max-width: 15rem;
+    height: 100%;
+    flex: 0 0 15rem;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-right: 1px solid #dce3eb;
+    padding: 1.5rem 0.75rem 1rem;
+}
+
+.dashboardMainContent {
+    width: 100%;
+    min-width: 0;
+    min-height: 100%;
+    box-sizing: border-box;
+    padding: 1.5rem 2rem 2rem;
+    background: #f4f6f9;
+}
+
+.dashboardScrollContainer {
+    min-width: 0;
+}
+
+/* ================================
+   SIDEBAR
+================================ */
+
+.sidebarBrand {
+    padding: 0 0.5rem 2rem;
+}
+
+.sidebarBrandHeader {
+    gap: 0.65rem;
+}
+
+.sidebarBrandHeader .sapUiIcon {
+    color: #1766a6;
+}
+
+.sidebarTitle {
+    color: #263b50 !important;
+    font-size: 1.2rem !important;
+    font-weight: 700;
+    margin: 0;
+}
+
+.sidebarSubtitle {
+    padding-left: 2.35rem;
+    margin-top: 0.35rem;
+    color: #8291a3;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.09rem;
+}
+
+.sidebarSectionLabel {
+    padding: 0.5rem 0.65rem;
+    color: #94a3b8;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08rem;
+}
+
+.sidebarNavigation {
+    gap: 0.35rem;
+}
+
+.sidebarButton {
+    width: 100%;
+}
+
+.sidebarButton .sapMBtnInner {
+    height: 2.65rem;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 0 0.8rem;
+    border: 1px solid transparent;
+    border-radius: 0.45rem;
+    background: transparent;
+    color: #475569;
+}
+
+.sidebarButton .sapMBtnIcon {
+    color: #64748b;
+    margin-right: 0.7rem;
+}
+
+.sidebarButton .sapMBtnContent {
+    text-align: left;
+    font-weight: 500;
+}
+
+.sidebarButton:hover .sapMBtnInner {
+    background: #f1f5f9;
+}
+
+.dashboardNavSelected .sapMBtnInner {
+    background: #eaf3fc !important;
+    border-color: #d5e7f8 !important;
+    color: #1261a0 !important;
+}
+
+.dashboardNavSelected .sapMBtnIcon {
+    color: #1261a0 !important;
+}
+
+.sidebarFooter {
+    margin-top: auto;
+    padding: 1rem 0.65rem 0.5rem;
+    border-top: 1px solid #edf0f4;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.sidebarFooter>.sapUiIcon {
+    color: #52677d;
+}
+
+.sidebarUserRole {
+    color: #334155;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.sidebarUserDescription {
+    color: #94a3b8;
+    font-size: 0.72rem;
+}
+
+/* ================================
+   PAGE HEADING
+================================ */
+
+.dashboardTopHeader {
+    width: 100%;
+    margin-bottom: 1.5rem;
+}
+
+.dashboardPageTitle {
+    color: #263b50 !important;
+    font-size: 1.65rem !important;
+    font-weight: 700;
+}
+
+.dashboardPageSubtitle {
+    margin-top: 0.3rem;
+    color: #738196;
+    font-size: 0.9rem;
+}
+
+/* ================================
+   WELCOME BANNER
+================================ */
+
+.dashboardHero {
+    width: 100%;
+    min-height: 10.5rem;
+    box-sizing: border-box;
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.75rem;
+    border-radius: 0.75rem;
+    background: linear-gradient(110deg, #173d61, #376d96);
+    box-shadow: 0 4px 12px rgba(30, 64, 96, 0.10);
+    gap: 2rem;
+}
+
+.dashboardHeroDetails {
+    flex: 1 1 20rem;
+    min-width: 0;
+    gap: 0.75rem;
+}
+
+.dashboardHeroEyebrow {
+    color: #c4dced;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12rem;
+}
+
+.dashboardWelcomeDescription {
+    max-width: 38rem;
+    color: #ffffff !important;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.dashboardQuickActions {
+    width: 13rem;
+    min-width: 13rem;
+    flex: 0 0 13rem;
+}
+
+/* Explicit spacing between buttons; no custom button heights */
+.dashboardQuickActions>.sapMFlexItem {
+    margin-bottom: 0.65rem;
+}
+
+.dashboardQuickActions>.sapMFlexItem:last-child {
+    margin-bottom: 0;
+}
+
+.dashboardQuickActions .sapMBtn {
+    width: 100%;
+}
+
+.dashboardQuickActions .sapMBtnInner {
+    min-height: 2.65rem;
+    border-radius: 0.4rem;
+}
+
+/* ================================
+   REQUEST OVERVIEW
+================================ */
+
+.dashboardSummarySection {
+    width: 100%;
+    margin-bottom: 1.75rem;
+}
+
+.dashboardSectionTitle {
+    margin-bottom: 1rem;
+    color: #263b50 !important;
+    font-size: 1.15rem !important;
+    font-weight: 700;
+}
+
+.dashboardSummaryCards {
+    width: 100%;
+    gap: 1rem;
+}
+
+.dashboardCard {
+    flex: 1 1 11rem;
+    min-width: 10rem;
+    min-height: 8rem;
+    box-sizing: border-box;
+    padding: 1.1rem;
+    gap: 0.65rem;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.65rem;
+    box-shadow: 0 2px 6px rgba(31, 45, 61, 0.035);
+}
+
+.dashboardCard .sapUiIcon {
+    color: #47769e;
+}
+
+.dashboardCardLabel {
+    margin-left: 0.5rem;
+    color: #526174;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.dashboardCard .sapMObjectNumber {
+    font-size: 1.65rem;
+    font-weight: 700;
+}
+
+.dashboardCard>.sapMText:last-child {
+    color: #8995a5;
+    font-size: 0.75rem;
+}
+
+/* ================================
+   RECENT REQUESTS
+================================ */
+
+.recentRequestsSection {
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.7rem;
+    box-shadow: 0 2px 7px rgba(31, 45, 61, 0.04);
+}
+
+.recentRequestsToolbar {
+    min-height: 4.5rem;
+    padding: 0.6rem 1.25rem;
+    background: #ffffff;
+    border-bottom: 1px solid #e9edf2;
+}
+
+.recentRequestsToolbar .sapMTitle {
+    color: #263b50;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.recentRequestsToolbar .sapMText {
+    color: #8793a3;
+    font-size: 0.75rem;
+}
+
+.recentRequestsTable {
+    width: 100%;
+}
+
+.recentRequestsTable .sapMListTblHeaderCell {
+    background: #f7f9fb;
+}
+
+.recentRequestsTable .sapMListTblHeaderCell .sapMText {
+    color: #536477;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.recentRequestsTable .sapMListTblCell {
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+}
+
+.recentRequestsTable .sapMListTblRow {
+    background: #ffffff;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 1000px) {
+    .dashboardMainContent {
+        padding: 1.25rem;
+    }
+
+    .dashboardHero {
+        padding: 1.5rem;
+    }
+
+    .dashboardQuickActions {
+        width: 12rem;
+        min-width: 12rem;
+        flex-basis: 12rem;
+    }
+}
+
+@media (max-width: 700px) {
+    .dashboardSidebar {
+        width: 4.5rem !important;
+        min-width: 4.5rem;
+        max-width: 4.5rem;
+        flex-basis: 4.5rem;
+        padding: 1rem 0.35rem;
+    }
+
+    .sidebarBrand {
+        padding: 0 0 1.5rem;
+        align-items: center;
+    }
+
+    .sidebarBrandHeader {
+        justify-content: center;
+    }
+
+    .sidebarTitle,
+    .sidebarSubtitle,
+    .sidebarSectionLabel,
+    #sidebarUserDetails {
+        display: none;
+    }
+
+    .sidebarButton .sapMBtnInner {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .sidebarButton .sapMBtnIcon {
+        margin: 0;
+    }
+
+    .sidebarButton .sapMBtnContent {
+        display: none;
+    }
+
+    .sidebarFooter {
+        justify-content: center;
+        padding: 1rem 0;
+    }
+
+    .dashboardMainContent {
+        padding: 1rem 0.75rem;
+    }
+
+    .dashboardPageTitle {
+        font-size: 1.3rem !important;
+    }
+
+    .dashboardHero {
+        padding: 1.25rem;
+        gap: 1.25rem;
+    }
+
+    .dashboardQuickActions {
+        width: 100%;
+        min-width: 100%;
+        flex-basis: 100%;
+    }
+
+    .dashboardSummaryCards {
+        gap: 0.65rem;
+    }
+
+    .dashboardCard {
+        flex: 1 1 8rem;
+        min-width: 8rem;
+        padding: 0.85rem;
+    }
+
+    .recentRequestsToolbar {
+        padding: 0.5rem 0.75rem;
+    }
+}
+
+
+
+
+/* ==================================
+   Report Breakdown Page
+================================== */
+
+.reportBreakdownPage {
+    background: #f3f6fa;
+}
+
+.reportPageContent {
+    width: 100%;
+    max-width: 1200px;
+    box-sizing: border-box;
+    padding: 1.5rem 2rem;
+    margin: 0 auto;
+    gap: 1rem;
+}
+
+.reportPageHeader {
+    gap: 0.4rem;
+    margin-bottom: 0.25rem;
+}
+
+.reportPageHeader .sapMTitle {
+    color: #243b53;
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.reportPageHeader .sapMText {
+    color: #64748b;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.reportInfoStrip {
+    border-radius: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+/* Form panels */
+
+.reportFormPanel {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #dfe6ee;
+    border-radius: 0.65rem;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(31, 45, 61, 0.05);
+}
+
+/* Prevent section heading clipping */
+
+.reportFormPanel .sapMPanelHdr {
+    height: auto !important;
+    min-height: 3.25rem;
+    line-height: 1.5rem;
+    box-sizing: border-box;
+    padding: 0.85rem 1.25rem !important;
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    color: #243b53;
+    font-size: 1rem;
+    font-weight: 700;
+    border-bottom: 1px solid #e8edf2;
+}
+
+.reportFormPanel .sapMPanelContent {
+    padding: 1.25rem 1.5rem !important;
+    background: #ffffff;
+}
+
+/* Form layout */
+
+.reportFormPanel .sapUiForm {
+    width: 100%;
+}
+
+.reportFormPanel .sapUiFormResGrid {
+    padding: 0 !important;
+}
+
+.reportFormPanel .sapUiFormResGridCont {
+    padding-bottom: 0.5rem;
+}
+
+.reportFormPanel .sapMLabel {
+    color: #475569;
+    font-weight: 600;
+}
+
+.reportFormPanel .sapMInputBase,
+.reportFormPanel .sapMSlt,
+.reportFormPanel .sapMTextArea {
+    width: 100%;
+}
+
+.reportFormPanel .sapMInputBaseContentWrapper,
+.reportFormPanel .sapMSlt {
+    border-radius: 0.35rem;
+}
+
+.reportFormPanel .sapMTextArea {
+    min-height: 5rem;
+}
+
+/* Photo section */
+
+.reportPhotoContent {
+    width: 100%;
+    gap: 0.85rem;
+    padding: 0.5rem 0;
+}
+
+.reportPhotoContent>.sapMText {
+    color: #64748b;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.photoSummaryText {
+    color: #475569;
+    font-weight: 600;
+}
+
+/* Footer buttons */
+
+.reportActionButtons {
+    width: 100%;
+    padding: 0.5rem 0 1.5rem;
+}
+
+.reportActionButtons .sapMBtn {
+    min-width: 9rem;
+}
+
+/* Responsive layout */
+
+@media (max-width: 700px) {
+    .reportPageContent {
+        padding: 1rem 0.75rem;
+    }
+
+    .reportPageHeader .sapMTitle {
+        font-size: 1.35rem;
+    }
+
+    .reportFormPanel .sapMPanelContent {
+        padding: 0.75rem !important;
+    }
+
+    .reportFormPanel .sapMPanelHdr {
+        padding: 0.75rem 1rem !important;
+    }
+
+    .reportActionButtons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .reportActionButtons .sapMBtn {
+        width: 100%;
+        margin: 0.25rem 0;
+    }
+}
+
+/* =====================================
+   MY MAINTENANCE REQUESTS
+===================================== */
+
+.myRequestsPage {
+    background: #f3f6fa;
+}
+
+.myRequestsPage .sapMPageEnableScrolling {
+    background: #f3f6fa;
+}
+
+.myRequestsPageContent {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 1.5rem 2rem 2rem;
+    gap: 1.25rem;
+}
+
+/* Page introduction */
+
+.myRequestsHeading {
+    width: 100%;
+    min-height: 3.5rem;
+    gap: 1rem;
+}
+
+.myRequestsDescription {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.myRequestsCountCard {
+    padding: 0.25rem 0.75rem;
+}
+
+.myRequestsCountCard .sapMObjectNumber {
+    color: #243b53;
+}
+
+/* Search and filter bar */
+
+.myRequestsFilterBar {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.85rem 1rem;
+    gap: 1rem;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.65rem;
+}
+
+.myRequestsFilterBar .sapMSFF {
+    border-radius: 0.4rem;
+}
+
+.myRequestsFilterActions {
+    gap: 0.75rem;
+}
+
+.myRequestsFilterActions .sapMLabel {
+    color: #475569;
+    font-weight: 600;
+}
+
+/* Table card */
+
+.myRequestsTableCard {
+    width: 100%;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.65rem;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(31, 45, 61, 0.04);
+}
+
+.myRequestsTable {
+    width: 100%;
+    background: #ffffff;
+}
+
+.myRequestsTable .sapMListTblHeader {
+    background: #f7f9fc;
+}
+
+.myRequestsTable .sapMListTblHeaderCell {
+    background: #f7f9fc;
+    border-bottom: 1px solid #e2e8f0;
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+}
+
+.myRequestsTable .sapMListTblHeaderCell .sapMText {
+    color: #475569;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.myRequestsTable .sapMListTblCell {
+    padding: 0.9rem 0.75rem;
+    vertical-align: middle;
+}
+
+.myRequestsTable .sapMListTblRow {
+    background: #ffffff;
+}
+
+.myRequestsTable .sapMListTblRow:hover {
+    background: #f8fafc;
+}
+
+.myRequestsTable .sapMObjectIdentifierTitle {
+    color: #1e3a5f;
+    font-weight: 600;
+}
+
+.requestEquipmentCode {
+    color: #334155;
+    font-weight: 600;
+}
+
+.requestEquipmentName {
+    color: #8492a6;
+    font-size: 0.75rem;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+    .myRequestsPageContent {
+        padding: 1.25rem;
+    }
+
+    .myRequestsFilterBar {
+        align-items: flex-start;
+    }
+
+    .myRequestsFilterActions {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 600px) {
+    .myRequestsPageContent {
+        padding: 0.85rem;
+        gap: 0.85rem;
+    }
+
+    .myRequestsFilterBar {
+        padding: 0.75rem;
+        gap: 0.75rem;
+    }
+
+    .myRequestsFilterBar .sapMSF {
+        width: 100% !important;
+    }
+
+    .myRequestsFilterActions {
+        width: 100%;
+        gap: 0.5rem;
+    }
+
+    .myRequestsFilterActions .sapMSlt {
+        flex: 1;
+    }
+}

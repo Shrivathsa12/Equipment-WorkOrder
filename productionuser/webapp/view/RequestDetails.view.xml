@@ -1,0 +1,562 @@
+<mvc:View
+    id="requestDetailsView"
+    controllerName="productionuser.controller.RequestDetails"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    core:require="{
+        formatter: 'productionuser/model/formatter'
+    }"
+>
+    <Page
+        id="requestDetailsPage"
+        title="Request Details"
+        showNavButton="true"
+        navButtonPress=".onNavBack"
+        enableScrolling="false"
+    >
+        <content>
+            <uxap:ObjectPageLayout
+                id="requestObjectPage"
+                showHeaderContent="true"
+                alwaysShowContentHeader="true"
+                useIconTabBar="false"
+            >
+                <uxap:headerTitle>
+                    <uxap:ObjectPageDynamicHeaderTitle
+                        id="requestDynamicHeader"
+                    >
+                        <uxap:expandedHeading>
+                            <VBox id="expandedRequestHeader">
+                                <Title
+                                    id="expandedRequestNumber"
+                                    text="{details>/requestNumber}"
+                                    level="H1"
+                                />
+                                <ObjectStatus
+                                    id="expandedRequestStatus"
+                                    text="{path: 'details>/status', formatter: 'formatter.requestStatusText'}"
+                                    state="{path: 'details>/status', formatter: 'formatter.requestStatusState'}"
+                                />
+                            </VBox>
+                        </uxap:expandedHeading>
+
+                        <uxap:snappedHeading>
+                            <HBox
+                                id="snappedRequestHeader"
+                                alignItems="Center"
+                            >
+                                <Title
+                                    id="snappedRequestNumber"
+                                    text="{details>/requestNumber}"
+                                    level="H2"
+                                />
+                                <ObjectStatus
+                                    id="snappedRequestStatus"
+                                    text="{path: 'details>/status', formatter: 'formatter.requestStatusText'}"
+                                    state="{path: 'details>/status', formatter: 'formatter.requestStatusState'}"
+                                    class="sapUiSmallMarginBegin"
+                                />
+                            </HBox>
+                        </uxap:snappedHeading>
+
+                        <uxap:actions>
+                            <Button
+                                id="requestDetailsRefreshButton"
+                                text="Refresh"
+                                icon="sap-icon://refresh"
+                                press=".onRefresh"
+                            />
+                        </uxap:actions>
+                    </uxap:ObjectPageDynamicHeaderTitle>
+                </uxap:headerTitle>
+
+                <uxap:headerContent>
+                    <HBox
+                        id="requestHeaderContent"
+                        wrap="Wrap"
+                    >
+                        <VBox
+                            id="headerRequestEquipment"
+                            class="sapUiMediumMarginEnd"
+                        >
+                            <Label
+                                id="headerRequestEquipmentLabel"
+                                text="Equipment"
+                            />
+                            <Text
+                                id="headerRequestEquipmentValue"
+                                text="{details>/equipmentCode}"
+                            />
+                        </VBox>
+
+                        <VBox
+                            id="headerRequestPriority"
+                            class="sapUiMediumMarginEnd"
+                        >
+                            <Label
+                                id="headerRequestPriorityLabel"
+                                text="Priority"
+                            />
+                            <ObjectStatus
+                                id="headerRequestPriorityValue"
+                                text="{details>/priority}"
+                                state="{details>/priorityState}"
+                            />
+                        </VBox>
+
+                        <VBox
+                            id="headerRequestCategory"
+                            class="sapUiMediumMarginEnd"
+                        >
+                            <Label
+                                id="headerRequestCategoryLabel"
+                                text="Category"
+                            />
+                            <Text
+                                id="headerRequestCategoryValue"
+                                text="{details>/category}"
+                            />
+                        </VBox>
+
+                        <VBox
+                            id="headerRequestReportedDate"
+                            class="sapUiMediumMarginEnd"
+                        >
+                            <Label
+                                id="headerRequestReportedDateLabel"
+                                text="Reported On"
+                            />
+                            <Text
+                                id="headerRequestReportedDateValue"
+                                text="{details>/reportedAtText}"
+                            />
+                        </VBox>
+                    </HBox>
+                </uxap:headerContent>
+
+                <uxap:sections>
+                    <!-- General Information -->
+                    <uxap:ObjectPageSection
+                        id="requestGeneralSection"
+                        title="General Information"
+                    >
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection
+                                id="requestGeneralSubSection"
+                            >
+                                <form:SimpleForm
+                                    id="requestGeneralForm"
+                                    editable="false"
+                                    layout="ResponsiveGridLayout"
+                                >
+                                    <Label
+                                        id="requestNumberLabel"
+                                        text="Request Number"
+                                    />
+                                    <Text
+                                        id="requestNumberValue"
+                                        text="{details>/requestNumber}"
+                                    />
+
+                                    <Label
+                                        id="requestReportedByLabel"
+                                        text="Reported By"
+                                    />
+                                    <Text
+                                        id="requestReportedByValue"
+                                        text="{details>/reportedBy}"
+                                    />
+
+                                    <Label
+                                        id="requestReportedAtLabel"
+                                        text="Reported On"
+                                    />
+                                    <Text
+                                        id="requestReportedAtValue"
+                                        text="{details>/reportedAtText}"
+                                    />
+
+                                    <Label
+                                        id="requestCategoryLabel"
+                                        text="Category"
+                                    />
+                                    <Text
+                                        id="requestCategoryValue"
+                                        text="{details>/category}"
+                                    />
+
+                                    <Label
+                                        id="requestStatusLabel"
+                                        text="Status"
+                                    />
+                                    <ObjectStatus
+                                        id="requestStatusValue"
+                                        text="{path: 'details>/status', formatter: 'formatter.requestStatusText'}"
+                                        state="{path: 'details>/status', formatter: 'formatter.requestStatusState'}"
+                                    />
+
+                                    <Label
+                                        id="requestPriorityLabel"
+                                        text="Priority"
+                                    />
+                                    <ObjectStatus
+                                        id="requestPriorityValue"
+                                        text="{details>/priority}"
+                                        state="{details>/priorityState}"
+                                    />
+                                </form:SimpleForm>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection>
+
+                    <!-- Equipment Information -->
+                    <uxap:ObjectPageSection
+                        id="requestEquipmentSection"
+                        title="Equipment Information"
+                    >
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection
+                                id="requestEquipmentSubSection"
+                            >
+                                <form:SimpleForm
+                                    id="requestEquipmentForm"
+                                    editable="false"
+                                    layout="ResponsiveGridLayout"
+                                >
+                                    <Label
+                                        id="requestEquipmentCodeLabel"
+                                        text="Equipment Code"
+                                    />
+                                    <Text
+                                        id="requestEquipmentCodeValue"
+                                        text="{details>/equipmentCode}"
+                                    />
+
+                                    <Label
+                                        id="requestEquipmentNameLabel"
+                                        text="Equipment Name"
+                                    />
+                                    <Text
+                                        id="requestEquipmentNameValue"
+                                        text="{details>/equipmentName}"
+                                    />
+
+                                    <Label
+                                        id="requestLocationLabel"
+                                        text="Location"
+                                    />
+                                    <Text
+                                        id="requestLocationValue"
+                                        text="{details>/locationName}"
+                                    />
+                                </form:SimpleForm>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection>
+
+                    <!-- Breakdown Details -->
+                    <uxap:ObjectPageSection
+                        id="breakdownDetailsSection"
+                        title="Breakdown Details"
+                    >
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection
+                                id="breakdownDetailsSubSection"
+                            >
+                                <form:SimpleForm
+                                    id="breakdownDetailsForm"
+                                    editable="false"
+                                    layout="ResponsiveGridLayout"
+                                >
+                                    <Label
+                                        id="requestSymptomLabel"
+                                        text="Symptom"
+                                    />
+                                    <Text
+                                        id="requestSymptomValue"
+                                        text="{details>/symptom}"
+                                    />
+
+                                    <Label
+                                        id="requestDescriptionLabel"
+                                        text="Description"
+                                    />
+                                    <Text
+                                        id="requestDescriptionValue"
+                                        text="{details>/description}"
+                                    />
+
+                                    <Label
+                                        id="requestRequestedPriorityLabel"
+                                        text="Requested Priority"
+                                    />
+                                    <Text
+                                        id="requestRequestedPriorityValue"
+                                        text="{details>/requestedPriority}"
+                                    />
+
+                                    <Label
+                                        id="requestSafetyImpactLabel"
+                                        text="Safety Impact"
+                                    />
+                                    <Text
+                                        id="requestSafetyImpactValue"
+                                        text="{details>/safetyImpact}"
+                                    />
+
+                                    <Label
+                                        id="requestProductionImpactLabel"
+                                        text="Production Impact"
+                                    />
+                                    <Text
+                                        id="requestProductionImpactValue"
+                                        text="{details>/productionImpact}"
+                                    />
+                                </form:SimpleForm>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection>
+
+                    <!-- Request Tracking Timeline -->
+                    <uxap:ObjectPageSection
+                        id="requestTimelineSection"
+                        title="Request Tracking"
+                    >
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection
+                                id="requestTimelineSubSection"
+                            >
+                                <List
+                                    id="requestTimelineList"
+                                    items="{details>/timeline}"
+                                    showSeparators="None"
+                                    noDataText="No tracking information available"
+                                >
+                                    <CustomListItem id="requestTimelineItem">
+                                        <HBox
+                                            id="requestTimelineRow"
+                                            alignItems="Start"
+                                            class="sapUiSmallMargin"
+                                        >
+                                            <VBox
+                                                id="requestTimelineIconContainer"
+                                                alignItems="Center"
+                                                width="3rem"
+                                            >
+                                                <core:Icon
+                                                    id="requestTimelineIcon"
+                                                    src="{details>icon}"
+                                                    size="1.5rem"
+                                                    color="{details>iconColor}"
+                                                />
+                                                <Text
+                                                    id="requestTimelineConnector"
+                                                    text="│"
+                                                    visible="{details>showConnector}"
+                                                    class="sapUiTinyMarginTop"
+                                                />
+                                            </VBox>
+
+                                            <VBox
+                                                id="requestTimelineInformation"
+                                                class="sapUiSmallMarginBegin"
+                                            >
+                                                <Title
+                                                    id="requestTimelineTitle"
+                                                    text="{details>title}"
+                                                    level="H5"
+                                                />
+
+                                                <Text
+                                                    id="requestTimelineDescription"
+                                                    text="{details>description}"
+                                                />
+
+                                                <ObjectStatus
+                                                    id="requestTimelineStatus"
+                                                    text="{details>stageText}"
+                                                    state="{details>state}"
+                                                    class="sapUiTinyMarginTop"
+                                                />
+
+                                                <Text
+                                                    id="requestTimelineDate"
+                                                    text="{details>dateText}"
+                                                    class="sapUiTinyMarginTop"
+                                                />
+                                            </VBox>
+                                        </HBox>
+                                    </CustomListItem>
+                                </List>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection>
+
+                    <!-- Related Work Order -->
+
+                    <uxap:ObjectPageSection
+                        id="workOrderTrackingSection"
+                        title="Work Order Tracking"
+                    >
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection
+                                id="workOrderTrackingSubSection"
+                            >
+                                <VBox
+                                    id="workOrderTrackingContainer"
+                                    width="100%"
+                                    class="sapUiMediumMargin"
+                                >
+                                    <MessageStrip
+                                        id="noWorkOrderMessage"
+                                        text="Work Order has not been created yet."
+                                        type="Information"
+                                        showIcon="true"
+                                        showCloseButton="false"
+                                        visible="{= !${details>/workOrder/ID} }"
+                                    />
+
+                                    <VBox
+                                        id="workOrderInformation"
+                                        visible="{= !!${details>/workOrder/ID} }"
+                                    >
+                                        <HBox
+                                            id="workOrderHeader"
+                                            alignItems="Center"
+                                            justifyContent="SpaceBetween"
+                                            wrap="Wrap"
+                                        >
+                                            <Title
+                                                id="workOrderNumberTitle"
+                                                text="{details>/workOrder/orderNumber}"
+                                                level="H3"
+                                            />
+                                        </HBox>
+
+                                        <form:SimpleForm
+                                            id="workOrderTrackingForm"
+                                            editable="false"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="4"
+                                            labelSpanL="4"
+                                            labelSpanM="4"
+                                            labelSpanS="12"
+                                            columnsXL="2"
+                                            columnsL="2"
+                                            columnsM="2"
+                                            adjustLabelSpan="false"
+                                            singleContainerFullSize="false"
+                                        >
+                                            <Label
+                                                id="workOrderNumberLabel"
+                                                text="Work Order Number"
+                                            />
+
+                                            <Text
+                                                id="workOrderNumberValue"
+                                                text="{details>/workOrder/orderNumber}"
+                                            />
+
+                                            <Label
+                                                id="workOrderTypeLabel"
+                                                text="Work Order Type"
+                                            />
+
+                                            <Text
+                                                id="workOrderTypeValue"
+                                                text="{details>/workOrder/orderType}"
+                                            />
+
+                                            <Label
+                                                id="workOrderStatusLabel"
+                                                text="Work Order Status"
+                                            />
+
+                                            <ObjectStatus
+                                                id="workOrderStatusValue"
+                                                text="{details>/workOrder/status}"
+                                                state="{path: 'details>/workOrder/status', formatter: 'formatter.workOrderStatusState'}"
+                                            />
+                                        </form:SimpleForm>
+                                    </VBox>
+                                </VBox>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection>
+
+                    <!-- Documents -->
+
+                    <uxap:ObjectPageSection
+                        id="requestDocumentsSection"
+                        title="Attached Documents"
+                    >
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection
+                                id="requestDocumentsSubSection"
+                            >
+                                <List
+                                    id="requestDocumentsList"
+                                    items="{details>/documents}"
+                                    noDataText="No Documents Found"
+                                    showSeparators="Inner"
+                                >
+                                    <CustomListItem id="requestDocumentItem">
+                                        <HBox
+                                            id="requestDocumentContent"
+                                            alignItems="Center"
+                                            wrap="Wrap"
+                                            class="sapUiSmallMargin"
+                                        >
+                                            <Image
+                                                id="requestDocumentPreview"
+                                                src="{details>contentUrl}"
+                                                width="220px"
+                                                height="150px"
+                                                densityAware="false"
+                                                decorative="false"
+                                                visible="{details>isImage}"
+                                                class="sapUiSmallMarginEnd"
+                                            />
+
+                                            <VBox
+                                                id="requestDocumentInformation"
+                                                justifyContent="Center"
+                                            >
+                                                <Title
+                                                    id="requestDocumentFileName"
+                                                    text="{details>fileName}"
+                                                    level="H5"
+                                                />
+
+                                                <Text
+                                                    id="requestDocumentType"
+                                                    text="{details>documentType}"
+                                                />
+
+                                                <Text
+                                                    id="requestDocumentMimeType"
+                                                    text="{details>mimeType}"
+                                                />
+
+                                                <Link
+                                                    id="requestDocumentOpenLink"
+                                                    text="Open / Download Document"
+                                                    href="{details>contentUrl}"
+                                                    target="_blank"
+                                                    visible="{details>hasContent}"
+                                                />
+                                            </VBox>
+                                        </HBox>
+                                    </CustomListItem>
+                                </List>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection>
+                </uxap:sections>
+            </uxap:ObjectPageLayout>
+        </content>
+    </Page>
+</mvc:View>

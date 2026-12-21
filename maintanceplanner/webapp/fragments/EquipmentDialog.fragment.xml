@@ -1,0 +1,192 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        id="equipmentDialog"
+        title="{equipmentForm>/dialogTitle}"
+        contentWidth="35rem"
+        draggable="true"
+        resizable="true"
+    >
+        <content>
+            <VBox
+                id="equipmentDialogContent"
+                class="sapUiMediumMargin"
+                width="100%"
+            >
+                <Label
+                    id="equipmentDialogCodeLabel"
+                    text="Equipment Code"
+                    required="true"
+                />
+                <Input
+                    id="equipmentDialogCodeInput"
+                    value="{equipmentForm>/equipmentCode}"
+                    editable="false"
+                    width="100%"
+                />
+
+                <Label
+                    id="equipmentDialogNameLabel"
+                    text="Equipment Name"
+                    required="true"
+                />
+                <Input
+                    id="equipmentDialogNameInput"
+                    value="{equipmentForm>/equipmentName}"
+                    width="100%"
+                />
+
+                <Label
+                    id="equipmentDialogDescriptionLabel"
+                    text="Description"
+                />
+                <TextArea
+                    id="equipmentDialogDescriptionInput"
+                    value="{equipmentForm>/description}"
+                    rows="4"
+                    growing="true"
+                    growingMaxLines="8"
+                    width="100%"
+                />
+
+                <Label
+                    id="equipmentDialogManufacturerLabel"
+                    text="Manufacturer"
+                />
+                <Input
+                    id="equipmentDialogManufacturerInput"
+                    value="{equipmentForm>/manufacturer}"
+                    width="100%"
+                />
+
+                <Label
+                    id="equipmentDialogSerialNumberLabel"
+                    text="Serial Number"
+                />
+                <Input
+                    id="equipmentDialogSerialNumberInput"
+                    value="{equipmentForm>/serialNumber}"
+                    width="100%"
+                />
+
+                <Label
+                    id="equipmentDialogCriticalityLabel"
+                    text="Criticality"
+                    required="true"
+                />
+                <Select
+                    id="equipmentDialogCriticalitySelect"
+                    selectedKey="{equipmentForm>/criticality}"
+                    width="100%"
+                >
+                    <core:Item
+                        key="Low"
+                        text="Low"
+                    />
+                    <core:Item
+                        key="Medium"
+                        text="Medium"
+                    />
+                    <core:Item
+                        key="High"
+                        text="High"
+                    />
+                    <core:Item
+                        key="Critical"
+                        text="Critical"
+                    />
+                </Select>
+
+                <Label
+                    id="equipmentDialogLocationLabel"
+                    text="Equipment Location"
+                    required="true"
+                />
+                <Select
+                    id="equipmentDialogLocationSelect"
+                    selectedKey="{equipmentForm>/location_ID}"
+                    enabled="{= ${equipmentForm>/mode} === 'Create' }"
+                    items="{locations>/items}"
+                    width="100%"
+                >
+                    <core:Item
+                        key="{locations>ID}"
+                        text="{locations>locationCode} - {locations>locationName}"
+                    />
+                </Select>
+
+                <Label
+                    id="equipmentDialogParentLabel"
+                    text="Parent Equipment"
+                />
+                <Select
+                    id="equipmentDialogParentSelect"
+                    selectedKey="{equipmentForm>/parentEquipment_ID}"
+                    items="{equipment>/items}"
+                    width="100%"
+                >
+                    <core:Item
+                        key=""
+                        text="No Parent Equipment"
+                    />
+                    <core:Item
+                        key="{equipment>ID}"
+                        text="{equipment>equipmentCode} - {equipment>equipmentName}"
+                    />
+                </Select>
+
+                <Label
+                    id="equipmentDialogWarrantyLabel"
+                    text="Warranty End Date"
+                />
+                <DatePicker
+                    id="equipmentDialogWarrantyDatePicker"
+                    value="{equipmentForm>/warrantyEndDate}"
+                    valueFormat="yyyy-MM-dd"
+                    displayFormat="dd MMM yyyy"
+                    width="100%"
+                />
+
+                <Label
+                    id="equipmentDialogMeterUnitLabel"
+                    text="Meter Unit"
+                />
+                <Input
+                    id="equipmentDialogMeterUnitInput"
+                    value="{equipmentForm>/meterUnit}"
+                    width="100%"
+                />
+
+                <Label
+                    id="equipmentDialogCurrentReadingLabel"
+                    text="Current Reading"
+                />
+                <Input
+                    id="equipmentDialogCurrentReadingInput"
+                    value="{equipmentForm>/currentReading}"
+                    type="Number"
+                    width="100%"
+                />
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button
+                id="equipmentDialogSaveButton"
+                text="Save"
+                type="Emphasized"
+                press=".onSaveEquipment"
+            />
+        </beginButton>
+
+        <endButton>
+            <Button
+                id="equipmentDialogCancelButton"
+                text="Cancel"
+                press=".onCancelEquipment"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

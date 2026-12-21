@@ -1,0 +1,530 @@
+<mvc:View
+    controllerName="maintanceplanner.controller.MaintenanceManagement"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        id="maintenanceManagementPage"
+        title="Maintenance Management"
+        showNavButton="true"
+        navButtonPress=".onNavBack"
+    >
+        <content>
+            <IconTabBar
+                id="maintenanceManagementTabs"
+                expandable="false"
+                selectedKey="plans"
+            >
+                <items>
+                    <IconTabFilter
+                        id="maintenancePlansTab"
+                        key="plans"
+                        text="Maintenance Plans"
+                        icon="sap-icon://calendar"
+                    >
+                        <VBox
+                            id="maintenancePlansContainer"
+                            class="sapUiSmallMargin"
+                        >
+                            <Toolbar id="maintenancePlansToolbar">
+                                <Title
+                                    id="maintenancePlansTitle"
+                                    text="Maintenance Plans"
+                                    level="H3"
+                                />
+                                <ToolbarSpacer />
+
+                                <SearchField
+                                    id="maintenancePlansSearch"
+                                    width="16rem"
+                                    placeholder="Search plans..."
+                                    liveChange=".onPlanSearch"
+                                />
+
+                                <Select
+                                    id="maintenancePlanTriggerFilter"
+                                    width="10rem"
+                                    selectedKey="All"
+                                    change=".onPlanFilterChange"
+                                >
+                                    <items>
+                                        <core:Item
+                                            key="All"
+                                            text="All Types"
+                                        />
+                                        <core:Item
+                                            key="Calendar"
+                                            text="Calendar"
+                                        />
+                                        <core:Item
+                                            key="Meter"
+                                            text="Meter"
+                                        />
+                                    </items>
+                                </Select>
+
+                                <Select
+                                    id="maintenancePlanActiveFilter"
+                                    width="9rem"
+                                    selectedKey="All"
+                                    change=".onPlanFilterChange"
+                                >
+                                    <items>
+                                        <core:Item
+                                            key="All"
+                                            text="All Plans"
+                                        />
+                                        <core:Item
+                                            key="true"
+                                            text="Active"
+                                        />
+                                        <core:Item
+                                            key="false"
+                                            text="Inactive"
+                                        />
+                                    </items>
+                                </Select>
+
+                                <Button
+                                    id="refreshMaintenancePlansButton"
+                                    icon="sap-icon://refresh"
+                                    tooltip="Refresh"
+                                    press=".onRefresh"
+                                />
+
+                                <Button
+                                    id="createMaintenancePlanButton"
+                                    text="Create Plan"
+                                    icon="sap-icon://add"
+                                    type="Emphasized"
+                                    press=".onCreatePlan"
+                                />
+                            </Toolbar>
+
+                            <Table
+                                id="maintenancePlansTable"
+                                items="{plans>/items}"
+                                growing="true"
+                                growingThreshold="10"
+                                noDataText="No maintenance plans found"
+                            >
+                                <columns>
+                                    <Column id="planCodeColumn">
+                                        <Text text="Plan Code" />
+                                    </Column>
+                                    <Column id="planNameColumn">
+                                        <Text text="Plan Name" />
+                                    </Column>
+                                    <Column id="planEquipmentColumn">
+                                        <Text text="Equipment" />
+                                    </Column>
+                                    <Column id="planTriggerColumn">
+                                        <Text text="Trigger Type" />
+                                    </Column>
+                                    <Column
+                                        id="planIntervalColumn"
+                                        hAlign="End"
+                                    >
+                                        <Text text="Interval" />
+                                    </Column>
+                                    <Column id="planNextDueColumn">
+                                        <Text text="Next Due" />
+                                    </Column>
+                                    <Column id="planActiveColumn">
+                                        <Text text="Status" />
+                                    </Column>
+                                    <Column
+                                        id="planActionsColumn"
+                                        width="7rem"
+                                    >
+                                        <Text text="Actions" />
+                                    </Column>
+                                </columns>
+
+                                <items>
+                                    <ColumnListItem
+                                        id="maintenancePlanRow"
+                                        type="Inactive"
+                                    >
+                                        <cells>
+                                            <Text text="{plans>planCode}" />
+                                            <Text text="{plans>planName}" />
+                                            <Text
+                                                text="{plans>equipmentName}"
+                                            />
+                                            <ObjectStatus
+                                                text="{plans>triggerType}"
+                                                state="Information"
+                                            />
+                                            <Text
+                                                text="{plans>intervalDisplay}"
+                                            />
+                                            <Text text="{plans>nextDueDate}" />
+                                            <ObjectStatus
+                                                text="{plans>activeDisplay}"
+                                                state="{plans>activeState}"
+                                            />
+                                            <HBox
+                                                id="maintenancePlanActions"
+                                                alignItems="Center"
+                                                justifyContent="Center"
+                                            >
+                                                <Button
+                                                    id="editMaintenancePlanButton"
+                                                    icon="sap-icon://edit"
+                                                    type="Transparent"
+                                                    tooltip="Edit Plan"
+                                                    press=".onEditPlan"
+                                                />
+                                                <Button
+                                                    id="toggleMaintenancePlanButton"
+                                                    icon="{= ${plans>isActive} ? 'sap-icon://pause' : 'sap-icon://play' }"
+                                                    type="Transparent"
+                                                    tooltip="{= ${plans>isActive} ? 'Deactivate Plan' : 'Activate Plan' }"
+                                                    press=".onTogglePlanStatus"
+                                                />
+                                            </HBox>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </VBox>
+                    </IconTabFilter>
+
+                    <IconTabFilter
+                        id="equipmentTab"
+                        key="equipment"
+                        text="Equipment"
+                        icon="sap-icon://factory"
+                    >
+                        <VBox
+                            id="equipmentContainer"
+                            class="sapUiSmallMargin"
+                        >
+                            <Toolbar id="equipmentToolbar">
+                                <Title
+                                    id="equipmentTitle"
+                                    text="Equipment"
+                                    level="H3"
+                                />
+                                <ToolbarSpacer />
+
+                                <SearchField
+                                    id="equipmentSearch"
+                                    width="16rem"
+                                    placeholder="Search equipment..."
+                                    liveChange=".onEquipmentSearch"
+                                />
+
+                                <Select
+                                    id="equipmentCriticalityFilter"
+                                    width="10rem"
+                                    selectedKey="All"
+                                    change=".onEquipmentFilterChange"
+                                >
+                                    <items>
+                                        <core:Item
+                                            key="All"
+                                            text="All Criticality"
+                                        />
+                                        <core:Item
+                                            key="Low"
+                                            text="Low"
+                                        />
+                                        <core:Item
+                                            key="Medium"
+                                            text="Medium"
+                                        />
+                                        <core:Item
+                                            key="High"
+                                            text="High"
+                                        />
+                                        <core:Item
+                                            key="Critical"
+                                            text="Critical"
+                                        />
+                                    </items>
+                                </Select>
+
+                                <Button
+                                    id="refreshEquipmentButton"
+                                    icon="sap-icon://refresh"
+                                    tooltip="Refresh"
+                                    press=".onRefresh"
+                                />
+
+                                <Button
+                                    id="createEquipmentButton"
+                                    text="Create Equipment"
+                                    icon="sap-icon://add"
+                                    type="Emphasized"
+                                    press=".onCreateEquipment"
+                                />
+
+                                <Button
+                                    id="manageLocationsButton"
+                                    text="Manage Locations"
+                                    icon="sap-icon://map"
+                                    press=".onManageLocations"
+                                />
+                            </Toolbar>
+
+                            <Table
+                                id="equipmentTable"
+                                items="{equipment>/items}"
+                                growing="true"
+                                growingThreshold="10"
+                                noDataText="No equipment found"
+                            >
+                                <columns>
+                                    <Column id="equipmentCodeColumn">
+                                        <Text text="Equipment Code" />
+                                    </Column>
+                                    <Column id="equipmentNameColumn">
+                                        <Text text="Equipment Name" />
+                                    </Column>
+                                    <Column id="equipmentManufacturerColumn">
+                                        <Text text="Manufacturer" />
+                                    </Column>
+                                    <Column id="equipmentCriticalityColumn">
+                                        <Text text="Criticality" />
+                                    </Column>
+                                    <Column id="equipmentLocationColumn">
+                                        <Text text="Location" />
+                                    </Column>
+                                    <Column
+                                        id="equipmentReadingColumn"
+                                        hAlign="End"
+                                    >
+                                        <Text text="Current Reading" />
+                                    </Column>
+                                    <Column id="equipmentMeterUnitColumn">
+                                        <Text text="Meter Unit" />
+                                    </Column>
+                                    <Column
+                                        id="equipmentActionsColumn"
+                                        width="5rem"
+                                    >
+                                        <Text text="Actions" />
+                                    </Column>
+                                </columns>
+
+                                <items>
+                                    <ColumnListItem
+                                        id="equipmentRow"
+                                        type="Inactive"
+                                    >
+                                        <cells>
+                                            <Text
+                                                text="{equipment>equipmentCode}"
+                                            />
+                                            <Text
+                                                text="{equipment>equipmentName}"
+                                            />
+                                            <Text
+                                                text="{equipment>manufacturer}"
+                                            />
+                                            <ObjectStatus
+                                                text="{equipment>criticality}"
+                                                state="{equipment>criticalityState}"
+                                            />
+                                            <Text
+                                                text="{equipment>locationName}"
+                                            />
+                                            <Text
+                                                text="{equipment>currentReading}"
+                                            />
+                                            <Text
+                                                text="{equipment>meterUnit}"
+                                            />
+                                            <Button
+                                                id="editEquipmentButton"
+                                                icon="sap-icon://edit"
+                                                type="Transparent"
+                                                tooltip="Edit Equipment"
+                                                press=".onEditEquipment"
+                                            />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </VBox>
+                    </IconTabFilter>
+
+                    <IconTabFilter
+                        id="maintenancePlanOverviewTab"
+                        key="overview"
+                        text="Upcoming & Overdue"
+                        icon="sap-icon://alert"
+                    >
+                        <VBox
+                            id="maintenancePlanOverviewContainer"
+                            class="sapUiSmallMargin"
+                        >
+                            <Toolbar id="planOverviewToolbar">
+                                <Title
+                                    id="planOverviewTitle"
+                                    text="Maintenance Plan Overview"
+                                    level="H3"
+                                />
+                                <ToolbarSpacer />
+                                <Button
+                                    id="refreshPlanOverviewButton"
+                                    icon="sap-icon://refresh"
+                                    tooltip="Refresh Overview"
+                                    press=".onRefresh"
+                                />
+                            </Toolbar>
+
+                            <HBox
+                                id="planOverviewSummary"
+                                wrap="Wrap"
+                                class="sapUiSmallMarginBottom"
+                                alignItems="Center"
+                            >
+                                <ObjectStatus
+                                    id="upcomingPlanCount"
+                                    title="Upcoming"
+                                   text="{planOverview>/upcomingCount}"
+                                    state="Warning"
+                                    class="sapUiMediumMarginEnd"
+                                />
+                                <ObjectStatus
+                                    id="overduePlanCount"
+                                    title="Overdue"
+                                    text="{planOverview>/overdueCount}"
+                                    state="Error"
+                                />
+                            </HBox>
+
+                            <Title
+                                id="upcomingPlansTitle"
+                                text="Upcoming Maintenance"
+                                level="H3"
+                            />
+
+                            <Table
+                                id="upcomingPlansTable"
+                                items="{planOverview>/upcoming}"
+                                noDataText="No upcoming active maintenance plans"
+                            >
+                                <columns>
+                                    <Column id="upcomingPlanCodeColumn">
+                                        <Text text="Plan Code" />
+                                    </Column>
+                                    <Column id="upcomingPlanNameColumn">
+                                        <Text text="Plan Name" />
+                                    </Column>
+                                    <Column id="upcomingEquipmentColumn">
+                                        <Text text="Equipment" />
+                                    </Column>
+                                    <Column id="upcomingTriggerColumn">
+                                        <Text text="Trigger" />
+                                    </Column>
+                                    <Column id="upcomingDueColumn">
+                                        <Text text="Next Due" />
+                                    </Column>
+                                    <Column id="upcomingRemainingColumn">
+                                        <Text text="Remaining" />
+                                    </Column>
+                                </columns>
+
+                                <items>
+                                    <ColumnListItem
+                                        id="upcomingPlanRow"
+                                        type="Inactive"
+                                    >
+                                        <cells>
+                                            <Text
+                                                text="{planOverview>planCode}"
+                                            />
+                                            <Text
+                                                text="{planOverview>planName}"
+                                            />
+                                            <Text
+                                                text="{planOverview>equipmentName}"
+                                            />
+                                            <Text
+                                                text="{planOverview>triggerType}"
+                                            />
+                                            <Text
+                                                text="{planOverview>overviewDueDisplay}"
+                                            />
+                                            <Text
+                                                text="{planOverview>overviewRemaining}"
+                                            />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+
+                            <Title
+                                id="overduePlansTitle"
+                                text="Overdue Maintenance"
+                                level="H3"
+                                class="sapUiMediumMarginTop"
+                            />
+
+                            <Table
+                                id="overduePlansTable"
+                                items="{planOverview>/overdue}"
+                                noDataText="No overdue active maintenance plans"
+                            >
+                                <columns>
+                                    <Column id="overduePlanCodeColumn">
+                                        <Text text="Plan Code" />
+                                    </Column>
+                                    <Column id="overduePlanNameColumn">
+                                        <Text text="Plan Name" />
+                                    </Column>
+                                    <Column id="overdueEquipmentColumn">
+                                        <Text text="Equipment" />
+                                    </Column>
+                                    <Column id="overdueTriggerColumn">
+                                        <Text text="Trigger" />
+                                    </Column>
+                                    <Column id="overdueDueColumn">
+                                        <Text text="Next Due" />
+                                    </Column>
+                                    <Column id="overdueRemainingColumn">
+                                        <Text text="Status" />
+                                    </Column>
+                                </columns>
+
+                                <items>
+                                    <ColumnListItem
+                                        id="overduePlanRow"
+                                        type="Inactive"
+                                    >
+                                        <cells>
+                                            <Text
+                                                text="{planOverview>planCode}"
+                                            />
+                                            <Text
+                                                text="{planOverview>planName}"
+                                            />
+                                            <Text
+                                                text="{planOverview>equipmentName}"
+                                            />
+                                            <Text
+                                                text="{planOverview>triggerType}"
+                                            />
+                                            <Text
+                                                text="{planOverview>overviewDueDisplay}"
+                                            />
+                                            <ObjectStatus
+                                                text="{planOverview>overviewStatus}"
+                                                state="{planOverview>overviewState}"
+                                            />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </VBox>
+                    </IconTabFilter>
+                </items>
+            </IconTabBar>
+        </content>
+    </Page>
+</mvc:View>

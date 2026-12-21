@@ -1,0 +1,201 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+>
+    <Dialog
+        id="maintenanceRequestAssessmentDialog"
+        title="Assess Maintenance Request"
+        contentWidth="38rem"
+        contentHeight="auto"
+        resizable="true"
+        draggable="true"
+    >
+        <content>
+            <VBox
+                id="maintenanceRequestAssessmentContent"
+                class="plannerDialogContent"
+                width="100%"
+            >
+                <ObjectHeader
+                    id="maintenanceRequestAssessmentHeader"
+                    title="{assessment>/requestNumber}"
+                    intro="{assessment>/equipmentCode}"
+                >
+                    <statuses>
+                        <ObjectStatus
+                            id="maintenanceRequestAssessmentHeaderPriority"
+                            text="{assessment>/priority}"
+                            state="{= ${assessment>/priority} === 'Critical' ? 'Error' : ${assessment>/priority} === 'High' ? 'Warning' : ${assessment>/priority} === 'Medium' ? 'Information' : ${assessment>/priority} === 'Low' ? 'Success' : 'None' }"
+                        />
+                    </statuses>
+                </ObjectHeader>
+
+                <Text
+                    id="maintenanceRequestAssessmentSymptom"
+                    text="{assessment>/symptom}"
+                    wrapping="true"
+                />
+
+                <f:SimpleForm
+                    id="maintenanceRequestAssessmentForm"
+                    editable="true"
+                    layout="ResponsiveGridLayout"
+                    labelSpanXL="4"
+                    labelSpanL="4"
+                    labelSpanM="4"
+                    labelSpanS="12"
+                    columnsXL="1"
+                    columnsL="1"
+                    columnsM="1"
+                >
+                    <Label
+                        id="maintenanceRequestAssessmentEquipmentLabel"
+                        text="Equipment"
+                    />
+                    <Text
+                        id="maintenanceRequestAssessmentEquipment"
+                        text="{assessment>/equipmentName}"
+                    />
+
+                    <Label
+                        id="maintenanceRequestAssessmentCriticalityLabel"
+                        text="Equipment Criticality"
+                    />
+                    <ObjectStatus
+                        id="maintenanceRequestAssessmentCriticality"
+                        text="{assessment>/criticality}"
+                    />
+
+                    <Label
+                        id="maintenanceRequestAssessmentCategoryLabel"
+                        text="Request Category"
+                    />
+                    <Text
+                        id="maintenanceRequestAssessmentCategory"
+                        text="{assessment>/category}"
+                    />
+
+                    <Label
+                        id="maintenanceRequestAssessmentSafetyLabel"
+                        text="Safety Impact"
+                        required="true"
+                    />
+                    <Select
+                        id="maintenanceRequestAssessmentSafety"
+                        selectedKey="{assessment>/safetyImpact}"
+                        change=".onAssessmentValueChange"
+                        width="100%"
+                    >
+                        <core:Item
+                            id="assessmentSafetyNone"
+                            key="None"
+                            text="None"
+                        />
+                        <core:Item
+                            id="assessmentSafetyLow"
+                            key="Low"
+                            text="Low"
+                        />
+                        <core:Item
+                            id="assessmentSafetyMedium"
+                            key="Medium"
+                            text="Medium"
+                        />
+                        <core:Item
+                            id="assessmentSafetyHigh"
+                            key="High"
+                            text="High"
+                        />
+                    </Select>
+
+                    <Label
+                        id="maintenanceRequestAssessmentProductionLabel"
+                        text="Production Impact"
+                        required="true"
+                    />
+                    <Select
+                        id="maintenanceRequestAssessmentProduction"
+                        selectedKey="{assessment>/productionImpact}"
+                        change=".onAssessmentValueChange"
+                        width="100%"
+                    >
+                        <core:Item
+                            id="assessmentProductionNone"
+                            key="None"
+                            text="None"
+                        />
+                        <core:Item
+                            id="assessmentProductionLow"
+                            key="Low"
+                            text="Low"
+                        />
+                        <core:Item
+                            id="assessmentProductionMedium"
+                            key="Medium"
+                            text="Medium"
+                        />
+                        <core:Item
+                            id="assessmentProductionHigh"
+                            key="High"
+                            text="High"
+                        />
+                    </Select>
+                </f:SimpleForm>
+
+                <Title
+                    id="maintenanceRequestAssessmentResultTitle"
+                    text="Priority Assessment Result"
+                    level="H4"
+                />
+
+                <HBox
+                    id="maintenanceRequestAssessmentResult"
+                    alignItems="Center"
+                    justifyContent="SpaceBetween"
+                >
+                    <VBox id="maintenanceRequestAssessmentScoreContainer">
+                        <Label
+                            id="maintenanceRequestAssessmentScoreLabel"
+                            text="Priority Score"
+                        />
+                        <ObjectNumber
+                            id="maintenanceRequestAssessmentScore"
+                            number="{assessment>/priorityScore}"
+                            emphasized="true"
+                        />
+                    </VBox>
+
+                    <VBox id="maintenanceRequestAssessmentPriorityContainer">
+                        <Label
+                            id="maintenanceRequestAssessmentPriorityLabel"
+                            text="Calculated Priority"
+                        />
+                        <ObjectStatus
+                            id="maintenanceRequestAssessmentPriorityResult"
+                            text="{assessment>/priority}"
+                            state="{= ${assessment>/priority} === 'Critical' ? 'Error' : ${assessment>/priority} === 'High' ? 'Warning' : ${assessment>/priority} === 'Medium' ? 'Information' : ${assessment>/priority} === 'Low' ? 'Success' : 'None' }"
+                        />
+                    </VBox>
+                </HBox>
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button
+                id="maintenanceRequestAssessmentSaveButton"
+                text="submit for Review"
+                type="Emphasized"
+                press=".onSaveAssessment"
+            />
+        </beginButton>
+
+        <endButton>
+            <Button
+                id="maintenanceRequestAssessmentCancelButton"
+                text="Cancel"
+                press=".onCloseAssessmentDialog"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>
