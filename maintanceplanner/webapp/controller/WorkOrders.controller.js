@@ -6,7 +6,7 @@ sap.ui.define([
     "sap/ui/model/FilterOperator",
     "sap/m/MessageToast",
     "sap/m/MessageBox",
-    "sap/ui/core/Fragment",
+    "sap/ui/core/Fragment"
 ], function (
     Controller,
     JSONModel,
@@ -53,7 +53,6 @@ sap.ui.define([
 
             this._pScheduleDialog = null;
             this._loadWorkOrders();
-
         },
 
         _loadWorkOrders: function () {
@@ -97,6 +96,9 @@ sap.ui.define([
                             priority: oOrder.priority,
                             priorityScore: oOrder.priorityScore,
                             status: oOrder.status,
+                            estimatedCost: oOrder.estimatedCost,
+                            actualCost: oOrder.actualCost,
+                            approvalStatus: oOrder.approvalStatus,
                             plannedStartDate: oOrder.plannedStartDate,
                             plannedEndDate: oOrder.plannedEndDate,
                             createdAt: oOrder.createdAt,
@@ -231,7 +233,6 @@ sap.ui.define([
                 .setProperty("/hasSelection", !!oSelectedOrder);
         },
 
-
         onOpenScheduleDialog: async function () {
             const oSelectedOrder = this.getView()
                 .getModel("workOrders")
@@ -242,7 +243,12 @@ sap.ui.define([
                 return;
             }
 
-            if (["Released", "InProgress", "Completed", "Closed"].includes(oSelectedOrder.status)) {
+            if ([
+                "Released",
+                "InProgress",
+                "Completed",
+                "Closed"
+            ].includes(oSelectedOrder.status)) {
                 MessageBox.warning(
                     "Only Created, Planned or Assigned work orders can be scheduled or rescheduled."
                 );
@@ -287,12 +293,16 @@ sap.ui.define([
             const oEndDate = oSchedule.plannedEndDate;
 
             if (!(oStartDate instanceof Date) || isNaN(oStartDate.getTime())) {
-                MessageBox.warning("Please select a valid planned start date and time.");
+                MessageBox.warning(
+                    "Please select a valid planned start date and time."
+                );
                 return;
             }
 
             if (!(oEndDate instanceof Date) || isNaN(oEndDate.getTime())) {
-                MessageBox.warning("Please select a valid planned end date and time.");
+                MessageBox.warning(
+                    "Please select a valid planned end date and time."
+                );
                 return;
             }
 
@@ -323,7 +333,9 @@ sap.ui.define([
 
                 await oModel.submitBatch("workOrderSchedule");
 
-                MessageToast.show("Work order schedule saved successfully.");
+                MessageToast.show(
+                    "Work order schedule saved successfully."
+                );
 
                 this.byId("workOrderScheduleDialog").close();
 
@@ -345,7 +357,9 @@ sap.ui.define([
             var oContext = oButton.getBindingContext("workOrders");
 
             if (!oContext) {
-                MessageToast.show("Unable to identify the selected work order.");
+                MessageToast.show(
+                    "Unable to identify the selected work order."
+                );
                 return;
             }
 
@@ -363,37 +377,101 @@ sap.ui.define([
                 });
         },
 
-        onAssignTechnician: function () {
+        onAssignTechnician: async function () {
             var oSelectedOrder = this.getView()
                 .getModel("workOrders")
                 .getProperty("/selectedOrder");
 
             if (!oSelectedOrder) {
-                MessageToast.show("Select a work order first.");
+                MessageBox.warning("Please select a work order.");
                 return;
             }
 
-            if (
-                oSelectedOrder.status === "Completed" ||
-                oSelectedOrder.status === "Closed"
-            ) {
-                MessageToast.show(
+            if ([
+                "Completed",
+                "Closed"
+            ].includes(oSelectedOrder.status)) {
+                MessageBox.warning(
                     "Technician cannot be assigned to a completed or closed order."
                 );
                 return;
             }
 
-            this.getView()
-                .getModel("assignment")
-                .setData({
-                    orderId: oSelectedOrder.ID,
-                    orderNumber: oSelectedOrder.orderNumber,
-                    orderTitle: oSelectedOrder.title,
-                    technicianId: "",
-                    isLead: false
+            try {
+                var oModel = this.getOwnerComponent().getModel();
+
+                // Fetch latest approval details from CAP
+                var oBinding = oModel.bindContext(
+                    `/WorkOrders(${oSelectedOrder.ID})`
+                );
+
+                var oContext = oBinding.getBoundContext();
+                var oLatestOrder = await oContext.requestObject();
+
+                var nEstimatedCost = Number(
+                    oLatestOrder.estimatedCost || 0
+                );
+
+                var sApprovalStatus = oLatestOrder.approvalStatus;
+
+                console.log("Selected Work Order:", oLatestOrder);
+                console.log("Estimated Cost:", nEstimatedCost);
+                console.log("Approval Status:", sApprovalStatus);
+
+                // Manager approval required above ₹1,00,000
+                if (nEstimatedCost > 100000) {
+
+                    if (sApprovalStatus === "Pending") {
+                        MessageBox.warning(
+                            "Manager approval is required. Please wait for manager approval before assigning a technician."
+                        );
+                        return;
+                    }
+
+                    if (sApprovalStatus === "Rejected") {
+                        MessageBox.error(
+                            "Manager rejected this work order. Technician assignment is not allowed."
+                        );
+                        return;
+                    }
+
+                    if (sApprovalStatus !== "Approved") {
+                        MessageBox.warning(
+                            "Manager approval is required before assigning a technician."
+                        );
+                        return;
+                    }
+                }
+
+                // Update local selected order
+                Object.assign(oSelectedOrder, {
+                    estimatedCost: nEstimatedCost,
+                    actualCost: oLatestOrder.actualCost,
+                    approvalStatus: sApprovalStatus
                 });
 
-            this._loadTechnicians();
+                this.getView()
+                    .getModel("workOrders")
+                    .refresh(true);
+
+                this.getView()
+                    .getModel("assignment")
+                    .setData({
+                        orderId: oLatestOrder.ID,
+                        orderNumber: oLatestOrder.orderNumber,
+                        orderTitle: oLatestOrder.title,
+                        technicianId: "",
+                        isLead: false
+                    });
+
+                // Open dialog only after approval validation
+                this._loadTechnicians();
+
+            } catch (oError) {
+                MessageBox.error(
+                    oError.message || "Unable to verify manager approval."
+                );
+            }
         },
 
         _loadTechnicians: function () {
@@ -471,7 +549,9 @@ sap.ui.define([
                 .then(function () {
                     this.byId("workOrdersAssignDialog").close();
 
-                    MessageToast.show("Technician assigned successfully.");
+                    MessageToast.show(
+                        "Technician assigned successfully."
+                    );
 
                     this._loadWorkOrders();
 

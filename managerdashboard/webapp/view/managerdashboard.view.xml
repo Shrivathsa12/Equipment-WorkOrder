@@ -1,0 +1,491 @@
+<mvc:View
+    id="managerDashboardView"
+    controllerName="managerdashboard.controller.managerdashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        id="managerDashboardPage"
+        showHeader="false"
+        enableScrolling="true"
+    >
+        <content>
+            <HBox
+                id="managerDashboardLayout"
+                width="100%"
+                alignItems="Stretch"
+                class="managerDashboardLayout"
+            >
+                <!-- LEFT SIDEBAR -->
+                <VBox
+                    id="managerSidebar"
+                    width="250px"
+                    justifyContent="SpaceBetween"
+                    class="managerSidebar"
+                >
+                    <VBox id="managerSidebarTop">
+                        <!-- Branding -->
+                        <HBox
+                            id="managerBrand"
+                            alignItems="Center"
+                            class="managerBrand"
+                        >
+                            <core:Icon
+                                id="managerBrandIcon"
+                                src="sap-icon://factory"
+                                size="2rem"
+                                color="#1769aa"
+                            />
+
+                            <VBox id="managerBrandText">
+                                <Title
+                                    id="managerBrandTitle"
+                                    text="Equipment"
+                                    level="H2"
+                                />
+                                <Text
+                                    id="managerBrandSubtitle"
+                                    text="MAINTENANCE PORTAL"
+                                />
+                            </VBox>
+                        </HBox>
+
+                        <!-- Navigation Heading -->
+                        <Text
+                            id="managerWorkspaceLabel"
+                            text="WORKSPACE"
+                            class="managerWorkspaceLabel"
+                        />
+
+                        <!-- Navigation Buttons -->
+                        <VBox
+                            id="managerNavigation"
+                            class="managerNavigation"
+                        >
+                            <Button
+                                id="dashboardNavigationButton"
+                                text="Dashboard"
+                                icon="sap-icon://home"
+                                type="Emphasized"
+                                width="100%"
+                                press=".onDashboard"
+                                class="managerNavButton managerNavActive"
+                            />
+
+                            <Button
+                                id="pendingApprovalsNavigationButton"
+                                text="Pending Approvals"
+                                icon="sap-icon://approvals"
+                                width="100%"
+                                type="Transparent"
+                                press=".onPendingApprovals"
+                                class="managerNavButton"
+                            />
+
+                            <Button
+                                id="completedOrdersNavigationButton"
+                                text="Completed Work Orders"
+                                icon="sap-icon://complete"
+                                width="100%"
+                                type="Transparent"
+                                press=".onCompletedWorkOrders"
+                                class="managerNavButton"
+                            />
+
+                            <Button
+                                id="workOrderClosureNavigationButton"
+                                text="Work Order Closure"
+                                icon="sap-icon://locked"
+                                width="100%"
+                                type="Transparent"
+                                press=".onWorkOrderClosure"
+                                class="managerNavButton"
+                            />
+                        </VBox>
+                    </VBox>
+
+                    <!-- Sidebar Footer -->
+                    <HBox
+                        id="managerSidebarFooter"
+                        alignItems="Center"
+                        class="managerSidebarFooter"
+                    >
+                        <core:Icon
+                            id="managerProfileIcon"
+                            src="sap-icon://employee"
+                            size="1.5rem"
+                        />
+
+                        <VBox id="managerProfileDetails">
+                            <Text
+                                id="managerProfileName"
+                                text="Maintenance Manager"
+                                class="managerProfileName"
+                            />
+                            <Text
+                                id="managerProfileRole"
+                                text="Maintenance Operations"
+                                class="managerProfileRole"
+                            />
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- MAIN CONTENT -->
+                <VBox
+                    id="managerMainContent"
+                    width="100%"
+                    class="managerMainContent"
+                >
+                    <!-- Dashboard Header -->
+                    <HBox
+                        id="managerHeader"
+                        width="100%"
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        class="managerHeader"
+                    >
+                        <VBox id="managerHeaderText">
+                            <Title
+                                id="managerDashboardTitle"
+                                text="Maintenance Manager Dashboard"
+                                level="H1"
+                            />
+
+                            <Text
+                                id="managerDashboardSubtitle"
+                                text="Monitor work orders, approvals and maintenance activities."
+                            />
+                        </VBox>
+
+                        <Button
+                            id="refreshDashboardButton"
+                            text="Refresh"
+                            icon="sap-icon://refresh"
+                            type="Transparent"
+                            press=".onRefresh"
+                        />
+                    </HBox>
+
+                    <!-- Welcome Banner -->
+                    <HBox
+                        id="managerWelcomeBanner"
+                        width="100%"
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        class="managerWelcomeBanner"
+                    >
+                        <VBox
+                            id="managerWelcomeBannerText"
+                            class="managerBannerText"
+                        >
+                            <Text
+                                id="managerBannerEyebrow"
+                                text="MAINTENANCE OPERATIONS"
+                                class="managerBannerEyebrow"
+                            />
+
+                            <Title
+                                id="managerBannerTitle"
+                                text="Manage maintenance operations efficiently"
+                                level="H2"
+                            />
+
+                            <Text
+                                id="managerBannerDescription"
+                                text="Review approvals, monitor work orders and manage maintenance closures from one place."
+                            />
+                        </VBox>
+
+                        <Button
+                            id="managerBannerButton"
+                            text="Review Pending Approvals"
+                            icon="sap-icon://approvals"
+                            type="Emphasized"
+                            press=".onPendingApprovals"
+                            class="managerBannerButton"
+                        />
+                    </HBox>
+
+                    <!-- KPI Heading -->
+                    <Title
+                        id="managerKpiHeading"
+                        text="Work Order Overview"
+                        level="H2"
+                        class="managerSectionTitle"
+                    />
+
+                    <!-- KPI Cards -->
+                    <HBox
+                        id="managerKpiContainer"
+                        width="100%"
+                        wrap="NoWrap"
+                        alignItems="Stretch"
+                        class="managerKpiContainer"
+                    >
+                        <!-- Pending Approvals -->
+                        <VBox
+                            id="pendingApprovalsCard"
+                            class="managerKpiCard"
+                        >
+                            <HBox
+                                id="pendingApprovalsCardHeading"
+                                alignItems="Center"
+                            >
+                                <core:Icon
+                                    id="pendingApprovalsIcon"
+                                    src="sap-icon://approvals"
+                                    class="managerKpiIcon"
+                                />
+
+                                <Text
+                                    id="pendingApprovalsLabel"
+                                    text="Pending Approvals"
+                                    class="managerKpiLabel"
+                                />
+                            </HBox>
+
+                            <Title
+                                id="pendingApprovalsValue"
+                                text="{manager>/pendingApprovals}"
+                                level="H1"
+                                class="managerKpiNumber managerWarningNumber"
+                            />
+
+                            <Text
+                                id="pendingApprovalsDescription"
+                                text="Awaiting manager decision"
+                                class="managerKpiDescription"
+                            />
+                        </VBox>
+
+                        <!-- Approved Work Orders -->
+                        <VBox
+                            id="approvedWorkOrdersCard"
+                            class="managerKpiCard"
+                        >
+                            <HBox
+                                id="approvedWorkOrdersCardHeading"
+                                alignItems="Center"
+                            >
+                                <core:Icon
+                                    id="approvedWorkOrdersIcon"
+                                    src="sap-icon://accept"
+                                    class="managerKpiIcon"
+                                />
+
+                                <Text
+                                    id="approvedWorkOrdersLabel"
+                                    text="Approved"
+                                    class="managerKpiLabel"
+                                />
+                            </HBox>
+
+                            <Title
+                                id="approvedWorkOrdersValue"
+                                text="{manager>/approvedWorkOrders}"
+                                level="H1"
+                                class="managerKpiNumber managerSuccessNumber"
+                            />
+
+                            <Text
+                                id="approvedWorkOrdersDescription"
+                                text="Approved work orders"
+                                class="managerKpiDescription"
+                            />
+                        </VBox>
+
+                        <!-- Completed Work Orders -->
+                        <VBox
+                            id="completedWorkOrdersCard"
+                            class="managerKpiCard"
+                        >
+                            <HBox
+                                id="completedWorkOrdersCardHeading"
+                                alignItems="Center"
+                            >
+                                <core:Icon
+                                    id="completedWorkOrdersIcon"
+                                    src="sap-icon://complete"
+                                    class="managerKpiIcon"
+                                />
+
+                                <Text
+                                    id="completedWorkOrdersLabel"
+                                    text="Completed"
+                                    class="managerKpiLabel"
+                                />
+                            </HBox>
+
+                            <Title
+                                id="completedWorkOrdersValue"
+                                text="{manager>/completedWorkOrders}"
+                                level="H1"
+                                class="managerKpiNumber managerInfoNumber"
+                            />
+
+                            <Text
+                                id="completedWorkOrdersDescription"
+                                text="Work orders completed"
+                                class="managerKpiDescription"
+                            />
+                        </VBox>
+
+                        <!-- Closed Work Orders -->
+                        <VBox
+                            id="closedWorkOrdersCard"
+                            class="managerKpiCard"
+                        >
+                            <HBox
+                                id="closedWorkOrdersCardHeading"
+                                alignItems="Center"
+                            >
+                                <core:Icon
+                                    id="closedWorkOrdersIcon"
+                                    src="sap-icon://locked"
+                                    class="managerKpiIcon"
+                                />
+
+                                <Text
+                                    id="closedWorkOrdersLabel"
+                                    text="Closed"
+                                    class="managerKpiLabel"
+                                />
+                            </HBox>
+
+                            <Title
+                                id="closedWorkOrdersValue"
+                                text="{manager>/closedWorkOrders}"
+                                level="H1"
+                                class="managerKpiNumber managerDangerNumber"
+                            />
+
+                            <Text
+                                id="closedWorkOrdersDescription"
+                                text="Work orders closed"
+                                class="managerKpiDescription"
+                            />
+                        </VBox>
+                    </HBox>
+
+                    <!-- Recent Activities Heading -->
+                    <Title
+                        id="recentActivitiesTitle"
+                        text="Recent Activities"
+                        level="H2"
+                        class="managerSectionTitle"
+                    />
+
+                    <Text
+                        id="recentActivitiesSubtitle"
+                        text="Latest maintenance and approval activities"
+                        class="managerActivitiesSubtitle"
+                    />
+
+                    <!-- Activity Columns -->
+                    <HBox
+                        id="managerActivitiesContainer"
+                        width="100%"
+                        wrap="NoWrap"
+                        alignItems="Stretch"
+                        class="managerActivitiesContainer"
+                    >
+                        <!-- Recent Approvals -->
+                        <Panel
+                            id="recentApprovalsPanel"
+                            headerText="Recent Approvals"
+                            expandable="false"
+                            class="managerActivityColumn"
+                        >
+                            <layoutData>
+                                <FlexItemData
+                                    growFactor="1"
+                                    shrinkFactor="1"
+                                    baseSize="0%"
+                                />
+                            </layoutData>
+
+                            <List
+                                id="recentApprovalsList"
+                                items="{manager>/recentApprovals}"
+                                noDataText="No recent approval records"
+                                showSeparators="Inner"
+                            >
+                                <StandardListItem
+                                    id="recentApprovalItem"
+                                    title="{manager>orderNumber}"
+                                    description="{manager>approvalStatus}"
+                                    type="Inactive"
+                                    icon="sap-icon://approvals"
+                                />
+                            </List>
+                        </Panel>
+
+                        <!-- Recent Work Orders -->
+                        <Panel
+                            id="recentWorkOrdersPanel"
+                            headerText="Recent Work Orders"
+                            expandable="false"
+                            class="managerActivityColumn"
+                        >
+                            <layoutData>
+                                <FlexItemData
+                                    growFactor="1"
+                                    shrinkFactor="1"
+                                    baseSize="0%"
+                                />
+                            </layoutData>
+
+                            <List
+                                id="recentWorkOrdersList"
+                                items="{manager>/recentWorkOrders}"
+                                noDataText="No recent work orders"
+                                showSeparators="Inner"
+                            >
+                                <StandardListItem
+                                    id="recentWorkOrderItem"
+                                    title="{manager>orderNumber}"
+                                    description="{= ${manager>orderType} + ' | ' + ${manager>status} }"
+                                    type="Inactive"
+                                    icon="sap-icon://wrench"
+                                />
+                            </List>
+                        </Panel>
+
+                        <!-- Recent Closures -->
+                        <Panel
+                            id="recentClosuresPanel"
+                            headerText="Recent Work Closures"
+                            expandable="false"
+                            class="managerActivityColumn"
+                        >
+                            <layoutData>
+                                <FlexItemData
+                                    growFactor="1"
+                                    shrinkFactor="1"
+                                    baseSize="0%"
+                                />
+                            </layoutData>
+
+                            <List
+                                id="recentClosuresList"
+                                items="{manager>/recentClosures}"
+                                noDataText="No recently closed work orders"
+                                showSeparators="Inner"
+                            >
+                                <StandardListItem
+                                    id="recentClosureItem"
+                                    title="{manager>orderNumber}"
+                                    description="{= ${manager>orderType} + ' | ' + ${manager>status} }"
+                                    type="Inactive"
+                                    icon="sap-icon://complete"
+                                />
+                            </List>
+                        </Panel>
+                    </HBox>
+                </VBox>
+            </HBox>
+        </content>
+    </Page>
+</mvc:View>

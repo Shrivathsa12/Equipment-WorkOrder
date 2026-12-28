@@ -1,0 +1,314 @@
+<mvc:View
+    controllerName="managerdashboard.controller.CompletedWorkOrders"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <HBox
+        id="completedWorkOrdersLayout"
+        class="managerDashboardLayout completedPage"
+        renderType="Bare"
+    >
+        <!-- Sidebar -->
+        <VBox
+            id="completedSidebar"
+            class="managerSidebar"
+        >
+            <VBox
+                id="completedBrand"
+                class="managerBrand"
+            >
+                <Title
+                    id="completedBrandTitle"
+                    text="EQUIPMENT"
+                    level="H2"
+                />
+                <Text
+                    id="completedBrandSubtitle"
+                    text="Maintenance Management"
+                    class="managerBrandSubtitle"
+                />
+            </VBox>
+
+            <Text
+                id="completedWorkspaceLabel"
+                text="WORKSPACE"
+                class="managerWorkspaceLabel"
+            />
+
+            <VBox
+                id="completedNavigation"
+                class="managerNavigation"
+            >
+                <Button
+                    id="completedDashboardButton"
+                    text="Dashboard"
+                    icon="sap-icon://home"
+                    type="Transparent"
+                    class="managerNavButton"
+                    press=".onDashboard"
+                />
+
+                <Button
+                    id="completedPendingButton"
+                    text="Pending Approvals"
+                    icon="sap-icon://pending"
+                    type="Transparent"
+                    class="managerNavButton"
+                    press=".onPendingApprovals"
+                />
+
+                <Button
+                    id="completedOrdersButton"
+                    text="Completed Work Orders"
+                    icon="sap-icon://complete"
+                    type="Transparent"
+                    class="managerNavButton managerNavActive"
+                    press=".onCompletedWorkOrders"
+                />
+
+                <Button
+                    id="completedClosureButton"
+                    text="Work Order Closure"
+                    icon="sap-icon://task"
+                    type="Transparent"
+                    class="managerNavButton"
+                    press=".onWorkOrderClosure"
+                />
+            </VBox>
+
+            <VBox
+                id="completedSidebarFooter"
+                class="managerSidebarFooter"
+            >
+                <Text
+                    id="completedProfileName"
+                    text="Maintenance Manager"
+                    class="managerProfileName"
+                />
+                <Text
+                    id="completedProfileRole"
+                    text="Manager"
+                    class="managerProfileRole"
+                />
+            </VBox>
+        </VBox>
+
+        <!-- Main Content -->
+        <VBox
+            id="completedMainContent"
+            class="managerMainContent"
+        >
+            <!-- Header -->
+            <HBox
+                id="completedHeader"
+                class="managerHeader"
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+            >
+                <VBox
+                    id="completedHeaderText"
+                    class="managerHeaderText"
+                >
+                    <Title
+                        id="completedPageTitle"
+                        text="Completed Work Orders"
+                        level="H1"
+                    />
+                    <Text
+                        id="completedPageSubtitle"
+                        text="Review maintenance work completed by technicians"
+                    />
+                </VBox>
+
+                <Button
+                    id="completedRefreshButton"
+                    text="Refresh"
+                    icon="sap-icon://refresh"
+                    type="Emphasized"
+                    press=".onRefresh"
+                />
+            </HBox>
+
+            <!-- Welcome Banner -->
+            <VBox
+                id="completedWelcomeBanner"
+                class="managerWelcomeBanner"
+            >
+                <Text
+                    id="completedBannerEyebrow"
+                    text="MAINTENANCE OVERVIEW"
+                    class="managerBannerEyebrow"
+                />
+
+                <Title
+                    id="completedBannerTitle"
+                    text="Completed Maintenance Activities"
+                    level="H2"
+                />
+
+                <Text
+                    id="completedBannerDescription"
+                    text="View work orders completed by technicians and monitor them before closure."
+                    class="managerBannerDescription"
+                />
+            </VBox>
+
+            <!-- KPI -->
+            <HBox
+                id="completedKpiContainer"
+                class="managerKpiContainer"
+            >
+                <VBox
+                    id="completedKpiCard"
+                    class="managerKpiCard"
+                >
+                    <core:Icon
+                        id="completedKpiIcon"
+                        src="sap-icon://complete"
+                        class="managerKpiIcon"
+                        size="1.5rem"
+                    />
+
+                    <Text
+                        id="completedKpiLabel"
+                        text="Completed Work Orders"
+                        class="managerKpiLabel"
+                    />
+
+                    <Title
+                        id="completedKpiNumber"
+                        text="{completed>/count}"
+                        level="H1"
+                        class="managerKpiNumber"
+                    />
+
+                    <Text
+                        id="completedKpiDescription"
+                        text="Total completed maintenance orders"
+                        class="managerKpiDescription"
+                    />
+                </VBox>
+            </HBox>
+
+            <!-- Table Section -->
+            <VBox
+                id="completedTableSection"
+                class="managerTableSection"
+            >
+                <HBox
+                    id="completedTableHeading"
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                >
+                    <Title
+                        id="completedTableTitle"
+                        text="Completed Work Order List"
+                        level="H2"
+                    />
+
+                    <Text
+                        id="completedTableCount"
+                        text="{completed>/count} Records"
+                    />
+                </HBox>
+
+                <Table
+                    id="completedWorkOrdersTable"
+                    items="{completed>/items}"
+                    class="managerApprovalTable"
+                    growing="true"
+                    growingThreshold="20"
+                    noDataText="No completed work orders found"
+                >
+                    <columns>
+                        <Column id="completedColumnOrder">
+                            <Text
+                                id="completedColumnOrderText"
+                                text="Work Order"
+                            />
+                        </Column>
+                        <Column id="completedColumnType">
+                            <Text
+                                id="completedColumnTypeText"
+                                text="Order Type"
+                            />
+                        </Column>
+                        <Column id="completedColumnEstimated">
+                            <Text
+                                id="completedColumnEstimatedText"
+                                text="Estimated Cost"
+                            />
+                        </Column>
+                        <Column id="completedColumnActual">
+                            <Text
+                                id="completedColumnActualText"
+                                text="Actual Cost"
+                            />
+                        </Column>
+                        <Column id="completedColumnApproval">
+                            <Text
+                                id="completedColumnApprovalText"
+                                text="Approval Status"
+                            />
+                        </Column>
+                        <Column id="completedColumnStatus">
+                            <Text
+                                id="completedColumnStatusText"
+                                text="Work Order Status"
+                            />
+                        </Column>
+                        <Column id="completedColumnModified">
+                            <Text
+                                id="completedColumnModifiedText"
+                                text="Last Modified"
+                            />
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem
+                            id="completedWorkOrderRow"
+                            type="Inactive"
+                        >
+                            <cells>
+                                <ObjectIdentifier
+                                    id="completedOrderIdentifier"
+                                    title="{completed>orderNumber}"
+                                    text="{completed>ID}"
+                                />
+                                <Text
+                                    id="completedOrderType"
+                                    text="{completed>orderType}"
+                                />
+                                <ObjectNumber
+                                    id="completedEstimatedCost"
+                                    number="{completed>estimatedCost}"
+                                    unit="INR"
+                                />
+                                <ObjectNumber
+                                    id="completedActualCost"
+                                    number="{completed>actualCost}"
+                                    unit="INR"
+                                />
+                                <ObjectStatus
+                                    id="completedApprovalStatus"
+                                    text="{completed>approvalStatus}"
+                                />
+                                <ObjectStatus
+                                    id="completedWorkOrderStatus"
+                                    text="{completed>status}"
+                                    state="Success"
+                                />
+                                <Text
+                                    id="completedModifiedAt"
+                                    text="{completed>modifiedAt}"
+                                />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </VBox>
+    </HBox>
+</mvc:View>

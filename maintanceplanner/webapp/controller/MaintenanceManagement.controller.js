@@ -101,7 +101,6 @@ sap.ui.define([
             return this._oMaintenancePlanDialog;
         },
 
-        // Equipment Fragment
 
         _getEquipmentDialog: async function () {
             if (!this._oEquipmentDialog) {
@@ -117,7 +116,6 @@ sap.ui.define([
             return this._oEquipmentDialog;
         },
 
-        // Load Maintenance Plans
 
         _loadMaintenancePlans: async function () {
             var oModel = this.getOwnerComponent().getModel();
@@ -172,7 +170,6 @@ sap.ui.define([
             }
         },
 
-        // Load Equipment
 
         _loadEquipment: async function () {
             var oModel = this.getOwnerComponent().getModel();
@@ -233,7 +230,6 @@ sap.ui.define([
             }
         },
 
-        // Load Equipment Locations
 
         _loadLocations: async function () {
             var oModel = this.getOwnerComponent().getModel();
@@ -265,7 +261,7 @@ sap.ui.define([
             }
         },
 
-        // Maintenance Plan Search and Filters
+
 
         onPlanSearch: function (oEvent) {
             this._sPlanSearch = oEvent.getParameter("newValue") || "";

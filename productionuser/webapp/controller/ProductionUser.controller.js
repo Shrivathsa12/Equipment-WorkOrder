@@ -59,60 +59,67 @@ sap.ui.define([
 
             this.getView().setBusy(true);
 
-            oListBinding.requestContexts(0, 1000).then(function (aContexts) {
-                var aRequests = aContexts.map(function (oContext) {
-                    return oContext.getObject();
-                });
+           let lb =  oListBinding.requestContexts(0, 1000)
+           console.log(lb)
+           
+                 lb.then(function (aContexts) {
 
-                var oCounts = {
-                    total: aRequests.length,
-                    submitted: 0,
-                    underReview: 0,
-                    converted: 0,
-                    rejected: 0
-                };
+                console.log(aContexts);
+                
+                    var aRequests = aContexts.map(function (oContext) {
+                        return oContext.getObject();
+                    }); 
 
-                aRequests.forEach(function (oRequest) {
-                    switch (oRequest.status) {
-                        case "Submitted":
-                            oCounts.submitted++;
-                            break;
-                        case "UnderReview":
-                            oCounts.underReview++;
-                            break;
-                        case "Converted":
-                            oCounts.converted++;
-                            break;
-                        case "Rejected":
-                            oCounts.rejected++;
-                            break;
-                    }
-                });
 
-                aRequests.sort(function (a, b) {
-                    return new Date(b.reportedAt) - new Date(a.reportedAt);
-                });
+                    var oCounts = {
+                        total: aRequests.length,
+                        submitted: 0,
+                        underReview: 0,
+                        converted: 0,
+                        rejected: 0
+                    };
 
-                oDashboardModel.setData({
-                    total: oCounts.total,
-                    submitted: oCounts.submitted,
-                    underReview: oCounts.underReview,
-                    converted: oCounts.converted,
-                    rejected: oCounts.rejected,
-                    recentRequests: aRequests.slice(0, 5)
-                });
+                    aRequests.forEach(function (oRequest) {
+                        switch (oRequest.status) {
+                            case "Submitted":
+                                oCounts.submitted++;
+                                break;
+                            case "UnderReview":
+                                oCounts.underReview++;
+                                break;
+                            case "Converted":
+                                oCounts.converted++;
+                                break;
+                            case "Rejected":
+                                oCounts.rejected++;
+                                break;
+                        }
+                    });
 
-                this.getView().setBusy(false);
-                oListBinding.destroy();
+                    aRequests.sort(function (a, b) {
+                        return new Date(b.reportedAt) - new Date(a.reportedAt);
+                    });
 
-            }.bind(this)).catch(function (oError) {
-                this.getView().setBusy(false);
-                oListBinding.destroy();
+                    oDashboardModel.setData({
+                        total: oCounts.total,
+                        submitted: oCounts.submitted,
+                        underReview: oCounts.underReview,
+                        converted: oCounts.converted,
+                        rejected: oCounts.rejected,
+                        recentRequests: aRequests.slice(0, 5)
+                    });
 
-                MessageBox.error(
-                    oError.message || "Unable to load maintenance requests."
-                );
-            }.bind(this));
+                    this.getView().setBusy(false);
+                    oListBinding.destroy();
+
+                }.bind(this)).catch(function (oError) {
+                    this.getView().setBusy(false);
+                    oListBinding.destroy();
+
+                    MessageBox.error(
+                        oError.message || "Unable to load maintenance requests."
+                    );
+                }.bind(this));
         },
 
         onRefreshDashboard: function () {

@@ -20,7 +20,6 @@
                 class="plannerMainLayout"
                 fitContainer="true"
             >
-                <!-- Sidebar -->
                 <VBox
                     id="maintenanceRequestsSidebar"
                     class="plannerSidebar"
@@ -81,7 +80,6 @@
                     </VBox>
                 </VBox>
 
-                <!-- Main Content -->
                 <VBox
                     id="maintenanceRequestsContent"
                     class="plannerContent"
@@ -111,7 +109,6 @@
                         />
                     </OverflowToolbar>
 
-                    <!-- Request Table -->
                     <VBox
                         id="maintenanceRequestsTableSection"
                         class="plannerTableSection"
@@ -226,7 +223,6 @@
                             />
                         </OverflowToolbar>
 
-                        <!-- Requests Table -->
                         <Table
                             id="maintenanceRequestsTable"
                             items="{requests>/items}"
@@ -413,7 +409,6 @@
         </content>
     </Page>
 
-    <!-- Request Information Dialog -->
     <Dialog
         id="maintenanceRequestInfoDialog"
         title="{requestInfo>/dialogTitle}"
@@ -655,8 +650,6 @@
         </endButton>
     </Dialog>
 
-    <!-- Convert to Work Order Dialog (alignment fixed: replace the existing dialog block with this one) -->
-    <!-- Convert to Work Order Dialog (alignment fixed: replace the existing dialog block with this one) -->
     <Dialog
         id="maintenanceRequestConvertDialog"
         title="Convert Request to Work Order"
@@ -672,7 +665,6 @@
                 id="maintenanceRequestConvertContent"
                 class="sapUiSmallMarginBeginEnd sapUiSmallMarginTop sapUiSmallMarginBottom"
             >
-                <!-- Request Information -->
                 <ObjectIdentifier
                     id="maintenanceRequestConvertRequestNumber"
                     title="{convert>/requestNumber}"
@@ -680,7 +672,6 @@
                     class="sapUiSmallMarginBottom"
                 />
 
-                <!-- Work Order Details -->
                 <f:SimpleForm
                     id="maintenanceRequestConvertForm"
                     editable="true"
@@ -776,12 +767,10 @@
                     />
                 </f:SimpleForm>
 
-                <!-- Work Order Operations Section -->
                 <VBox
                     id="maintenanceRequestOperationsSection"
                     class="sapUiMediumMarginTop"
                 >
-                    <!-- Section Header -->
                     <HBox
                         id="maintenanceRequestOperationsHeader"
                         alignItems="Center"
@@ -809,7 +798,6 @@
                         />
                     </HBox>
 
-                    <!-- Dynamic Operations -->
                     <List
                         id="maintenanceRequestOperationsList"
                         items="{
@@ -824,7 +812,6 @@
                                 id="maintenanceRequestOperationContent"
                                 class="sapUiSmallMarginTop sapUiSmallMarginBottom"
                             >
-                                <!-- Operation Header with Delete Button -->
                                 <HBox
                                     id="maintenanceRequestOperationHeader"
                                     alignItems="Center"
@@ -845,7 +832,6 @@
                                     />
                                 </HBox>
 
-                                <!-- Operation fields (same grid as the top form so labels/inputs line up) -->
                                 <f:SimpleForm
                                     id="maintenanceRequestOperationForm"
                                     editable="true"
@@ -895,7 +881,6 @@
                         </CustomListItem>
                     </List>
 
-                    <!-- Total Planned Hours -->
                     <HBox
                         id="maintenanceRequestTotalHoursContainer"
                         alignItems="Center"
@@ -913,7 +898,6 @@
             </VBox>
         </content>
 
-        <!-- Footer -->
         <beginButton>
             <Button
                 id="maintenanceRequestConvertSubmitButton"

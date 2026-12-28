@@ -574,6 +574,31 @@ module.exports = cds.service.impl(async function () {
         if (!workOrder)
             return req.reject("Work Order not found");
 
+        // Manager approval must happen before technician assignment
+        if (workOrder.approvalStatus === "Pending") {
+            return req.reject(
+                403,
+                "Manager approval is pending. Technician cannot be assigned."
+            );
+        }
+
+        if (workOrder.approvalStatus === "Rejected") {
+            return req.reject(
+                403,
+                "Work order was rejected by the manager. Technician cannot be assigned."
+            );
+        }
+
+        if (
+            requiresManagerApproval(workOrder) &&
+            workOrder.approvalStatus !== "Approved"
+        ) {
+            return req.reject(
+                403,
+                "Manager approval is required before technician assignment."
+            );
+        }
+
         if (!["Created", "Planned", "Assigned"].includes(workOrder.status))
             return req.reject(409, `Cannot assign technician when order is ${workOrder.status}`);;
 
@@ -624,16 +649,7 @@ module.exports = cds.service.impl(async function () {
             return req.reject("work order not found");
         if (workOrders.status !== "Assigned")
             return req.reject(`Work Order must be in Assigned status. Current status: ${workOrders.status}`);
-        
-        // Manager approval validation
-        if (workOrders.approvalStatus === "Pending")
-            return req.reject("Manager approval is pending. Work order cannot be released.");
 
-        if (workOrders.approvalStatus === "Rejected")
-            return req.reject("Work order was rejected by the manager. Rework is required.");
-
-        if (requiresManagerApproval(workOrders) && workOrders.approvalStatus !== "Approved")
-            return req.reject("Manager approval is required before releasing this work order.");
 
         const assignments = await SELECT.from(TechnicianAssignments).where({ workOrder_ID: WorkOrderID });
         if (!assignments || assignments.length === 0)
@@ -1018,8 +1034,10 @@ module.exports = cds.service.impl(async function () {
         // 3. Work order
         const workOrder = await SELECT.one.from(WorkOrders).where({ ID: WorkOrderID });
         if (!workOrder) return req.reject("Work order not found");
-        if (!["Released", "InProgress"].includes(workOrder.status))
-            return req.reject(`Parts can only be consumed when the work order is Released or InProgress. Current status: ${workOrder.status}`);
+        if (workOrder.status !== "Completed")
+            return req.reject(
+                `Parts can only be consumed when the work order is Completed. Current status: ${workOrder.status}`
+            );
 
         // 4. Operation belongs to the work order
         const operation = await SELECT.one.from(WorkOrderOperations).where({ ID: OperationID, workOrder_ID: WorkOrderID });

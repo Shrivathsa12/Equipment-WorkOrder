@@ -1,0 +1,180 @@
+
+<mvc:View
+    controllerName="managerdashboard.controller.WorkOrderClosure"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        id="workOrderClosurePage"
+        title="Work Order Closure"
+        showNavButton="true"
+        navButtonPress="onNavBack">
+
+        <content>
+            <VBox id="closureMainContainer" class="sapUiSmallMargin" width="100%">
+
+                <MessageStrip
+                    id="closureInfoMessage"
+                    text="Review completed work orders and close them after verification."
+                    type="Information"
+                    showIcon="true"
+                    class="sapUiSmallMarginBottom" />
+
+                <HBox
+                    id="closureKpiContainer"
+                    wrap="Wrap"
+                    justifyContent="SpaceBetween"
+                    class="sapUiSmallMarginBottom">
+
+                    <VBox id="closureTotalBox" class="sapUiSmallMarginEnd">
+                        <Label id="closureTotalLabel" text="Completed Work Orders"/>
+                        <ObjectNumber
+                            id="closureTotalNumber"
+                            number="{closure>/completedCount}"
+                            emphasized="true"/>
+                    </VBox>
+
+                    <VBox id="closedTotalBox">
+                        <Label id="closedTotalLabel" text="Closed Work Orders"/>
+                        <ObjectNumber
+                            id="closedTotalNumber"
+                            number="{closure>/closedCount}"
+                            state="Success"/>
+                    </VBox>
+                </HBox>
+
+                <Toolbar id="closureToolbar">
+                    <Title id="closureTableTitle" text="Completed Work Orders" level="H2"/>
+                    <ToolbarSpacer id="closureToolbarSpacer"/>
+                    <Button
+                        id="closureRefreshButton"
+                        text="Refresh"
+                        icon="sap-icon://refresh"
+                        press="onRefresh"/>
+                </Toolbar>
+
+                <Table
+                    id="completedClosureTable"
+                    items="{closure>/items}"
+                    mode="SingleSelectMaster"
+                    selectionChange="onWorkOrderSelect"
+                    growing="true"
+                    growingScrollToLoad="true"
+                    noDataText="No completed work orders available">
+
+                    <columns>
+                        <Column id="closureOrderColumn">
+                            <Text id="closureOrderColumnText" text="Order Number"/>
+                        </Column>
+                        <Column id="closureTypeColumn">
+                            <Text id="closureTypeColumnText" text="Order Type"/>
+                        </Column>
+                        <Column id="closureCostColumn" hAlign="End">
+                            <Text id="closureCostColumnText" text="Actual Cost"/>
+                        </Column>
+                        <Column id="closureApprovalColumn">
+                            <Text id="closureApprovalColumnText" text="Approval"/>
+                        </Column>
+                        <Column id="closureStatusColumn">
+                            <Text id="closureStatusColumnText" text="Status"/>
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem id="closureOrderRow" type="Active">
+                            <cells>
+                                <ObjectIdentifier
+                                    id="closureOrderIdentifier"
+                                    title="{closure>orderNumber}"
+                                    text="{closure>ID}"/>
+
+                                <Text id="closureOrderType" text="{closure>orderType}"/>
+
+                                <ObjectNumber
+                                    id="closureActualCost"
+                                    number="{closure>actualCost}"
+                                    unit=""/>
+
+                                <ObjectStatus
+                                    id="closureApprovalStatus"
+                                    text="{closure>approvalStatus}"/>
+
+                                <ObjectStatus
+                                    id="closureWorkOrderStatus"
+                                    text="{closure>status}"
+                                    state="Success"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+
+                <Panel
+                    id="closureDetailsPanel"
+                    headerText="Closure Details"
+                    expandable="false"
+                    visible="{closure>/hasSelection}"
+                    class="sapUiMediumMarginTop">
+
+                    <content>
+                        <VBox id="closureFormContainer" class="sapUiSmallMargin">
+
+                            <ObjectIdentifier
+                                id="selectedClosureOrder"
+                                title="{closure>/selected/orderNumber}"
+                                text="{closure>/selected/ID}"/>
+
+                            <Label
+                                id="closureCodeLabel"
+                                text="Closure Code"
+                                required="true"
+                                class="sapUiSmallMarginTop"/>
+
+                            <Input
+                                id="closureCodeInput"
+                                value="{closure>/closureCode}"
+                                placeholder="Enter closure code"
+                                maxLength="50"/>
+
+                            <Label
+                                id="closureRemarksLabel"
+                                text="Closure Remarks"
+                                required="true"
+                                class="sapUiSmallMarginTop"/>
+
+                            <TextArea
+                                id="closureRemarksInput"
+                                value="{closure>/closureRemarks}"
+                                placeholder="Enter closure remarks"
+                                rows="4"
+                                maxLength="1000"
+                                width="100%"/>
+
+                            <HBox
+                                id="closureActionButtons"
+                                justifyContent="End"
+                                class="sapUiMediumMarginTop">
+
+                                <Button
+                                    id="closureCancelButton"
+                                    text="Cancel"
+                                    type="Transparent"
+                                    press="onCancelClosure"
+                                    class="sapUiSmallMarginEnd"/>
+
+                                <Button
+                                    id="confirmClosureButton"
+                                    text="Close Work Order"
+                                    type="Emphasized"
+                                    icon="sap-icon://complete"
+                                    press="onCloseWorkOrder"/>
+                            </HBox>
+
+                        </VBox>
+                    </content>
+                </Panel>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

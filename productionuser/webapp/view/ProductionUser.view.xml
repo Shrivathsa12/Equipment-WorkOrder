@@ -17,7 +17,7 @@
                 height="100%"
                 alignItems="Stretch"
             >
-                <!-- Sidebar -->
+             
                 <VBox
                     id="dashboardSidebar"
                     width="15rem"
@@ -120,7 +120,7 @@
                     </VBox>
                 </VBox>
 
-                <!-- Main Content -->
+             
                 <ScrollContainer
                     id="dashboardScrollContainer"
                     height="100%"
@@ -222,7 +222,7 @@
                             </VBox>
                         </HBox>
 
-                        <!-- Request Overview -->
+               
                         <VBox
                             id="dashboardSummarySection"
                             class="dashboardSummarySection"
@@ -396,7 +396,7 @@
                             </HBox>
                         </VBox>
 
-                        <!-- Recent Requests -->
+                    
                         <VBox
                             id="recentRequestsSection"
                             class="recentRequestsSection"

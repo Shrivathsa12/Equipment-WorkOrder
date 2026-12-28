@@ -138,7 +138,6 @@
                 </uxap:headerContent>
 
                 <uxap:sections>
-                    <!-- General Information -->
                     <uxap:ObjectPageSection
                         id="requestGeneralSection"
                         title="General Information"
@@ -212,7 +211,6 @@
                         </uxap:subSections>
                     </uxap:ObjectPageSection>
 
-                    <!-- Equipment Information -->
                     <uxap:ObjectPageSection
                         id="requestEquipmentSection"
                         title="Equipment Information"
@@ -257,7 +255,6 @@
                         </uxap:subSections>
                     </uxap:ObjectPageSection>
 
-                    <!-- Breakdown Details -->
                     <uxap:ObjectPageSection
                         id="breakdownDetailsSection"
                         title="Breakdown Details"
@@ -320,7 +317,6 @@
                         </uxap:subSections>
                     </uxap:ObjectPageSection>
 
-                    <!-- Request Tracking Timeline -->
                     <uxap:ObjectPageSection
                         id="requestTimelineSection"
                         title="Request Tracking"
@@ -395,7 +391,6 @@
                         </uxap:subSections>
                     </uxap:ObjectPageSection>
 
-                    <!-- Related Work Order -->
 
                     <uxap:ObjectPageSection
                         id="workOrderTrackingSection"
@@ -487,7 +482,6 @@
                         </uxap:subSections>
                     </uxap:ObjectPageSection>
 
-                    <!-- Documents -->
 
                     <uxap:ObjectPageSection
                         id="requestDocumentsSection"

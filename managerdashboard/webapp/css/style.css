@@ -1,0 +1,532 @@
+
+
+/* ---------- 1. LAYOUT ---------- */
+
+.managerDashboardLayout {
+    width: 100%;
+    min-height: 100vh;
+    background: #f4f6f9;
+    box-sizing: border-box;
+}
+
+.managerDashboardLayout *,
+.managerDashboardLayout *::before,
+.managerDashboardLayout *::after {
+    box-sizing: border-box;
+}
+
+.managerMainContent {
+    width: 100%;
+    min-width: 0;
+    padding: 28px 32px;
+    background: #f4f6f9;
+}
+
+/* ---------- 2. SIDEBAR ---------- */
+
+.managerSidebar {
+    width: 270px !important;
+    min-width: 270px;
+    min-height: 100vh;
+    padding: 24px 14px 16px;
+    background: #ffffff;
+    border-right: 1px solid #e2e8f0;
+}
+
+.managerBrand {
+    gap: 4px;
+    padding: 0 10px 32px;
+}
+
+.managerBrand .sapMTitle {
+    color: #263e53;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.managerBrand .sapUiIcon {
+    color: #1769aa;
+}
+
+.managerBrandText,
+.managerBrandSubtitle {
+    color: #8493a3;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.managerWorkspaceLabel {
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 0 12px;
+    margin-bottom: 12px;
+}
+
+/* Footer stays at the bottom of the sidebar */
+.managerSidebar>.managerSidebarFooter,
+.managerSidebar>.sapMFlexItem:has(> .managerSidebarFooter) {
+    margin-top: auto;
+}
+
+.managerSidebarFooter {
+    gap: 8px;
+    padding: 16px 10px 4px;
+    border-top: 1px solid #edf0f4;
+}
+
+.managerSidebarFooter .sapUiIcon {
+    color: #263e53;
+}
+
+.managerProfileName {
+    color: #263e53;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.managerProfileRole {
+    color: #8493a3;
+    font-size: 11px;
+}
+
+/* ---------- 3. NAVIGATION ---------- */
+
+.managerNavigation {
+    width: 100%;
+    gap: 4px;
+}
+
+.managerNavButton.sapMBtn {
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+}
+
+.managerNavButton .sapMBtnInner {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: #526174;
+    font-weight: 600;
+}
+
+.managerNavButton .sapMBtnIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    margin: 0;
+    padding: 0;
+    color: #52728f;
+}
+
+.managerNavButton .sapMBtnContent {
+    padding: 0;
+    line-height: 20px;
+}
+
+.managerNavButton:hover .sapMBtnInner {
+    background: #eef5fc;
+}
+
+.managerNavActive .sapMBtnInner {
+    background: #e7f1fb !important;
+    border-color: #d4e5f6 !important;
+    color: #1769aa !important;
+}
+
+.managerNavActive .sapMBtnIcon {
+    color: #1769aa !important;
+}
+
+/* ---------- 4. HEADER AND HEADINGS ---------- */
+
+.managerHeader {
+    width: 100%;
+    margin-bottom: 24px;
+    gap: 16px;
+}
+
+.managerHeader .sapMTitle {
+    color: #263e53;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.managerHeader .sapMText {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.managerSectionTitle {
+    color: #263e53;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.managerActivitiesSubtitle {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+/* ---------- 5. BANNER ---------- */
+
+.managerWelcomeBanner {
+    width: 100%;
+    min-height: 168px;
+    padding: 28px 36px;
+    margin-bottom: 28px;
+    background: linear-gradient(110deg, #19466a, #39769d);
+    border-radius: 14px;
+    box-shadow: 0 5px 15px rgba(25, 70, 106, 0.12);
+}
+
+.managerWelcomeBanner.sapMVBox {
+    justify-content: center;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.managerWelcomeBanner.sapMHBox {
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.managerBannerText {
+    max-width: 70%;
+    gap: 8px;
+}
+
+.managerWelcomeBanner .sapMText {
+    color: #e4edf5 !important;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.managerWelcomeBanner .sapMText.managerBannerEyebrow {
+    color: #c9dff0 !important;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.managerWelcomeBanner .sapMTitle {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.managerWelcomeBanner .sapUiIcon {
+    color: #ffffff;
+}
+
+.managerWelcomeBanner .sapMBtn {
+    height: 44px;
+    padding: 0;
+}
+
+.managerWelcomeBanner .sapMBtnInner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 8px;
+    background: #0878ed;
+    border-color: #0878ed;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.managerWelcomeBanner .sapMBtnIcon,
+.managerWelcomeBanner .sapMBtnContent {
+    line-height: 20px;
+    color: #ffffff;
+}
+
+/* ---------- 6. KPI CARDS ---------- */
+
+.managerKpiContainer {
+    width: 100%;
+    gap: 18px;
+    margin-bottom: 28px;
+    align-items: stretch;
+}
+
+.managerKpiCard {
+    flex: 1 1 0%;
+    min-width: 0;
+    min-height: 145px;
+    padding: 20px;
+    gap: 10px;
+    background: #ffffff;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(30, 50, 70, 0.04);
+}
+
+.managerKpiCard .sapMHBox {
+    align-items: center;
+    gap: 8px;
+}
+
+.managerKpiIcon {
+    color: #6285a4;
+    font-size: 18px;
+}
+
+.managerKpiLabel {
+    color: #627184;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.managerKpiNumber,
+.managerKpiNumber.sapMTitle {
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.managerKpiDescription {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.managerWarningNumber {
+    color: #b56b13 !important;
+}
+
+.managerSuccessNumber {
+    color: #16804a !important;
+}
+
+.managerInfoNumber {
+    color: #1769c2 !important;
+}
+
+.managerDangerNumber {
+    color: #b42318 !important;
+}
+
+/* ---------- 7. TABLES ---------- */
+
+.managerTableSection {
+    width: 100%;
+    gap: 12px;
+}
+
+.managerApprovalTable {
+    background: #ffffff;
+    border: 1px solid #e3e8ee;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.managerApprovalTable .sapMListTblHeader .sapMListTblCell {
+    background: #f8fafc;
+    color: #526174;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.managerApprovalTable .sapMListTblCell {
+    padding: 12px 16px;
+    vertical-align: middle;
+}
+
+.managerApprovalTable .sapMLIB:hover {
+    background: #f5f9fd;
+}
+
+/* ---------- 8. RECENT ACTIVITIES ---------- */
+
+.managerActivitiesContainer {
+    width: 100%;
+    gap: 18px;
+    align-items: stretch;
+}
+
+.managerActivityColumn {
+    flex: 1 1 0%;
+    min-width: 0;
+    width: auto !important;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e3e8ee;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(30, 50, 70, 0.04);
+}
+
+.managerActivityColumn .sapMPanelHdr {
+    min-height: 54px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    color: #29465f;
+    font-size: 15px;
+    font-weight: 700;
+    border-bottom: 1px solid #e5eaf0;
+}
+
+.managerActivityColumn .sapMPanelContent {
+    padding: 0 !important;
+    background: #ffffff;
+    border-bottom: none;
+}
+
+.managerActivityColumn .sapMList {
+    width: 100%;
+    border: none;
+    background: #ffffff;
+}
+
+.managerActivityColumn .sapMSLI {
+    min-height: 72px;
+    padding: 12px 18px;
+    align-items: center;
+    background: #ffffff;
+}
+
+.managerActivityColumn .sapMSLITitle,
+.managerActivityColumn .sapMSLITitleOnly {
+    color: #29465f;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.managerActivityColumn .sapMSLIDescription {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.managerActivityColumn .sapMSLIImgIcon {
+    color: #6887a3;
+}
+
+.managerActivityColumn .sapMListNoData {
+    padding: 24px 12px;
+    color: #8493a3;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Completed Work Orders: sidebar fixed, content scrolls */
+.completedPage {
+    height: 100vh;
+    overflow: hidden;
+}
+
+.completedPage>.managerSidebar {
+    flex: 0 0 270px;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.completedPage>.managerMainContent {
+    flex: 1 1 0%;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.completedPage>.managerMainContent>* {
+    flex-shrink: 0;
+}
+
+/* ---------- 9. RESPONSIVE ---------- */
+
+@media (max-width: 1200px) {
+
+    .managerMainContent {
+        padding: 22px 20px;
+    }
+
+    .managerKpiContainer,
+    .managerActivitiesContainer {
+        flex-wrap: wrap;
+    }
+
+    .managerKpiCard {
+        flex: 1 1 40%;
+    }
+
+    .managerActivityColumn {
+        flex: 1 1 45%;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .managerDashboardLayout {
+        flex-direction: column;
+    }
+
+    .managerSidebar {
+        width: 100% !important;
+        min-width: 0;
+        min-height: auto;
+    }
+
+    .managerBrand {
+        padding-bottom: 18px;
+    }
+
+    .managerSidebarFooter {
+        display: none;
+    }
+
+    .managerMainContent {
+        padding: 18px 14px;
+    }
+
+    .managerHeader .sapMTitle {
+        font-size: 21px;
+    }
+
+    .managerWelcomeBanner {
+        padding: 22px;
+    }
+
+    .managerWelcomeBanner.sapMHBox {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .managerBannerText {
+        max-width: 100%;
+    }
+
+    .managerKpiCard,
+    .managerActivityColumn {
+        flex: 1 1 100%;
+    }
+
+    .completedPage {
+        overflow-y: auto;
+    }
+
+    .completedPage>.managerSidebar,
+    .completedPage>.managerMainContent {
+        flex: 0 0 auto;
+        height: auto;
+        overflow: visible;
+    }
+}

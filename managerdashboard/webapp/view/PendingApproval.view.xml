@@ -1,0 +1,415 @@
+<mvc:View
+    id="pendingApprovalView"
+    controllerName="managerdashboard.controller.PendingApproval"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        id="pendingApprovalPage"
+        showHeader="false"
+        enableScrolling="true"
+    >
+        <content>
+            <HBox
+                id="pendingApprovalLayout"
+                width="100%"
+                alignItems="Stretch"
+                class="managerDashboardLayout"
+            >
+                <!-- SIDEBAR -->
+                <VBox
+                    id="pendingApprovalSidebar"
+                    width="250px"
+                    justifyContent="SpaceBetween"
+                    class="managerSidebar"
+                >
+                    <VBox id="pendingApprovalSidebarTop">
+                        <HBox
+                            id="pendingApprovalBrand"
+                            alignItems="Center"
+                            class="managerBrand"
+                        >
+                            <core:Icon
+                                id="pendingApprovalBrandIcon"
+                                src="sap-icon://factory"
+                                size="2rem"
+                                color="#1769aa"
+                            />
+
+                            <VBox id="pendingApprovalBrandText">
+                                <Title
+                                    id="pendingApprovalBrandTitle"
+                                    text="Equipment"
+                                    level="H2"
+                                />
+
+                                <Text
+                                    id="pendingApprovalBrandSubtitle"
+                                    text="MAINTENANCE PORTAL"
+                                    class="managerBrandSubtitle"
+                                />
+                            </VBox>
+                        </HBox>
+
+                        <Text
+                            id="pendingApprovalWorkspaceLabel"
+                            text="WORKSPACE"
+                            class="managerWorkspaceLabel"
+                        />
+
+                        <VBox
+                            id="pendingApprovalNavigation"
+                            class="managerNavigation"
+                        >
+                            <Button
+                                id="pendingApprovalDashboardButton"
+                                text="Dashboard"
+                                icon="sap-icon://home"
+                                width="100%"
+                                type="Transparent"
+                                press=".onDashboard"
+                                class="managerNavButton"
+                            />
+
+                            <Button
+                                id="pendingApprovalNavButton"
+                                text="Pending Approvals"
+                                icon="sap-icon://approvals"
+                                width="100%"
+                                type="Emphasized"
+                                press=".onPendingApprovals"
+                                class="managerNavButton managerNavActive"
+                            />
+
+                            <Button
+                                id="pendingApprovalCompletedButton"
+                                text="Completed Work Orders"
+                                icon="sap-icon://complete"
+                                width="100%"
+                                type="Transparent"
+                                press=".onCompletedWorkOrders"
+                                class="managerNavButton"
+                            />
+
+                            <Button
+                                id="pendingApprovalClosureButton"
+                                text="Work Order Closure"
+                                icon="sap-icon://locked"
+                                width="100%"
+                                type="Transparent"
+                                press=".onWorkOrderClosure"
+                                class="managerNavButton"
+                            />
+                        </VBox>
+                    </VBox>
+
+                    <HBox
+                        id="pendingApprovalSidebarFooter"
+                        alignItems="Center"
+                        class="managerSidebarFooter"
+                    >
+                        <core:Icon
+                            id="pendingApprovalProfileIcon"
+                            src="sap-icon://employee"
+                            size="1.5rem"
+                        />
+
+                        <VBox id="pendingApprovalProfileDetails">
+                            <Text
+                                id="pendingApprovalProfileName"
+                                text="Maintenance Manager"
+                                class="managerProfileName"
+                            />
+
+                            <Text
+                                id="pendingApprovalProfileRole"
+                                text="Maintenance Operations"
+                                class="managerProfileRole"
+                            />
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- MAIN CONTENT -->
+                <VBox
+                    id="pendingApprovalMainContent"
+                    width="100%"
+                    class="managerMainContent"
+                >
+                    <!-- HEADER -->
+                    <HBox
+                        id="pendingApprovalHeader"
+                        width="100%"
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        class="managerHeader"
+                    >
+                        <VBox id="pendingApprovalHeaderText">
+                            <Title
+                                id="pendingApprovalPageTitle"
+                                text="Pending Approvals"
+                                level="H1"
+                            />
+
+                            <Text
+                                id="pendingApprovalPageSubtitle"
+                                text="Review and manage work order approval requests."
+                            />
+                        </VBox>
+
+                        <Button
+                            id="pendingApprovalRefreshButton"
+                            text="Refresh"
+                            icon="sap-icon://refresh"
+                            press=".onRefresh"
+                        />
+                    </HBox>
+
+                    <!-- WELCOME BANNER -->
+                    <HBox
+                        id="pendingApprovalBanner"
+                        width="100%"
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        class="managerWelcomeBanner"
+                    >
+                        <VBox
+                            id="pendingApprovalBannerText"
+                            class="managerBannerText"
+                        >
+                            <Text
+                                id="pendingApprovalBannerEyebrow"
+                                text="MANAGER REVIEW"
+                                class="managerBannerEyebrow"
+                            />
+
+                            <Title
+                                id="pendingApprovalBannerTitle"
+                                text="Work Order Approval Center"
+                                level="H2"
+                            />
+
+                            <Text
+                                id="pendingApprovalBannerDescription"
+                                text="Review work order details and estimated costs before making approval decisions."
+                            />
+                        </VBox>
+
+                        <core:Icon
+                            id="pendingApprovalBannerIcon"
+                            src="sap-icon://task"
+                            size="4rem"
+                            color="#ffffff"
+                        />
+                    </HBox>
+
+                    <!-- SUMMARY -->
+                    <Title
+                        id="pendingApprovalSummaryTitle"
+                        text="Approval Overview"
+                        level="H2"
+                        class="managerSectionTitle"
+                    />
+
+                    <HBox
+                        id="pendingApprovalSummaryContainer"
+                        width="100%"
+                        class="managerKpiContainer"
+                    >
+                        <VBox
+                            id="pendingApprovalSummaryCard"
+                            class="managerKpiCard"
+                        >
+                            <HBox
+                                id="pendingApprovalSummaryHeading"
+                                alignItems="Center"
+                            >
+                                <core:Icon
+                                    id="pendingApprovalSummaryIcon"
+                                    src="sap-icon://approvals"
+                                    class="managerKpiIcon"
+                                />
+
+                                <Text
+                                    id="pendingApprovalSummaryLabel"
+                                    text="Pending Decisions"
+                                    class="managerKpiLabel"
+                                />
+                            </HBox>
+
+                            <Title
+                                id="pendingApprovalCount"
+                                text="{approval>/count}"
+                                level="H1"
+                                class="managerKpiNumber managerWarningNumber"
+                            />
+
+                            <Text
+                                id="pendingApprovalSummaryDescription"
+                                text="Awaiting manager decision"
+                                class="managerKpiDescription"
+                            />
+                        </VBox>
+                    </HBox>
+
+                    <!-- TABLE SECTION -->
+                    <VBox
+                        id="pendingApprovalTableSection"
+                        class="managerTableSection"
+                    >
+                        <VBox
+                            id="pendingApprovalTableHeading"
+                            class="managerTableHeading"
+                        >
+                            <Title
+                                id="pendingApprovalTableTitle"
+                                text="Work Orders Awaiting Approval"
+                                level="H2"
+                            />
+
+                            <Text
+                                id="pendingApprovalTableDescription"
+                                text="Only work orders with Pending approval status are displayed."
+                            />
+                        </VBox>
+
+                        <!-- WORK ORDER TABLE -->
+                        <Table
+                            id="pendingApprovalTable"
+                            items="{approval>/items}"
+                            noDataText="No work orders are awaiting approval"
+                            growing="true"
+                            growingThreshold="10"
+                            class="managerApprovalTable"
+                        >
+                            <columns>
+                                <Column id="pendingOrderColumn">
+                                    <Text
+                                        id="pendingOrderColumnText"
+                                        text="Work Order"
+                                    />
+                                </Column>
+
+                                <Column id="pendingOrderTypeColumn">
+                                    <Text
+                                        id="pendingOrderTypeColumnText"
+                                        text="Order Type"
+                                    />
+                                </Column>
+
+                                <Column id="pendingStatusColumn">
+                                    <Text
+                                        id="pendingStatusColumnText"
+                                        text="Work Order Status"
+                                    />
+                                </Column>
+
+                                <Column
+                                    id="pendingEstimatedCostColumn"
+                                    hAlign="End"
+                                >
+                                    <Text
+                                        id="pendingEstimatedCostColumnText"
+                                        text="Estimated Cost"
+                                    />
+                                </Column>
+
+                                <Column
+                                    id="pendingActualCostColumn"
+                                    hAlign="End"
+                                >
+                                    <Text
+                                        id="pendingActualCostColumnText"
+                                        text="Actual Cost"
+                                    />
+                                </Column>
+
+                                <Column id="pendingApprovalStatusColumn">
+                                    <Text
+                                        id="pendingApprovalStatusColumnText"
+                                        text="Approval Status"
+                                    />
+                                </Column>
+
+                                <Column
+                                    id="pendingActionsColumn"
+                                    hAlign="Center"
+                                >
+                                    <Text
+                                        id="pendingActionsColumnText"
+                                        text="Actions"
+                                    />
+                                </Column>
+                            </columns>
+
+                            <items>
+                                <ColumnListItem
+                                    id="pendingApprovalRow"
+                                    type="Inactive"
+                                >
+                                    <cells>
+                                        <ObjectIdentifier
+                                            id="pendingOrderIdentifier"
+                                            title="{approval>orderNumber}"
+                                        />
+
+                                        <Text
+                                            id="pendingOrderTypeText"
+                                            text="{approval>orderType}"
+                                        />
+
+                                        <ObjectStatus
+                                            id="pendingWorkOrderStatus"
+                                            text="{approval>status}"
+                                            state="Information"
+                                        />
+
+                                        <ObjectNumber
+                                            id="pendingEstimatedCost"
+                                            number="{approval>estimatedCost}"
+                                        />
+
+                                        <ObjectNumber
+                                            id="pendingActualCost"
+                                            number="{approval>actualCost}"
+                                        />
+
+                                        <ObjectStatus
+                                            id="pendingApprovalStatus"
+                                            text="{approval>approvalStatus}"
+                                            state="Warning"
+                                        />
+
+                                        <HBox
+                                            id="pendingApprovalActionButtons"
+                                            alignItems="Center"
+                                            justifyContent="Center"
+                                            class="approvalActionButtons"
+                                        >
+                                            <Button
+                                                id="approveWorkOrderButton"
+                                                icon="sap-icon://accept"
+                                                tooltip="Approve Work Order"
+                                                type="Accept"
+                                                press=".onApprove"
+                                            />
+
+                                            <Button
+                                                id="rejectWorkOrderButton"
+                                                icon="sap-icon://decline"
+                                                tooltip="Reject Work Order"
+                                                type="Reject"
+                                                press=".onReject"
+                                            />
+                                        </HBox>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </VBox>
+                </VBox>
+            </HBox>
+        </content>
+    </Page>
+</mvc:View>

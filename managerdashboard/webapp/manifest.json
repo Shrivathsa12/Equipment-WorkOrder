@@ -1,0 +1,151 @@
+{
+  "_version": "1.90.0",
+  "sap.app": {
+    "id": "managerdashboard",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.34.0",
+      "toolsId": "2653d573-5445-4d67-8113-3499972ef89b"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/equipment-maintenance/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.154.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "managerdashboard.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "managerdashboard.view",
+        "async": true,
+        "viewPath": "managerdashboard.view"
+      },
+      "routes": [
+        {
+          "name": "RouteManagerDashboard",
+          "pattern": ":?query:",
+          "target": [
+            "Targetmanagerdashboard"
+          ]
+        },
+        {
+          "name": "PendingApproval",
+          "pattern": "pending-approval",
+          "target": [
+            "TargetPendingApproval"
+          ]
+        },
+        {
+          "name": "CompletedWorkOrders",
+          "pattern": "completed-work-orders",
+          "target": [
+            "TargetCompletedWorkOrders"
+          ]
+        },
+        {
+          "name": "WorkOrderClosure",
+          "pattern": "work-order-closure",
+          "target": [
+            "TargetWorkOrderClosure"
+          ]
+        }
+      ],
+      "targets": {
+        "Targetmanagerdashboard": {
+          "id": "managerdashboard",
+          "name": "managerdashboard"
+        },
+        "TargetPendingApproval": {
+          "id": "PendingApproval",
+          "name": "PendingApproval"
+        },
+        "TargetCompletedWorkOrders": {
+          "id": "CompletedWorkOrders",
+          "name": "CompletedWorkOrders"
+        },
+        "TargetWorkOrderClosure": {
+          "id": "WorkOrderClosure",
+          "name": "WorkOrderClosure"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "managerdashboard.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

@@ -144,13 +144,11 @@
                     </VBox>
                 </VBox>
 
-                <!-- Main Content -->
                 <VBox
                     id="plannerDashboardContent"
                     width="100%"
                     class="plannerDashboardContent"
                 >
-                    <!-- Top Header -->
                     <HBox
                         id="plannerTopHeader"
                         alignItems="Center"
@@ -185,7 +183,6 @@
                         </HBox>
                     </HBox>
 
-                    <!-- Dashboard Body -->
                     <VBox
                         id="plannerDashboardBody"
                         class="plannerDashboardBody"
@@ -336,7 +333,6 @@
                             </VBox>
                         </HBox>
 
-                        <!-- Request Status Summary -->
                         <Title
                             id="requestSummaryTitle"
                             text="Request Status Summary"
@@ -418,7 +414,6 @@
                             </VBox>
                         </HBox>
 
-                        <!-- Recent Requests -->
                         <HBox
                             id="recentRequestsHeader"
                             justifyContent="SpaceBetween"

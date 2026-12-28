@@ -355,7 +355,7 @@
                     <IconTabFilter
                         id="maintenancePlanOverviewTab"
                         key="overview"
-                        text="Upcoming & Overdue"
+                        text="Upcoming &amp; Overdue"
                         icon="sap-icon://alert"
                     >
                         <VBox
@@ -386,7 +386,7 @@
                                 <ObjectStatus
                                     id="upcomingPlanCount"
                                     title="Upcoming"
-                                   text="{planOverview>/upcomingCount}"
+                                    text="{planOverview>/upcomingCount}"
                                     state="Warning"
                                     class="sapUiMediumMarginEnd"
                                 />
