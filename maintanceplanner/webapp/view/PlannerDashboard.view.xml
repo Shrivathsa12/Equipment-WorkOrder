@@ -15,6 +15,7 @@
                 id="plannerMainLayout"
                 width="100%"
                 class="plannerMainLayout"
+                renderType="Bare"
             >
                 <!-- Sidebar -->
                 <VBox
@@ -65,7 +66,7 @@
                             id="plannerDashboardNav"
                             text="Dashboard"
                             icon="sap-icon://home"
-                            type="Emphasized"
+                            type="Transparent"
                             width="100%"
                             class="plannerNavButton plannerNavActive"
                             press=".onRefreshDashboard"
@@ -96,6 +97,7 @@
                             icon="sap-icon://factory"
                             type="Transparent"
                             width="100%"
+                            class="plannerNavButton"
                             press=".onOpenMaintenanceManagement"
                         />
                         <Button
@@ -104,6 +106,7 @@
                             icon="sap-icon://employee"
                             type="Transparent"
                             width="100%"
+                            class="plannerNavButton"
                             press=".onNavigateToResourceManagement"
                         />
                         <Button
@@ -111,19 +114,19 @@
                             text="Preventive Maintenance"
                             icon="sap-icon://calendar"
                             type="Transparent"
+                            class="plannerNavButton"
                             press=".onNavigateToMaintenanceControlCenter"
                         />
 
-<Button
-    id="plannerWorkOrderMonitoringNav"
-    text="Work Order Monitoring"
-    icon="sap-icon://monitor-payments"
-    type="Transparent"
-    width="100%"
-    class="plannerNavButton"
-    press=".onOpenWorkOrderMonitoring"
-/>
-
+                        <Button
+                            id="plannerWorkOrderMonitoringNav"
+                            text="Work Order Monitoring"
+                            icon="sap-icon://monitor-payments"
+                            type="Transparent"
+                            width="100%"
+                            class="plannerNavButton"
+                            press=".onOpenWorkOrderMonitoring"
+                        />
                     </VBox>
 
                     <VBox
@@ -146,270 +149,229 @@
 
                 <VBox
                     id="plannerDashboardContent"
-                    width="100%"
                     class="plannerDashboardContent"
                 >
                     <HBox
-                        id="plannerTopHeader"
+                        id="plannerBanner"
                         alignItems="Center"
                         justifyContent="SpaceBetween"
-                        class="plannerTopHeader"
+                        class="heroBanner"
                     >
-                        <VBox id="plannerHeaderTitles">
+                        <VBox>
                             <Title
-                                id="plannerDashboardTitle"
-                                text="Dashboard"
-                                level="H2"
-                                class="plannerPageTitle"
+                                text="Welcome back, Maintenance Planner!"
+                                level="H1"
                             />
                             <Text
-                                id="plannerDashboardSubtitle"
-                                text="Maintenance overview and operations"
-                                class="plannerPageSubtitle"
+                                text="Review maintenance requests and plan your work orders."
                             />
                         </VBox>
-
-                        <HBox
-                            id="plannerHeaderActions"
-                            alignItems="Center"
+                        <VBox
+                            alignItems="End"
+                            class="heroActions"
                         >
                             <Button
+                                text="Review Requests"
+                                icon="sap-icon://alert"
+                                type="Emphasized"
+                                press=".onOpenRequests"
+                            />
+                            <Button
+                                text="View Work Orders"
+                                icon="sap-icon://wrench"
+                                type="Emphasized"
+                                press=".onOpenWorkOrders"
+                            />
+                            <Button
                                 id="plannerRefreshButton"
-                                icon="sap-icon://refresh"
                                 text="Refresh"
-                                type="Transparent"
+                                icon="sap-icon://refresh"
+                                type="Emphasized"
                                 press=".onRefreshDashboard"
                             />
-                        </HBox>
+                        </VBox>
                     </HBox>
 
                     <VBox
                         id="plannerDashboardBody"
                         class="plannerDashboardBody"
                     >
+                        <HBox
+                            renderType="Bare"
+                            class="statRow"
+                        >
+                            <HBox
+                                class="statCard statBlue"
+                                alignItems="Center"
+                            >
+                                <core:Icon
+                                    src="sap-icon://document-text"
+                                    class="statIcon"
+                                />
+                                <VBox>
+                                    <Text
+                                        text="Total Requests"
+                                        class="statLabel"
+                                    />
+                                    <Title
+                                        text="{dashboard>/totalRequests}"
+                                        level="H2"
+                                        class="statValue"
+                                    />
+                                    <Text
+                                        text="All maintenance requests"
+                                        class="statNote"
+                                    />
+                                </VBox>
+                            </HBox>
+                            <HBox
+                                class="statCard statOrange"
+                                alignItems="Center"
+                            >
+                                <core:Icon
+                                    src="sap-icon://pending"
+                                    class="statIcon"
+                                />
+                                <VBox>
+                                    <Text
+                                        text="Pending Review"
+                                        class="statLabel"
+                                    />
+                                    <Title
+                                        text="{dashboard>/pendingReview}"
+                                        level="H2"
+                                        class="statValue"
+                                    />
+                                    <Text
+                                        text="Awaiting your assessment"
+                                        class="statNote"
+                                    />
+                                </VBox>
+                            </HBox>
+                            <HBox
+                                class="statCard statRed"
+                                alignItems="Center"
+                            >
+                                <core:Icon
+                                    src="sap-icon://alert"
+                                    class="statIcon"
+                                />
+                                <VBox>
+                                    <Text
+                                        text="Critical Requests"
+                                        class="statLabel"
+                                    />
+                                    <Title
+                                        text="{dashboard>/criticalRequests}"
+                                        level="H2"
+                                        class="statValue"
+                                    />
+                                    <Text
+                                        text="Needs immediate attention"
+                                        class="statNote"
+                                    />
+                                </VBox>
+                            </HBox>
+                            <HBox
+                                class="statCard statGreen"
+                                alignItems="Center"
+                            >
+                                <core:Icon
+                                    src="sap-icon://wrench"
+                                    class="statIcon"
+                                />
+                                <VBox>
+                                    <Text
+                                        text="Active Work Orders"
+                                        class="statLabel"
+                                    />
+                                    <Title
+                                        text="{dashboard>/activeWorkOrders}"
+                                        level="H2"
+                                        class="statValue"
+                                    />
+                                    <Text
+                                        text="Currently open"
+                                        class="statNote"
+                                    />
+                                </VBox>
+                            </HBox>
+                            <HBox
+                                class="statCard statPurple"
+                                alignItems="Center"
+                            >
+                                <core:Icon
+                                    src="sap-icon://accept"
+                                    class="statIcon"
+                                />
+                                <VBox>
+                                    <Text
+                                        text="Converted"
+                                        class="statLabel"
+                                    />
+                                    <Title
+                                        text="{dashboard>/converted}"
+                                        level="H2"
+                                        class="statValue"
+                                    />
+                                    <Text
+                                        text="Turned into work orders"
+                                        class="statNote"
+                                    />
+                                </VBox>
+                            </HBox>
+                        </HBox>
+
                         <Title
-                            id="plannerOverviewTitle"
-                            text="Overview"
+                            text="Insights"
                             level="H3"
                             class="plannerSectionTitle"
                         />
 
-                        <!-- KPI Cards -->
                         <HBox
-                            id="plannerKpiContainer"
-                            wrap="Wrap"
-                            class="plannerKpiContainer"
+                            renderType="Bare"
+                            class="insightRow"
                         >
-                            <VBox
-                                id="totalRequestsCard"
-                                class="plannerKpiCard"
-                            >
-                                <HBox
-                                    id="totalRequestsCardHeader"
-                                    justifyContent="SpaceBetween"
-                                    alignItems="Center"
-                                >
-                                    <Text
-                                        id="totalRequestsLabel"
-                                        text="Total Requests"
-                                        class="plannerKpiLabel"
-                                    />
-                                    <core:Icon
-                                        id="totalRequestsIcon"
-                                        src="sap-icon://document-text"
-                                        class="plannerKpiIcon plannerKpiBlue"
-                                    />
-                                </HBox>
+                            <VBox class="insightCard insightBlue">
                                 <Title
-                                    id="totalRequestsValue"
-                                    text="{dashboard>/totalRequests}"
-                                    level="H1"
-                                    class="plannerKpiValue"
+                                    text="Requests by Status"
+                                    level="H3"
                                 />
                                 <Text
-                                    id="totalRequestsDescription"
-                                    text="All maintenance requests"
-                                    class="plannerKpiDescription"
+                                    text="Where your requests stand"
+                                    class="insightSub"
+                                />
+                                <core:HTML
+                                    content="{dashboard>/donutHtml}"
+                                    preferDOM="false"
                                 />
                             </VBox>
-
-                            <VBox
-                                id="pendingReviewCard"
-                                class="plannerKpiCard"
-                            >
-                                <HBox
-                                    id="pendingReviewCardHeader"
-                                    justifyContent="SpaceBetween"
-                                    alignItems="Center"
-                                >
-                                    <Text
-                                        id="pendingReviewLabel"
-                                        text="Pending Review"
-                                        class="plannerKpiLabel"
-                                    />
-                                    <core:Icon
-                                        id="pendingReviewIcon"
-                                        src="sap-icon://pending"
-                                        class="plannerKpiIcon plannerKpiOrange"
-                                    />
-                                </HBox>
+                            <VBox class="insightCard insightOrange">
                                 <Title
-                                    id="pendingReviewValue"
-                                    text="{dashboard>/pendingReview}"
-                                    level="H1"
-                                    class="plannerKpiValue"
+                                    text="Requests by Priority"
+                                    level="H3"
                                 />
                                 <Text
-                                    id="pendingReviewDescription"
-                                    text="Awaiting planner assessment"
-                                    class="plannerKpiDescription"
+                                    text="How urgent the reported issues are"
+                                    class="insightSub"
+                                />
+                                <core:HTML
+                                    content="{dashboard>/barsHtml}"
+                                    preferDOM="false"
                                 />
                             </VBox>
-
-                            <VBox
-                                id="criticalRequestsCard"
-                                class="plannerKpiCard"
-                            >
-                                <HBox
-                                    id="criticalRequestsCardHeader"
-                                    justifyContent="SpaceBetween"
-                                    alignItems="Center"
-                                >
-                                    <Text
-                                        id="criticalRequestsLabel"
-                                        text="Critical Requests"
-                                        class="plannerKpiLabel"
-                                    />
-                                    <core:Icon
-                                        id="criticalRequestsIcon"
-                                        src="sap-icon://alert"
-                                        class="plannerKpiIcon plannerKpiRed"
-                                    />
-                                </HBox>
+                            <VBox class="insightCard insightGreen">
                                 <Title
-                                    id="criticalRequestsValue"
-                                    text="{dashboard>/criticalRequests}"
-                                    level="H1"
-                                    class="plannerKpiValue"
+                                    text="Conversion Rate"
+                                    level="H3"
                                 />
                                 <Text
-                                    id="criticalRequestsDescription"
-                                    text="Requires immediate attention"
-                                    class="plannerKpiDescription"
+                                    text="Requests converted to work orders"
+                                    class="insightSub"
                                 />
-                            </VBox>
-
-                            <VBox
-                                id="activeWorkOrdersCard"
-                                class="plannerKpiCard"
-                            >
-                                <HBox
-                                    id="activeWorkOrdersCardHeader"
-                                    justifyContent="SpaceBetween"
-                                    alignItems="Center"
-                                >
-                                    <Text
-                                        id="activeWorkOrdersLabel"
-                                        text="Active Work Orders"
-                                        class="plannerKpiLabel"
-                                    />
-                                    <core:Icon
-                                        id="activeWorkOrdersIcon"
-                                        src="sap-icon://wrench"
-                                        class="plannerKpiIcon plannerKpiGreen"
-                                    />
-                                </HBox>
-                                <Title
-                                    id="activeWorkOrdersValue"
-                                    text="{dashboard>/activeWorkOrders}"
-                                    level="H1"
-                                    class="plannerKpiValue"
-                                />
-                                <Text
-                                    id="activeWorkOrdersDescription"
-                                    text="Currently open work orders"
-                                    class="plannerKpiDescription"
-                                />
-                            </VBox>
-                        </HBox>
-
-                        <Title
-                            id="requestSummaryTitle"
-                            text="Request Status Summary"
-                            level="H3"
-                            class="plannerSectionTitle plannerSummaryTitle"
-                        />
-
-                        <HBox
-                            id="requestSummaryContainer"
-                            wrap="Wrap"
-                            class="plannerSummaryContainer"
-                        >
-                            <VBox
-                                id="submittedSummary"
-                                class="plannerSummaryItem"
-                            >
-                                <Text
-                                    id="submittedSummaryLabel"
-                                    text="Submitted"
-                                    class="plannerSummaryLabel"
-                                />
-                                <Title
-                                    id="submittedSummaryValue"
-                                    text="{dashboard>/submitted}"
-                                    level="H2"
-                                    class="plannerSummaryValue"
-                                />
-                            </VBox>
-
-                            <VBox
-                                id="underReviewSummary"
-                                class="plannerSummaryItem"
-                            >
-                                <Text
-                                    id="underReviewSummaryLabel"
-                                    text="Under Review"
-                                    class="plannerSummaryLabel"
-                                />
-                                <Title
-                                    id="underReviewSummaryValue"
-                                    text="{dashboard>/underReview}"
-                                    level="H2"
-                                    class="plannerSummaryValue"
-                                />
-                            </VBox>
-
-                            <VBox
-                                id="convertedSummary"
-                                class="plannerSummaryItem"
-                            >
-                                <Text
-                                    id="convertedSummaryLabel"
-                                    text="Converted"
-                                    class="plannerSummaryLabel"
-                                />
-                                <Title
-                                    id="convertedSummaryValue"
-                                    text="{dashboard>/converted}"
-                                    level="H2"
-                                    class="plannerSummaryValue"
-                                />
-                            </VBox>
-
-                            <VBox
-                                id="rejectedSummary"
-                                class="plannerSummaryItem"
-                            >
-                                <Text
-                                    id="rejectedSummaryLabel"
-                                    text="Rejected"
-                                    class="plannerSummaryLabel"
-                                />
-                                <Title
-                                    id="rejectedSummaryValue"
-                                    text="{dashboard>/rejected}"
-                                    level="H2"
-                                    class="plannerSummaryValue"
+                                <core:HTML
+                                    content="{dashboard>/gaugeHtml}"
+                                    preferDOM="false"
                                 />
                             </VBox>
                         </HBox>

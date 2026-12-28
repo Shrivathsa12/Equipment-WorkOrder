@@ -1,4 +1,10 @@
-
+/* =========================================================
+   EQUIPMENT MAINTENANCE - MANAGER APP
+   1. Layout            5. Banner
+   2. Sidebar           6. KPI cards
+   3. Navigation        7. Tables
+   4. Header/headings   8. Activities, 9. Responsive
+========================================================= */
 
 /* ---------- 1. LAYOUT ---------- */
 
@@ -449,6 +455,268 @@
 
 .completedPage>.managerMainContent>* {
     flex-shrink: 0;
+}
+
+/* ---------- COLOURFUL KPI CARDS ---------- */
+
+.managerKpiCard.kpiOrange {
+    border-top: 4px solid #e9730c;
+    background: linear-gradient(160deg, #fff4e8, #ffffff 70%);
+}
+
+.managerKpiCard.kpiGreen {
+    border-top: 4px solid #16a34a;
+    background: linear-gradient(160deg, #eafaf0, #ffffff 70%);
+}
+
+.managerKpiCard.kpiBlue {
+    border-top: 4px solid #1769c2;
+    background: linear-gradient(160deg, #eaf3fd, #ffffff 70%);
+}
+
+.managerKpiCard.kpiPurple {
+    border-top: 4px solid #7c3aed;
+    background: linear-gradient(160deg, #f3edfd, #ffffff 70%);
+}
+
+.kpiOrange .managerKpiIcon {
+    color: #e9730c;
+}
+
+.kpiGreen .managerKpiIcon {
+    color: #16a34a;
+}
+
+.kpiBlue .managerKpiIcon {
+    color: #1769c2;
+}
+
+.kpiPurple .managerKpiIcon {
+    color: #7c3aed;
+}
+
+.kpiPurpleNumber {
+    color: #6d28d9 !important;
+}
+
+/* ---------- CHARTS AND PROGRESS ---------- */
+
+.managerChartsRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 18px;
+    width: 100%;
+    margin-bottom: 28px;
+}
+
+.managerChartCard {
+    flex: 1 1 300px;
+    min-width: 0;
+    padding: 20px;
+    gap: 12px;
+    background: #ffffff;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(30, 50, 70, 0.04);
+}
+
+.managerChartCard .sapMTitle {
+    color: #263e53;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* ---------- DASHBOARD: BANNER ---------- */
+
+.managerWelcomeBanner.heroBanner {
+    background: linear-gradient(110deg, #0b4f9c, #1f7ad6);
+}
+
+.heroBanner .sapMTitle {
+    font-size: 28px;
+}
+
+.heroActions {
+    gap: 8px;
+}
+
+.managerWelcomeBanner.heroBanner .sapMBtn,
+.managerWelcomeBanner.heroBanner .sapMBtnInner {
+    height: 34px;
+}
+
+/* ---------- DASHBOARD: STAT CARDS ---------- */
+
+.statRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.statCard {
+    flex: 1 1 210px;
+    min-width: 0;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid #e5eaf0;
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ffffff, var(--tint));
+    box-shadow: 0 3px 10px rgba(30, 50, 70, 0.06);
+}
+
+.statCard .statIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--tint);
+    color: var(--accent);
+    font-size: 20px;
+}
+
+.statLabel {
+    color: #475569;
+    font-weight: 700;
+}
+
+.statValue.sapMTitle {
+    color: #1e293b;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.statNote {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.statBlue {
+    --accent: #0070f2;
+    --tint: #e3f0fe;
+}
+
+.statOrange {
+    --accent: #e76500;
+    --tint: #fdecdc;
+}
+
+.statGreen {
+    --accent: #30914c;
+    --tint: #e1f4e7;
+}
+
+.statPurple {
+    --accent: #7c3aed;
+    --tint: #eee6fd;
+}
+
+.statRed {
+    --accent: #cc1919;
+    --tint: #fde7e7;
+}
+
+/* ---------- DASHBOARD: CHARTS ---------- */
+
+.insightRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.insightCard {
+    flex: 1 1 300px;
+    min-width: 0;
+    padding: 20px;
+    gap: 6px;
+    border: 1px solid #e5eaf0;
+    border-top: 3px solid var(--accent);
+    border-radius: 12px;
+    background: linear-gradient(160deg, #ffffff, var(--tint));
+    box-shadow: 0 3px 10px rgba(30, 50, 70, 0.06);
+}
+
+.insightBlue {
+    --accent: #0070f2;
+    --tint: #eaf3fe;
+}
+
+.insightOrange {
+    --accent: #e76500;
+    --tint: #fef2e6;
+}
+
+.insightGreen {
+    --accent: #30914c;
+    --tint: #e9f7ed;
+}
+
+.insightCard .sapMTitle {
+    color: #1e293b;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.insightSub {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.chartArea {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding-top: 14px;
+}
+
+.chartCentre {
+    font-size: 24px;
+    font-weight: 700;
+    fill: #1e293b;
+}
+
+.chartLegend {
+    width: 190px;
+}
+
+.chartLegendRow {
+    display: flex;
+    justify-content: space-between;
+    line-height: 22px;
+}
+
+.chartLegendRow i {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 6px;
+    border-radius: 50%;
+}
+
+.chartColumns {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 28px;
+    height: 190px;
+}
+
+.chartColumn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.chartColumn div {
+    width: 34px;
+    border-radius: 4px 4px 0 0;
 }
 
 /* ---------- 9. RESPONSIVE ---------- */

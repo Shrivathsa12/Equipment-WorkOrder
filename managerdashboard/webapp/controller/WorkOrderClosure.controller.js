@@ -25,7 +25,6 @@ sap.ui.define([
                 items: [],
                 completedCount: 0,
                 closedCount: 0,
-                hasSelection: false,
                 selected: {},
                 closureCode: "",
                 closureRemarks: ""
@@ -34,6 +33,8 @@ sap.ui.define([
             this.getView().setModel(oModel, "closure");
 
             this._mContexts = {};
+            this._selectedContext = null;
+
             this._loadWorkOrders();
         },
 
@@ -83,6 +84,7 @@ sap.ui.define([
                 var aClosedContexts = aResults[1];
 
                 var aItems = [];
+
                 this._mContexts = {};
 
                 aCompletedContexts.forEach(function (oContext) {
@@ -102,6 +104,7 @@ sap.ui.define([
                     });
 
                     this._mContexts[oData.ID] = oContext;
+
                 }.bind(this));
 
                 oViewModel.setProperty("/items", aItems);
@@ -118,23 +121,21 @@ sap.ui.define([
         },
 
         onWorkOrderSelect: function (oEvent) {
-            var oSelectedItem = oEvent.getParameter("listItem");
-            var oViewModel = this.getView().getModel("closure");
-
-            if (!oSelectedItem) {
-                return;
-            }
+            var oSelectedItem = oEvent.getSource();
 
             var oSelectedData = oSelectedItem
                 .getBindingContext("closure")
                 .getObject();
 
+            var oViewModel = this.getView().getModel("closure");
+
+            this._selectedContext = this._mContexts[oSelectedData.ID];
+
             oViewModel.setProperty("/selected", oSelectedData);
-            oViewModel.setProperty("/hasSelection", true);
             oViewModel.setProperty("/closureCode", "");
             oViewModel.setProperty("/closureRemarks", "");
 
-            this._selectedContext = this._mContexts[oSelectedData.ID];
+            this.byId("closureDialog").open();
         },
 
         onCloseWorkOrder: async function () {
@@ -154,7 +155,7 @@ sap.ui.define([
             }
 
             if (!sClosureCode) {
-                MessageBox.warning("Please enter a closure code.");
+                MessageBox.warning("Please select a closure code.");
                 return;
             }
 
@@ -163,23 +164,15 @@ sap.ui.define([
                 return;
             }
 
-            MessageBox.confirm(
-                "Are you sure you want to close this work order?",
-                {
-                    title: "Confirm Work Order Closure",
+            var oCloseButton = this.byId("confirmClosureButton");
+            oCloseButton.setEnabled(false);
 
-                    onClose: async function (sAction) {
-                        if (sAction !== MessageBox.Action.OK) {
-                            return;
-                        }
+            try {
+                await this._executeClosure(sClosureCode, sRemarks);
 
-                        await this._executeClosure(
-                            sClosureCode,
-                            sRemarks
-                        );
-                    }.bind(this)
-                }
-            );
+            } finally {
+                oCloseButton.setEnabled(true);
+            }
         },
 
         _executeClosure: async function (sClosureCode, sRemarks) {
@@ -198,7 +191,10 @@ sap.ui.define([
 
                 MessageToast.show("Work order closed successfully.");
 
+                this.byId("closureDialog").close();
+
                 this._clearSelection();
+
                 await this._loadWorkOrders();
 
             } catch (oError) {
@@ -209,24 +205,17 @@ sap.ui.define([
         },
 
         _clearSelection: function () {
-            var oView = this.getView();
-            var oViewModel = oView.getModel("closure");
+            var oViewModel = this.getView().getModel("closure");
 
-            oViewModel.setProperty("/hasSelection", false);
             oViewModel.setProperty("/selected", {});
             oViewModel.setProperty("/closureCode", "");
             oViewModel.setProperty("/closureRemarks", "");
 
             this._selectedContext = null;
-
-            var oTable = oView.byId("completedClosureTable");
-
-            if (oTable) {
-                oTable.removeSelections(true);
-            }
         },
 
         onCancelClosure: function () {
+            this.byId("closureDialog").close();
             this._clearSelection();
         },
 

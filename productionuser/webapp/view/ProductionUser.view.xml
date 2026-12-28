@@ -17,7 +17,6 @@
                 height="100%"
                 alignItems="Stretch"
             >
-             
                 <VBox
                     id="dashboardSidebar"
                     width="15rem"
@@ -81,7 +80,6 @@
                             type="Transparent"
                             class="sidebarButton"
                             press=".onReportBreakdown"
-                            
                         />
 
                         <Button
@@ -120,7 +118,6 @@
                     </VBox>
                 </VBox>
 
-             
                 <ScrollContainer
                     id="dashboardScrollContainer"
                     height="100%"
@@ -140,263 +137,229 @@
                         width="100%"
                         class="dashboardMainContent"
                     >
-                        <!-- Single Page Heading -->
-                        <HBox
-                            id="dashboardTopHeader"
-                            justifyContent="SpaceBetween"
-                            alignItems="Center"
-                            width="100%"
-                            class="dashboardTopHeader"
-                        >
-                            <VBox id="dashboardHeading">
-                                <Title
-                                    id="dashboardPageTitle"
-                                    text="Equipment Maintenance Dashboard"
-                                    level="H1"
-                                    class="dashboardPageTitle"
-                                />
-                                <Text
-                                    id="dashboardPageSubtitle"
-                                    text="Monitor your equipment maintenance requests and activities."
-                                    class="dashboardPageSubtitle"
-                                />
-                            </VBox>
-
-                            <Button
-                                id="refreshDashboardButton"
-                                text="Refresh"
-                                icon="sap-icon://refresh"
-                                type="Transparent"
-                                press=".onRefreshDashboard"
-                            />
-                        </HBox>
-
-                        <!-- Welcome / Action Banner -->
                         <HBox
                             id="dashboardWelcomeBanner"
                             justifyContent="SpaceBetween"
                             alignItems="Center"
-                            width="100%"
-                            wrap="Wrap"
-                            class="dashboardHero"
+                            class="heroBanner"
                         >
-                            <VBox
-                                id="dashboardWelcomeDetails"
-                                class="dashboardHeroDetails"
-                            >
-                                <Text
-                                    id="dashboardHeroEyebrow"
-                                    text="PLANT OPERATIONS"
-                                    class="dashboardHeroEyebrow"
+                            <VBox>
+                                <Title
+                                    text="Welcome back, Production User!"
+                                    level="H1"
                                 />
-
                                 <Text
-                                    id="dashboardWelcomeDescription"
-                                    text="Report equipment breakdowns, raise maintenance requests and track their progress from one place."
-                                    class="dashboardWelcomeDescription"
+                                    text="Report equipment breakdowns and track your maintenance requests."
                                 />
                             </VBox>
-
                             <VBox
-                                id="dashboardQuickActions"
-                                alignItems="Stretch"
-                                class="dashboardQuickActions"
+                                alignItems="End"
+                                class="heroActions"
                             >
                                 <Button
                                     id="newBreakdownButton"
                                     text="Report Breakdown"
                                     icon="sap-icon://add"
                                     type="Emphasized"
-                                    width="100%"
                                     press=".onReportBreakdown"
                                 />
-
                                 <Button
                                     id="viewRequestsButton"
                                     text="View My Requests"
                                     icon="sap-icon://list"
-                                    type="Default"
-                                    width="100%"
+                                    type="Emphasized"
                                     press=".onMyRequests"
+                                />
+                                <Button
+                                    id="refreshDashboardButton"
+                                    text="Refresh"
+                                    icon="sap-icon://refresh"
+                                    type="Emphasized"
+                                    press=".onRefreshDashboard"
                                 />
                             </VBox>
                         </HBox>
 
-               
-                        <VBox
-                            id="dashboardSummarySection"
-                            class="dashboardSummarySection"
+                        <HBox
+                            renderType="Bare"
+                            class="statRow"
                         >
-                            <Title
-                                id="dashboardSummaryTitle"
-                                text="Request Overview"
-                                level="H2"
-                                class="dashboardSectionTitle"
-                            />
-
                             <HBox
-                                id="dashboardSummaryCards"
-                                width="100%"
-                                wrap="Wrap"
-                                class="dashboardSummaryCards"
+                                class="statCard statBlue"
+                                alignItems="Center"
                             >
-                                <VBox
-                                    id="totalRequestsCard"
-                                    class="dashboardCard"
-                                >
-                                    <HBox
-                                        id="totalRequestsCardHeader"
-                                        alignItems="Center"
-                                    >
-                                        <core:Icon
-                                            id="totalRequestsIcon"
-                                            src="sap-icon://documents"
-                                            size="1.2rem"
-                                        />
-                                        <Text
-                                            id="totalRequestsLabel"
-                                            text="Total Requests"
-                                            class="dashboardCardLabel"
-                                        />
-                                    </HBox>
-                                    <ObjectNumber
-                                        id="totalRequestsNumber"
-                                        number="{dashboard>/total}"
-                                        emphasized="true"
+                                <core:Icon
+                                    src="sap-icon://documents"
+                                    class="statIcon"
+                                />
+                                <VBox>
+                                    <Text
+                                        text="Total Requests"
+                                        class="statLabel"
+                                    />
+                                    <Title
+                                        text="{dashboard>/total}"
+                                        level="H2"
+                                        class="statValue"
                                     />
                                     <Text
-                                        id="totalRequestsDescription"
                                         text="All maintenance requests"
-                                    />
-                                </VBox>
-
-                                <VBox
-                                    id="submittedRequestsCard"
-                                    class="dashboardCard"
-                                >
-                                    <HBox
-                                        id="submittedRequestsCardHeader"
-                                        alignItems="Center"
-                                    >
-                                        <core:Icon
-                                            id="submittedRequestsIcon"
-                                            src="sap-icon://pending"
-                                            size="1.2rem"
-                                        />
-                                        <Text
-                                            id="submittedRequestsLabel"
-                                            text="Submitted"
-                                            class="dashboardCardLabel"
-                                        />
-                                    </HBox>
-                                    <ObjectNumber
-                                        id="submittedRequestsNumber"
-                                        number="{dashboard>/submitted}"
-                                        state="Information"
-                                        emphasized="true"
-                                    />
-                                    <Text
-                                        id="submittedRequestsDescription"
-                                        text="Awaiting review"
-                                    />
-                                </VBox>
-
-                                <VBox
-                                    id="underReviewRequestsCard"
-                                    class="dashboardCard"
-                                >
-                                    <HBox
-                                        id="underReviewRequestsCardHeader"
-                                        alignItems="Center"
-                                    >
-                                        <core:Icon
-                                            id="underReviewRequestsIcon"
-                                            src="sap-icon://inspection"
-                                            size="1.2rem"
-                                        />
-                                        <Text
-                                            id="underReviewRequestsLabel"
-                                            text="Under Review"
-                                            class="dashboardCardLabel"
-                                        />
-                                    </HBox>
-                                    <ObjectNumber
-                                        id="underReviewRequestsNumber"
-                                        number="{dashboard>/underReview}"
-                                        state="Warning"
-                                        emphasized="true"
-                                    />
-                                    <Text
-                                        id="underReviewRequestsDescription"
-                                        text="Being assessed"
-                                    />
-                                </VBox>
-
-                                <VBox
-                                    id="convertedRequestsCard"
-                                    class="dashboardCard"
-                                >
-                                    <HBox
-                                        id="convertedRequestsCardHeader"
-                                        alignItems="Center"
-                                    >
-                                        <core:Icon
-                                            id="convertedRequestsIcon"
-                                            src="sap-icon://accept"
-                                            size="1.2rem"
-                                        />
-                                        <Text
-                                            id="convertedRequestsLabel"
-                                            text="Converted"
-                                            class="dashboardCardLabel"
-                                        />
-                                    </HBox>
-                                    <ObjectNumber
-                                        id="convertedRequestsNumber"
-                                        number="{dashboard>/converted}"
-                                        state="Success"
-                                        emphasized="true"
-                                    />
-                                    <Text
-                                        id="convertedRequestsDescription"
-                                        text="Work orders created"
-                                    />
-                                </VBox>
-
-                                <VBox
-                                    id="rejectedRequestsCard"
-                                    class="dashboardCard"
-                                >
-                                    <HBox
-                                        id="rejectedRequestsCardHeader"
-                                        alignItems="Center"
-                                    >
-                                        <core:Icon
-                                            id="rejectedRequestsIcon"
-                                            src="sap-icon://decline"
-                                            size="1.2rem"
-                                        />
-                                        <Text
-                                            id="rejectedRequestsLabel"
-                                            text="Rejected"
-                                            class="dashboardCardLabel"
-                                        />
-                                    </HBox>
-                                    <ObjectNumber
-                                        id="rejectedRequestsNumber"
-                                        number="{dashboard>/rejected}"
-                                        state="Error"
-                                        emphasized="true"
-                                    />
-                                    <Text
-                                        id="rejectedRequestsDescription"
-                                        text="Requests not accepted"
+                                        class="statNote"
                                     />
                                 </VBox>
                             </HBox>
-                        </VBox>
+                            <HBox
+                                class="statCard statOrange"
+                                alignItems="Center"
+                            >
+                                <core:Icon
+                                    src="sap-icon://pending"
+                                    class="statIcon"
+                                />
+                                <VBox>
+                                    <Text
+                                        text="Submitted"
+                                        class="statLabel"
+                                    />
+                                    <Title
+                                        text="{dashboard>/submitted}"
+                                        level="H2"
+                                        class="statValue"
+                                    />
+                                    <Text
+                                        text="Awaiting review"
+                                        class="statNote"
+                                    />
+                                </VBox>
+                            </HBox>
+                            <HBox
+                                class="statCard statPurple"
+                                alignItems="Center"
+                            >
+                                <core:Icon
+                                    src="sap-icon://inspection"
+                                    class="statIcon"
+                                />
+                                <VBox>
+                                    <Text
+                                        text="Under Review"
+                                        class="statLabel"
+                                    />
+                                    <Title
+                                        text="{dashboard>/underReview}"
+                                        level="H2"
+                                        class="statValue"
+                                    />
+                                    <Text
+                                        text="Being assessed"
+                                        class="statNote"
+                                    />
+                                </VBox>
+                            </HBox>
+                            <HBox
+                                class="statCard statGreen"
+                                alignItems="Center"
+                            >
+                                <core:Icon
+                                    src="sap-icon://accept"
+                                    class="statIcon"
+                                />
+                                <VBox>
+                                    <Text
+                                        text="Converted"
+                                        class="statLabel"
+                                    />
+                                    <Title
+                                        text="{dashboard>/converted}"
+                                        level="H2"
+                                        class="statValue"
+                                    />
+                                    <Text
+                                        text="Work orders created"
+                                        class="statNote"
+                                    />
+                                </VBox>
+                            </HBox>
+                            <HBox
+                                class="statCard statRed"
+                                alignItems="Center"
+                            >
+                                <core:Icon
+                                    src="sap-icon://decline"
+                                    class="statIcon"
+                                />
+                                <VBox>
+                                    <Text
+                                        text="Rejected"
+                                        class="statLabel"
+                                    />
+                                    <Title
+                                        text="{dashboard>/rejected}"
+                                        level="H2"
+                                        class="statValue"
+                                    />
+                                    <Text
+                                        text="Requests not accepted"
+                                        class="statNote"
+                                    />
+                                </VBox>
+                            </HBox>
+                        </HBox>
 
-                    
+                        <Title
+                            text="Insights"
+                            level="H2"
+                            class="dashboardSectionTitle"
+                        />
+
+                        <HBox
+                            renderType="Bare"
+                            class="insightRow"
+                        >
+                            <VBox class="insightCard insightBlue">
+                                <Title
+                                    text="Requests by Status"
+                                    level="H3"
+                                />
+                                <Text
+                                    text="Where your requests stand"
+                                    class="insightSub"
+                                />
+                                <core:HTML
+                                    content="{dashboard>/donutHtml}"
+                                    preferDOM="false"
+                                />
+                            </VBox>
+                            <VBox class="insightCard insightOrange">
+                                <Title
+                                    text="Requests by Priority"
+                                    level="H3"
+                                />
+                                <Text
+                                    text="How urgent your reported issues are"
+                                    class="insightSub"
+                                />
+                                <core:HTML
+                                    content="{dashboard>/barsHtml}"
+                                    preferDOM="false"
+                                />
+                            </VBox>
+                            <VBox class="insightCard insightGreen">
+                                <Title
+                                    text="Conversion Rate"
+                                    level="H3"
+                                />
+                                <Text
+                                    text="Requests turned into work orders"
+                                    class="insightSub"
+                                />
+                                <core:HTML
+                                    content="{dashboard>/gaugeHtml}"
+                                    preferDOM="false"
+                                />
+                            </VBox>
+                        </HBox>
+
                         <VBox
                             id="recentRequestsSection"
                             class="recentRequestsSection"
@@ -515,10 +478,12 @@
                                             <ObjectStatus
                                                 id="recentPriority"
                                                 text="{dashboard>priority}"
+                                                state="{= ${dashboard>priority} === 'Critical' ? 'Error' : ${dashboard>priority} === 'High' ? 'Warning' : ${dashboard>priority} === 'Medium' ? 'Information' : ${dashboard>priority} === 'Low' ? 'Success' : 'None' }"
                                             />
                                             <ObjectStatus
                                                 id="recentStatus"
                                                 text="{dashboard>status}"
+                                                state="{= ${dashboard>status} === 'Submitted' ? 'Warning' : ${dashboard>status} === 'UnderReview' ? 'Information' : ${dashboard>status} === 'Converted' ? 'Success' : ${dashboard>status} === 'Rejected' ? 'Error' : 'None' }"
                                             />
                                         </cells>
                                     </ColumnListItem>

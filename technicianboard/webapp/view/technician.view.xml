@@ -18,6 +18,7 @@
                 height="100%"
                 alignItems="Stretch"
                 class="technicianLayout"
+                renderType="Bare"
             >
                 <VBox
                     id="technicianSidebar"
@@ -82,12 +83,14 @@
                         class="technicianNavButton"
                     />
                     <Button
-    id="technicianSparePartConsumptionNav"
-    text="Spare Part Consumption"
-    icon="sap-icon://product"
-    type="Transparent"
-    width="100%"
-    press="onNavSparePartConsumption"/>
+                        id="technicianSparePartConsumptionNav"
+                        text="Spare Part Consumption"
+                        icon="sap-icon://product"
+                        type="Transparent"
+                        width="100%"
+                        press="onNavSparePartConsumption"
+                        class="technicianNavButton"
+                    />
 
                     <VBox
                         id="technicianSidebarFooter"
@@ -124,7 +127,7 @@
                             />
                             <Title
                                 id="technicianWelcomeTitle"
-                                text="Manage your maintenance work"
+                                text="Welcome back, Technician!"
                                 level="H2"
                                 class="technicianBannerTitle"
                             />
@@ -154,142 +157,157 @@
 
                     <HBox
                         id="technicianKpiContainer"
-                        wrap="Wrap"
-                        class="technicianKpiContainer"
+                        renderType="Bare"
+                        class="statRow"
                     >
-                        <VBox
-                            id="assignedKpiCard"
-                            class="technicianKpiCard technicianKpiBlue"
+                        <HBox
+                            class="statCard statBlue"
+                            alignItems="Center"
                         >
-                            <HBox
-                                id="assignedKpiHeading"
-                                alignItems="Center"
-                                class="technicianKpiHeading"
-                            >
-                                <core:Icon
-                                    id="assignedKpiIcon"
-                                    src="sap-icon://assignment"
-                                    color="#075A9C"
-                                    size="1.3rem"
-                                />
+                            <core:Icon
+                                src="sap-icon://task"
+                                class="statIcon"
+                            />
+                            <VBox>
                                 <Text
-                                    id="assignedKpiLabel"
                                     text="Assigned"
-                                    class="technicianKpiLabel"
+                                    class="statLabel"
                                 />
-                            </HBox>
-                            <ObjectNumber
-                                id="assignedNumber"
-                                number="{dashboard>/assigned}"
-                                state="Information"
-                                class="technicianKpiNumber"
-                            />
-                            <Text
-                                id="assignedKpiDescription"
-                                text="Assigned and released work"
-                                class="technicianKpiDescription"
-                            />
-                        </VBox>
-
-                        <VBox
-                            id="inProgressKpiCard"
-                            class="technicianKpiCard technicianKpiOrange"
-                        >
-                            <HBox
-                                id="inProgressKpiHeading"
-                                alignItems="Center"
-                                class="technicianKpiHeading"
-                            >
-                                <core:Icon
-                                    id="inProgressKpiIcon"
-                                    src="sap-icon://process"
-                                    color="#C77700"
-                                    size="1.3rem"
+                                <Title
+                                    text="{dashboard>/assigned}"
+                                    level="H2"
+                                    class="statValue"
                                 />
                                 <Text
-                                    id="inProgressKpiLabel"
+                                    text="Assigned and released work"
+                                    class="statNote"
+                                />
+                            </VBox>
+                        </HBox>
+                        <HBox
+                            class="statCard statOrange"
+                            alignItems="Center"
+                        >
+                            <core:Icon
+                                src="sap-icon://process"
+                                class="statIcon"
+                            />
+                            <VBox>
+                                <Text
                                     text="In Progress"
-                                    class="technicianKpiLabel"
+                                    class="statLabel"
                                 />
-                            </HBox>
-                            <ObjectNumber
-                                id="inProgressNumber"
-                                number="{dashboard>/inProgress}"
-                                state="Warning"
-                                class="technicianKpiNumber"
-                            />
-                            <Text
-                                id="inProgressKpiDescription"
-                                text="Currently executing"
-                                class="technicianKpiDescription"
-                            />
-                        </VBox>
-
-                        <VBox
-                            id="completedKpiCard"
-                            class="technicianKpiCard technicianKpiGreen"
-                        >
-                            <HBox
-                                id="completedKpiHeading"
-                                alignItems="Center"
-                                class="technicianKpiHeading"
-                            >
-                                <core:Icon
-                                    id="completedKpiIcon"
-                                    src="sap-icon://accept"
-                                    color="#18864B"
-                                    size="1.3rem"
+                                <Title
+                                    text="{dashboard>/inProgress}"
+                                    level="H2"
+                                    class="statValue"
                                 />
                                 <Text
-                                    id="completedKpiLabel"
+                                    text="Currently executing"
+                                    class="statNote"
+                                />
+                            </VBox>
+                        </HBox>
+                        <HBox
+                            class="statCard statGreen"
+                            alignItems="Center"
+                        >
+                            <core:Icon
+                                src="sap-icon://accept"
+                                class="statIcon"
+                            />
+                            <VBox>
+                                <Text
                                     text="Completed"
-                                    class="technicianKpiLabel"
+                                    class="statLabel"
                                 />
-                            </HBox>
-                            <ObjectNumber
-                                id="completedNumber"
-                                number="{dashboard>/completed}"
-                                state="Success"
-                                class="technicianKpiNumber"
-                            />
-                            <Text
-                                id="completedKpiDescription"
-                                text="Completed and closed"
-                                class="technicianKpiDescription"
-                            />
-                        </VBox>
-
-                        <VBox
-                            id="totalKpiCard"
-                            class="technicianKpiCard technicianKpiPurple"
-                        >
-                            <HBox
-                                id="totalKpiHeading"
-                                alignItems="Center"
-                                class="technicianKpiHeading"
-                            >
-                                <core:Icon
-                                    id="totalKpiIcon"
-                                    src="sap-icon://bar-chart"
-                                    color="#7057A3"
-                                    size="1.3rem"
+                                <Title
+                                    text="{dashboard>/completed}"
+                                    level="H2"
+                                    class="statValue"
                                 />
                                 <Text
-                                    id="totalKpiLabel"
-                                    text="Total Work Orders"
-                                    class="technicianKpiLabel"
+                                    text="Completed and closed"
+                                    class="statNote"
                                 />
-                            </HBox>
-                            <ObjectNumber
-                                id="totalNumber"
-                                number="{dashboard>/total}"
-                                state="None"
-                                class="technicianKpiNumber"
+                            </VBox>
+                        </HBox>
+                        <HBox
+                            class="statCard statPurple"
+                            alignItems="Center"
+                        >
+                            <core:Icon
+                                src="sap-icon://bar-chart"
+                                class="statIcon"
+                            />
+                            <VBox>
+                                <Text
+                                    text="Total Work Orders"
+                                    class="statLabel"
+                                />
+                                <Title
+                                    text="{dashboard>/total}"
+                                    level="H2"
+                                    class="statValue"
+                                />
+                                <Text
+                                    text="All assigned work orders"
+                                    class="statNote"
+                                />
+                            </VBox>
+                        </HBox>
+                    </HBox>
+
+                    <Title
+                        text="Insights"
+                        level="H2"
+                        class="technicianSectionTitle"
+                    />
+
+                    <HBox
+                        renderType="Bare"
+                        class="insightRow"
+                    >
+                        <VBox class="insightCard insightBlue">
+                            <Title
+                                text="Work Orders by Status"
+                                level="H3"
                             />
                             <Text
-                                id="totalKpiDescription"
-                                text="All assigned work orders"
-                                class="technicianKpiDescription"
+                                text="Where your work stands"
+                                class="insightSub"
+                            />
+                            <core:HTML
+                                content="{dashboard>/donutHtml}"
+                                preferDOM="false"
+                            />
+                        </VBox>
+                        <VBox class="insightCard insightOrange">
+                            <Title
+                                text="Work Orders by Priority"
+                                level="H3"
+                            />
+                            <Text
+                                text="What needs attention first"
+                                class="insightSub"
+                            />
+                            <core:HTML
+                                content="{dashboard>/barsHtml}"
+                                preferDOM="false"
+                            />
+                        </VBox>
+                        <VBox class="insightCard insightGreen">
+                            <Title
+                                text="Completion Rate"
+                                level="H3"
+                            />
+                            <Text
+                                text="Your finished work orders"
+                                class="insightSub"
+                            />
+                            <core:HTML
+                                content="{dashboard>/gaugeHtml}"
+                                preferDOM="false"
                             />
                         </VBox>
                     </HBox>

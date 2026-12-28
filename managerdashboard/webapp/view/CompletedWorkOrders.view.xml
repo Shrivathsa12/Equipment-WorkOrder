@@ -274,8 +274,7 @@
                             <cells>
                                 <ObjectIdentifier
                                     id="completedOrderIdentifier"
-                                    title="{completed>orderNumber}"
-                                    text="{completed>ID}"
+                                    text="{completed>orderNumber}"
                                 />
                                 <Text
                                     id="completedOrderType"
