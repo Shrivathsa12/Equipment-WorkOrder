@@ -2,8 +2,9 @@ sap.ui.define([
     "sap/ui/core/mvc/Controller",
     "sap/ui/model/json/JSONModel",
     "sap/m/MessageToast",
-    "sap/m/MessageBox"
-], function (Controller, JSONModel, MessageToast, MessageBox) {
+    "sap/m/MessageBox",
+    "maintanceplanner/util/Charts"
+], function (Controller, JSONModel, MessageToast, MessageBox, Charts) {
     "use strict";
 
     return Controller.extend("maintanceplanner.controller.PlannerDashboard", {
@@ -19,9 +20,8 @@ sap.ui.define([
                 converted: 0,
                 rejected: 0,
                 recentRequests: [],
-                donutHtml: "<div></div>",
-                barsHtml: "<div></div>",
-                gaugeHtml: "<div></div>"
+                statusData: [],
+                priorityData: []
             });
 
             this.getView().setModel(oDashboardModel, "dashboard");
@@ -151,26 +151,16 @@ sap.ui.define([
                     };
                 }.bind(this));
 
-            var countPriority = function (sPriority) {
-                return aRequests.filter(function (o) {
-                    return (o.priority || o.requestedPriority) === sPriority;
-                }).length;
-            };
+            // Some requests only have requestedPriority
+            var aPriorityRows = aRequests.map(function (o) {
+                return { priority: o.priority || o.requestedPriority };
+            });
 
             oDashboardModel.setData({
-                donutHtml: this._donut([
-                    ["Submitted", iSubmitted, "#e76500"],
-                    ["Under Review", iUnderReview, "#0070f2"],
-                    ["Converted", iConverted, "#30914c"],
-                    ["Rejected", iRejected, "#cc1919"]
-                ]),
-                barsHtml: this._bars([
-                    ["Critical", countPriority("Critical"), "#cc1919"],
-                    ["High", countPriority("High"), "#e76500"],
-                    ["Medium", countPriority("Medium"), "#0070f2"],
-                    ["Low", countPriority("Low"), "#30914c"]
-                ]),
-                gaugeHtml: this._gauge(iConverted, aRequests.length),
+                statusData: Charts.count(aRequests, "status",
+                    ["Submitted", "UnderReview", "Converted", "Rejected"]),
+                priorityData: Charts.count(aPriorityRows, "priority",
+                    ["Critical", "High", "Medium", "Low"]),
                 totalRequests: aRequests.length,
                 pendingReview: iSubmitted + iUnderReview,
                 criticalRequests: iCritical,
@@ -181,53 +171,6 @@ sap.ui.define([
                 rejected: iRejected,
                 recentRequests: aRecentRequests
             });
-        },
-
-        // Donut with the total in the middle and a legend below
-        _donut: function (aData) {
-            var iTotal = aData.reduce(function (i, d) { return i + d[1]; }, 0);
-            var fStart = 0;
-            var sArcs = "";
-            var sLegend = "";
-
-            aData.forEach(function (d) {
-                var fShare = iTotal ? d[1] / iTotal * 100 : 0;
-                sArcs += '<circle cx="80" cy="80" r="56" fill="none" stroke="' + d[2] +
-                    '" stroke-width="22" pathLength="100" stroke-dasharray="' + fShare + ' ' + (100 - fShare) +
-                    '" stroke-dashoffset="' + (-fStart) + '" transform="rotate(-90 80 80)"/>';
-                sLegend += '<div class="chartLegendRow"><span><i style="background:' + d[2] + '"></i>' +
-                    d[0] + '</span><b>' + d[1] + '</b></div>';
-                fStart += fShare;
-            });
-
-            return '<div class="chartArea"><svg width="160" height="160" viewBox="0 0 160 160">' +
-                '<circle cx="80" cy="80" r="56" fill="none" stroke="#e5eaf0" stroke-width="22"/>' + sArcs +
-                '<text x="80" y="89" text-anchor="middle" class="chartCentre">' + iTotal + '</text></svg>' +
-                '<div class="chartLegend">' + sLegend + '</div></div>';
-        },
-
-        // Vertical columns
-        _bars: function (aData) {
-            var iMax = Math.max.apply(null, aData.map(function (d) { return d[1]; }).concat(1));
-            var sBars = aData.map(function (d) {
-                return '<div class="chartColumn"><b>' + d[1] + '</b><div style="height:' +
-                    Math.max(d[1] / iMax * 130, 3) + 'px;background:' + d[2] + '"></div><span>' +
-                    d[0] + '</span></div>';
-            }).join("");
-
-            return '<div class="chartArea"><div class="chartColumns">' + sBars + '</div></div>';
-        },
-
-        // Half-circle gauge
-        _gauge: function (iDone, iTotal) {
-            var iRate = iTotal ? Math.round(iDone / iTotal * 100) : 0;
-            var sPath = '<path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke-width="28" ';
-
-            return '<div class="chartArea"><svg width="220" height="128" viewBox="0 0 200 116">' +
-                sPath + 'stroke="#e5eaf0"/>' +
-                sPath + 'stroke="#30914c" pathLength="100" stroke-dasharray="' + iRate + ' 100"/>' +
-                '<text x="100" y="100" text-anchor="middle" class="chartCentre">' + iRate + '%</text></svg>' +
-                '<div class="insightSub">' + iDone + ' of ' + iTotal + ' requests converted</div></div>';
         },
 
         _getPriorityState: function (sPriority) {

@@ -1,11 +1,11 @@
-
 sap.ui.define([
     "sap/ui/core/mvc/Controller",
     "sap/ui/model/json/JSONModel",
     "sap/ui/model/Filter",
     "sap/ui/model/FilterOperator",
-    "sap/m/MessageBox"
-], function (Controller, JSONModel, Filter, FilterOperator, MessageBox) {
+    "sap/m/MessageBox",
+    "technicianboard/util/Charts"
+], function (Controller, JSONModel, Filter, FilterOperator, MessageBox, Charts) {
     "use strict";
 
     return Controller.extend("technicianboard.controller.technician", {
@@ -17,9 +17,8 @@ sap.ui.define([
                 inProgress: 0,
                 completed: 0,
                 total: 0,
-                donutHtml: "<div></div>",
-                barsHtml: "<div></div>",
-                gaugeHtml: "<div></div>"
+                statusData: [],
+                priorityData: []
             });
 
             this.getView().setModel(oDashboardModel, "dashboard");
@@ -94,26 +93,20 @@ sap.ui.define([
                         oOrder.status === "Closed";
                 }).length;
 
-                var countPriority = function (sPriority) {
-                    return aWorkOrders.filter(function (oOrder) {
-                        return oOrder.priority === sPriority;
-                    }).length;
-                };
+                // Group statuses the same way as the cards
+                var aStatusRows = aWorkOrders.map(function (oOrder) {
+                    var oGroups = {
+                        Assigned: "Assigned", Released: "Assigned", InProgress: "InProgress",
+                        Completed: "Completed", Closed: "Completed"
+                    };
+                    return { status: oGroups[oOrder.status] || "Other" };
+                });
 
                 oDashboardModel.setData({
-                    donutHtml: this._donut([
-                        ["Assigned", iAssigned, "#0070f2"],
-                        ["In Progress", iInProgress, "#e76500"],
-                        ["Completed", iCompleted, "#30914c"],
-                        ["Other", aWorkOrders.length - iAssigned - iInProgress - iCompleted, "#7c3aed"]
-                    ]),
-                    barsHtml: this._bars([
-                        ["Critical", countPriority("Critical"), "#cc1919"],
-                        ["High", countPriority("High"), "#e76500"],
-                        ["Medium", countPriority("Medium"), "#0070f2"],
-                        ["Low", countPriority("Low"), "#30914c"]
-                    ]),
-                    gaugeHtml: this._gauge(iCompleted, aWorkOrders.length),
+                    statusData: Charts.count(aStatusRows, "status",
+                        ["Assigned", "InProgress", "Completed", "Other"]),
+                    priorityData: Charts.count(aWorkOrders, "priority",
+                        ["Critical", "High", "Medium", "Low"]),
                     items: aWorkOrders,
                     assigned: iAssigned,
                     inProgress: iInProgress,
@@ -137,53 +130,6 @@ sap.ui.define([
 
                 oView.setBusy(false);
             }
-        },
-
-        // Donut with the total in the middle and a legend below
-        _donut: function (aData) {
-            var iTotal = aData.reduce(function (i, d) { return i + d[1]; }, 0);
-            var fStart = 0;
-            var sArcs = "";
-            var sLegend = "";
-
-            aData.forEach(function (d) {
-                var fShare = iTotal ? d[1] / iTotal * 100 : 0;
-                sArcs += '<circle cx="80" cy="80" r="56" fill="none" stroke="' + d[2] +
-                    '" stroke-width="22" pathLength="100" stroke-dasharray="' + fShare + ' ' + (100 - fShare) +
-                    '" stroke-dashoffset="' + (-fStart) + '" transform="rotate(-90 80 80)"/>';
-                sLegend += '<div class="chartLegendRow"><span><i style="background:' + d[2] + '"></i>' +
-                    d[0] + '</span><b>' + d[1] + '</b></div>';
-                fStart += fShare;
-            });
-
-            return '<div class="chartArea"><svg width="160" height="160" viewBox="0 0 160 160">' +
-                '<circle cx="80" cy="80" r="56" fill="none" stroke="#e5eaf0" stroke-width="22"/>' + sArcs +
-                '<text x="80" y="89" text-anchor="middle" class="chartCentre">' + iTotal + '</text></svg>' +
-                '<div class="chartLegend">' + sLegend + '</div></div>';
-        },
-
-        // Vertical columns
-        _bars: function (aData) {
-            var iMax = Math.max.apply(null, aData.map(function (d) { return d[1]; }).concat(1));
-            var sBars = aData.map(function (d) {
-                return '<div class="chartColumn"><b>' + d[1] + '</b><div style="height:' +
-                    Math.max(d[1] / iMax * 130, 3) + 'px;background:' + d[2] + '"></div><span>' +
-                    d[0] + '</span></div>';
-            }).join("");
-
-            return '<div class="chartArea"><div class="chartColumns">' + sBars + '</div></div>';
-        },
-
-        // Half-circle gauge
-        _gauge: function (iDone, iTotal) {
-            var iRate = iTotal ? Math.round(iDone / iTotal * 100) : 0;
-            var sPath = '<path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke-width="28" ';
-
-            return '<div class="chartArea"><svg width="220" height="128" viewBox="0 0 200 116">' +
-                sPath + 'stroke="#e5eaf0"/>' +
-                sPath + 'stroke="#30914c" pathLength="100" stroke-dasharray="' + iRate + ' 100"/>' +
-                '<text x="100" y="100" text-anchor="middle" class="chartCentre">' + iRate + '%</text></svg>' +
-                '<div class="insightSub">' + iDone + ' of ' + iTotal + ' work orders completed</div></div>';
         },
 
         onFilterWorkOrders: function () {

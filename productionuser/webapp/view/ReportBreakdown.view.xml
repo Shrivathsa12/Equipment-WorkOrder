@@ -194,7 +194,7 @@
                                 required="true"
                             />
 
-                            <Select
+                            <!--  <Select
                                 id="prioritySelect"
                                 selectedKey="{form>/requestedPriority}"
                                 width="100%"
@@ -215,7 +215,20 @@
                                     key="Critical"
                                     text="Critical"
                                 />
-                            </Select>
+                            </Select> -->
+
+                            <MultiComboBox
+                            
+                                items="{multicombo>/items}"
+                                id="prioritySelect"
+                                selectedKey="{form>/requestedPriority}"
+                                width="100%"
+                            >
+                                <core:Item
+                                    key="{multicombo>key}"
+                                    text="{multicombo>text}"
+                                />
+                            </MultiComboBox>
 
                             <Label
                                 id="safetyImpactLabel"

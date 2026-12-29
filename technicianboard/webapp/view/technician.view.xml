@@ -3,6 +3,7 @@
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
     xmlns:core="sap.ui.core"
+    xmlns:chart="technicianboard.util"
 >
     <Page
         id="technicianPage"
@@ -277,9 +278,9 @@
                                 text="Where your work stands"
                                 class="insightSub"
                             />
-                            <core:HTML
-                                content="{dashboard>/donutHtml}"
-                                preferDOM="false"
+                            <chart:Charts
+                                type="donut"
+                                data="{dashboard>/statusData}"
                             />
                         </VBox>
                         <VBox class="insightCard insightOrange">
@@ -291,9 +292,9 @@
                                 text="What needs attention first"
                                 class="insightSub"
                             />
-                            <core:HTML
-                                content="{dashboard>/barsHtml}"
-                                preferDOM="false"
+                            <chart:Charts
+                                type="column"
+                                data="{dashboard>/priorityData}"
                             />
                         </VBox>
                         <VBox class="insightCard insightGreen">
@@ -305,9 +306,11 @@
                                 text="Your finished work orders"
                                 class="insightSub"
                             />
-                            <core:HTML
-                                content="{dashboard>/gaugeHtml}"
-                                preferDOM="false"
+                            <chart:Charts
+                                type="gauge"
+                                value="{dashboard>/completed}"
+                                total="{dashboard>/total}"
+                                text="{dashboard>/completed} of {dashboard>/total} work orders completed"
                             />
                         </VBox>
                     </HBox>

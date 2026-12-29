@@ -709,3 +709,60 @@
     width: 34px;
     border-radius: 4px 4px 0 0;
 }
+
+
+
+/* ---------- UI5 CHART CONTROLS ---------- */
+
+.chartDonut {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 134px;
+    height: 134px;
+    margin: 13px 0;
+    border-radius: 50%;
+}
+
+.chartHole {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.chartGauge {
+    position: relative;
+    width: 207px;
+    height: 104px;
+    overflow: hidden;
+}
+
+.chartGaugeRing {
+    width: 207px;
+    height: 207px;
+    border-radius: 50%;
+}
+
+.chartGaugeHole {
+    position: absolute;
+    left: 31px;
+    top: 31px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    width: 145px;
+    height: 145px;
+    padding-top: 38px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 26px;
+    font-weight: 700;
+}

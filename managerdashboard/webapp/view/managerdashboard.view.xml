@@ -4,6 +4,7 @@
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
     xmlns:core="sap.ui.core"
+    xmlns:chart="managerdashboard.util"
 >
     <Page
         id="managerDashboardPage"
@@ -316,9 +317,9 @@
                                 text="Where your work orders stand"
                                 class="insightSub"
                             />
-                            <core:HTML
-                                content="{manager>/donutHtml}"
-                                preferDOM="false"
+                            <chart:Charts
+                                type="donut"
+                                data="{manager>/statusData}"
                             />
                         </VBox>
                         <VBox class="insightCard insightOrange">
@@ -330,9 +331,9 @@
                                 text="Approved, pending and rejected"
                                 class="insightSub"
                             />
-                            <core:HTML
-                                content="{manager>/barsHtml}"
-                                preferDOM="false"
+                            <chart:Charts
+                                type="column"
+                                data="{manager>/approvalData}"
                             />
                         </VBox>
                         <VBox class="insightCard insightGreen">
@@ -344,9 +345,11 @@
                                 text="Share of your decisions that were approvals"
                                 class="insightSub"
                             />
-                            <core:HTML
-                                content="{manager>/gaugeHtml}"
-                                preferDOM="false"
+                            <chart:Charts
+                                type="gauge"
+                                value="{manager>/approvedWorkOrders}"
+                                total="{manager>/decided}"
+                                text="{manager>/approvedWorkOrders} of {manager>/decided} decisions approved"
                             />
                         </VBox>
                     </HBox>

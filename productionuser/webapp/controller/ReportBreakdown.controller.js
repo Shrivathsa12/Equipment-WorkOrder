@@ -24,6 +24,28 @@ sap.ui.define([
 
             this.getView().setModel(oFormModel, "form");
             this._aPhotos = [];
+
+            var multicombo = new JSONModel({
+                items: [{
+                    key: "1",
+                    text: "low"
+
+                },
+                {
+                    key: "2",
+                    text: "medium"
+                },
+                {
+                    key: "3",
+                    text: "high"
+                },
+                {
+                    key: "4",
+                    text: "critical"
+                }]
+            });
+
+            this.getView().setModel(multicombo, "multicombo");
         },
 
         onEquipmentChange: function (oEvent) {
