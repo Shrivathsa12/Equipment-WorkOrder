@@ -16,7 +16,8 @@
     "@cap-js/hana": "^3.2.0",
     "@sap_oss/alert-notification-client": "^1.14.0",
     "@sap/cds": "^10.2.2",
-    "@sap/xssec": "^4"
+    "@sap/xssec": "^4",
+    "node-cron": "^4.7.0"
   },
   "devDependencies": {
     "@cap-js/sqlite": "^3",

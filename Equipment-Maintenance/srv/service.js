@@ -1,5 +1,11 @@
 const cds = require('@sap/cds');
+
+const startPreventiveMaintenanceJob = require("./jobs/preventiveMaintenanceJob");
+
 const { sendCriticalBreakdownAlert, sendSLABreachAlert } = require("./alertNotification");
+
+let preventiveJobRunning = false;
+let preventiveJobScheduled = false;
 module.exports = cds.service.impl(async function () {
 
     const { EquipmentLocations, Equipment, MaintenancePlans, MaintenanceRequests, WorkOrders, WorkOrderOperations, Technicians, TechnicianAssignments, TimeConfirmations, SpareParts, PartConsumptions, DowntimeEvents, EquipmentReadings, MaintenanceDocuments } = this.entities;
@@ -469,6 +475,9 @@ module.exports = cds.service.impl(async function () {
 
         const orderNumber = `WO-${String(maxNumber + 1).padStart(4, "0")}`;
         const workOrderID = cds.utils.uuid();
+        const plannedEndDate = new Date(
+            new Date(plannedStartDate).getTime() + (12 * 60 * 60 * 1000)
+        ).toISOString();
 
         await INSERT.into(WorkOrders).entries({
             ID: workOrderID,
@@ -482,6 +491,7 @@ module.exports = cds.service.impl(async function () {
             status: "Created",
             approvalStatus: "NotRequired",
             plannedStartDate,
+            plannedEndDate,
             operations: [{
                 ID: cds.utils.uuid(),
                 sequenceNumber: 10,
@@ -502,63 +512,149 @@ module.exports = cds.service.impl(async function () {
 
 
 
-    // AUTOMATIC PREVENTIVE WORK ORDER GENERATION - JOB SCHEDULER
-    this.on("createPreventiveOrder", async (req) => {
-
-        const plans = await SELECT.from(MaintenancePlans)
-            .where({ isActive: true });
-
-        const createdOrders = [];
-        const skippedPlans = [];
-        const failedPlans = [];
-
-        for (const plan of plans) {
-            try {
-                const result = await createPreventiveOrderForPlan(plan.ID);
-
-                if (result.created) {
-                    createdOrders.push(result.workOrder);
-
-                    console.log(
-                        `[PM Scheduler] Created ${result.workOrder.orderNumber} for ${plan.planCode}`
-                    );
-                } else {
-                    skippedPlans.push({
+    /*     // AUTOMATIC PREVENTIVE WORK ORDER GENERATION - JOB SCHEDULER
+        this.on("createPreventiveOrder", async (req) => {
+    
+            const plans = await SELECT.from(MaintenancePlans)
+                .where({ isActive: true });
+    
+            const createdOrders = [];
+            const skippedPlans = [];
+            const failedPlans = [];
+    
+            for (const plan of plans) {
+                try {
+                    const result = await createPreventiveOrderForPlan(plan.ID);
+    
+                    if (result.created) {
+                        createdOrders.push(result.workOrder);
+    
+                        console.log(
+                            `[PM Scheduler] Created ${result.workOrder.orderNumber} for ${plan.planCode}`
+                        );
+                    } else {
+                        skippedPlans.push({
+                            planCode: plan.planCode,
+                            reason: result.reason
+                        });
+    
+                        console.log(
+                            `[PM Scheduler] Skipped ${plan.planCode}: ${result.reason}`
+                        );
+                    }
+    
+                } catch (error) {
+                    failedPlans.push({
                         planCode: plan.planCode,
-                        reason: result.reason
+                        error: error.message
                     });
-
-                    console.log(
-                        `[PM Scheduler] Skipped ${plan.planCode}: ${result.reason}`
+    
+                    console.error(
+                        `[PM Scheduler] Failed for ${plan.planCode}: ${error.message}`
                     );
                 }
-
-            } catch (error) {
-                failedPlans.push({
-                    planCode: plan.planCode,
-                    error: error.message
-                });
-
-                console.error(
-                    `[PM Scheduler] Failed for ${plan.planCode}: ${error.message}`
-                );
             }
+    
+            console.log(
+                `[PM Scheduler] Completed. ${createdOrders.length} preventive work order(s) created.`
+            );
+    
+            return {
+                totalPlans: plans.length,
+                createdCount: createdOrders.length,
+                skippedCount: skippedPlans.length,
+                failedCount: failedPlans.length,
+                createdOrders,
+                skippedPlans,
+                failedPlans
+            };
+        }); */
+
+    // Checks all active maintenance plans and creates preventive work orders for plans that are due.
+    async function runPreventiveMaintenanceJob() {
+
+        // Prevent overlapping executions
+        if (preventiveJobRunning) {
+            console.log("[PM Scheduler] Job already running. Skipping execution.");
+            return [];
         }
 
-        console.log(
-            `[PM Scheduler] Completed. ${createdOrders.length} preventive work order(s) created.`
-        );
+        preventiveJobRunning = true;
 
-        return {
-            totalPlans: plans.length,
-            createdCount: createdOrders.length,
-            skippedCount: skippedPlans.length,
-            failedCount: failedPlans.length,
-            createdOrders,
-            skippedPlans,
-            failedPlans
-        };
+        try {
+            console.log("[PM Scheduler] Starting preventive maintenance job");
+
+            const plans = await SELECT.from(MaintenancePlans)
+                .where({ isActive: true });
+
+            const createdOrders = [];
+            const skippedPlans = [];
+            const failedPlans = [];
+
+            for (const plan of plans) {
+                try {
+                    const result = await createPreventiveOrderForPlan(plan.ID);
+
+                    if (result.created) {
+                        createdOrders.push(result.workOrder);
+
+                        console.log("[PM Scheduler] Work Order Created:");
+                        console.log(JSON.stringify(result.workOrder, null, 2));
+
+                        console.log(
+                            `[PM Scheduler] Created ${result.workOrder.orderNumber} for ${plan.planCode}`
+                        );
+
+                    } else {
+                        skippedPlans.push({
+                            planCode: plan.planCode,
+                            reason: result.reason
+                        });
+
+                        console.log(
+                            `[PM Scheduler] Skipped ${plan.planCode}: ${result.reason}`
+                        );
+                    }
+
+                } catch (error) {
+                    failedPlans.push({
+                        planCode: plan.planCode,
+                        error: error.message
+                    });
+
+                    console.error(
+                        `[PM Scheduler] Failed for ${plan.planCode}: ${error.message}`
+                    );
+                }
+            }
+
+            console.log(
+                `[PM Scheduler] Completed. Total: ${plans.length}, Created: ${createdOrders.length}, Skipped: ${skippedPlans.length}, Failed: ${failedPlans.length}`
+            );
+
+            return createdOrders;
+
+        } finally {
+            preventiveJobRunning = false;
+        }
+    }
+
+    // Manual execution through OData action
+    this.on("createPreventiveOrder", async () => {
+        return runPreventiveMaintenanceJob();
     });
+
+    // Automatic execution through cron
+    if (!preventiveJobScheduled) {
+        preventiveJobScheduled = true;
+
+        startPreventiveMaintenanceJob(async () => {
+            await cds.tx(async () => {
+                await runPreventiveMaintenanceJob();
+            });
+        });
+    }
+    
 
 
 
