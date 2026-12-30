@@ -18,5 +18,5 @@ module.exports = function startPreventiveMaintenanceJob(runJob) {
         }
     );
 
-    console.log("[PM Scheduler] Scheduled daily at 6:00 AM IST");
+    //console.log("[PM Scheduler] Scheduled daily at 6:00 AM IST");
 };

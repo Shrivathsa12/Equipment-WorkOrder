@@ -2,6 +2,8 @@ const cds = require('@sap/cds');
 
 const startPreventiveMaintenanceJob = require("./jobs/preventiveMaintenanceJob");
 
+const { sendPreventiveWorkOrderEmail } = require("./emailService");
+
 const { sendCriticalBreakdownAlert, sendSLABreachAlert } = require("./alertNotification");
 
 let preventiveJobRunning = false;
@@ -502,8 +504,31 @@ module.exports = cds.service.impl(async function () {
             }]
         });
 
-        const workOrder = await SELECT.one.from(WorkOrders).where({ ID: workOrderID });
+        const workOrder = await SELECT.one.from(WorkOrders)
+            .where({ ID: workOrderID });
 
+        const equipmentDetails = await SELECT.one.from(Equipment)
+            .columns("equipmentCode")
+            .where({ ID: workOrder.equipment_ID });
+
+        const planDetails = await SELECT.one.from(MaintenancePlans)
+            .columns("planCode")
+            .where({ ID: workOrder.maintenancePlan_ID });
+
+        const emailWorkOrder = {
+            ...workOrder,
+            equipmentCode: equipmentDetails?.equipmentCode || "Not available",
+            planCode: planDetails?.planCode || "Not available"
+        };
+
+        try {
+            await sendPreventiveWorkOrderEmail(emailWorkOrder);
+        } catch (error) {
+            console.error(
+                `[Email] Failed for ${workOrder.orderNumber}:`,
+                error.message
+            );
+        }
         return {
             created: true,
             workOrder

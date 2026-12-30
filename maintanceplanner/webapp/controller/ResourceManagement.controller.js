@@ -178,7 +178,7 @@ sap.ui.define([
                 name: oForm.name.trim(),
                 email: sEmail.toLowerCase(),
                 skill: oForm.skill.trim() || null,
-                isActive: Boolean(oForm.isActive)
+                isActive: oForm.isActive === true || oForm.isActive === "true"
             };
 
             try {
@@ -190,14 +190,14 @@ sap.ui.define([
 
                     await oContext.created();
                 } else {
-                    await Promise.all([
-                        this._oTechnicianContext.setProperty("name", oPayload.name),
-                        this._oTechnicianContext.setProperty("email", oPayload.email),
-                        this._oTechnicianContext.setProperty("skill", oPayload.skill),
-                        this._oTechnicianContext.setProperty("isActive", oPayload.isActive)
-                    ]);
+                    const oContext = this._oTechnicianContext;
 
-                    await oModel.submitBatch("$auto");
+                    await Promise.all([
+                        oContext.setProperty("name", oPayload.name),
+                        oContext.setProperty("email", oPayload.email),
+                        oContext.setProperty("skill", oPayload.skill),
+                        oContext.setProperty("isActive", oPayload.isActive)
+                    ]);
                 }
 
                 const oDialog = await this._getTechnicianDialog();

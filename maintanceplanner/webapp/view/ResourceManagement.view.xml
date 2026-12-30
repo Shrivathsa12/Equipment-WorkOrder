@@ -132,8 +132,8 @@
 
                                             <ObjectStatus
                                                 id="technicianStatus"
-                                                text="{= ${isActive} ? 'Active' : 'Inactive' }"
-                                                state="{= ${isActive} ? 'Success' : 'Error' }"
+                                                text="{= ${path: 'isActive', targetType: 'any'} ? 'Active' : 'Inactive' }"
+                                                state="{= ${path: 'isActive', targetType: 'any'} ? 'Success' : 'Error' }"
                                             />
 
                                             <Button
