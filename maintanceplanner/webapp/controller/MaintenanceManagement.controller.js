@@ -1,4 +1,3 @@
-
 sap.ui.define([
     "sap/ui/core/mvc/Controller",
     "sap/ui/model/json/JSONModel",
@@ -235,7 +234,15 @@ sap.ui.define([
             var oModel = this.getOwnerComponent().getModel();
 
             try {
-                var oBinding = oModel.bindList("/EquipmentLocations");
+                var oBinding = oModel.bindList(
+                    "/EquipmentLocations",
+                    null,
+                    null,
+                    null,
+                    {
+                        $expand: "parentLocation"
+                    }
+                );
 
                 var aContexts = await oBinding.requestContexts(0, 1000);
 
@@ -735,6 +742,53 @@ sap.ui.define([
             return "EQ-" + String(iMaxCode + 1).padStart(3, "0");
         },
 
+        // Parent dropdown lists (first entry means "no parent")
+
+        _setEquipmentParentOptions: function (sOwnId) {
+            var aOptions = this._aEquipment.filter(function (oEquipment) {
+                return oEquipment.ID !== sOwnId;
+            }).map(function (oEquipment) {
+                return {
+                    ID: oEquipment.ID,
+                    label: oEquipment.equipmentCode + " - " + oEquipment.equipmentName
+                };
+            });
+
+            aOptions.unshift({ ID: "", label: "No Parent Equipment" });
+            this.getView().getModel("equipment").setProperty("/parentOptions", aOptions);
+        },
+
+        _setLocationParentOptions: function (sOwnId) {
+            var mParent = {};
+
+            this._aLocations.forEach(function (oLocation) {
+                mParent[oLocation.ID] = oLocation.parentLocation_ID;
+            });
+
+            // Leave out the location itself and everything below it
+            var aOptions = this._aLocations.filter(function (oLocation) {
+                var sId = oLocation.ID;
+                var mSeen = {};
+
+                while (sId && !mSeen[sId]) {
+                    if (sId === sOwnId) {
+                        return false;
+                    }
+                    mSeen[sId] = true;
+                    sId = mParent[sId];
+                }
+                return true;
+            }).map(function (oLocation) {
+                return {
+                    ID: oLocation.ID,
+                    label: oLocation.locationCode + " - " + oLocation.locationName
+                };
+            });
+
+            aOptions.unshift({ ID: "", label: "No Parent Location" });
+            this.getView().getModel("locations").setProperty("/parentOptions", aOptions);
+        },
+
         // Create Equipment
 
         onCreateEquipment: async function () {
@@ -743,19 +797,27 @@ sap.ui.define([
             try {
                 await this._loadEquipment();
 
+                this._setEquipmentParentOptions(null);
+
+                var sEquipmentCode = this._getNextEquipmentCode();
+
+                // Example: EQ-006 gives SN-2026-006
+                var sSerialNumber = "SN-" + new Date().getFullYear() + "-" +
+                    sEquipmentCode.replace("EQ-", "");
+
                 oFormModel.setData({
                     dialogTitle: "Create Equipment",
                     ID: null,
-                    equipmentCode: this._getNextEquipmentCode(),
+                    equipmentCode: sEquipmentCode,
                     equipmentName: "",
                     description: "",
                     manufacturer: "",
-                    serialNumber: "",
+                    serialNumber: sSerialNumber,
                     criticality: "Medium",
                     location_ID: "",
                     parentEquipment_ID: "",
                     warrantyEndDate: "",
-                    meterUnit: "",
+                    meterUnit: "Hours",
                     currentReading: "",
                     mode: "Create"
                 });
@@ -779,6 +841,8 @@ sap.ui.define([
 
             var oFormModel = this.getView().getModel("equipmentForm");
 
+            this._setEquipmentParentOptions(oEquipment.ID);
+
             oFormModel.setData({
                 dialogTitle: "Edit Equipment",
                 ID: oEquipment.ID,
@@ -791,7 +855,7 @@ sap.ui.define([
                 location_ID: oEquipment.location_ID,
                 parentEquipment_ID: oEquipment.parentEquipment_ID || "",
                 warrantyEndDate: oEquipment.warrantyEndDate || "",
-                meterUnit: oEquipment.meterUnit || "",
+                meterUnit: "Hours",
                 currentReading: oEquipment.currentReading ?? "",
                 mode: "Edit"
             });
@@ -971,6 +1035,8 @@ sap.ui.define([
         },
 
         onCreateLocation: async function () {
+            this._setLocationParentOptions(null);
+
             this.getView().getModel("locationForm").setData({
                 dialogTitle: "Create Location",
                 ID: null,
@@ -988,6 +1054,8 @@ sap.ui.define([
             var oLocation = oEvent.getSource()
                 .getBindingContext("locations")
                 .getObject();
+
+            this._setLocationParentOptions(oLocation.ID);
 
             this.getView().getModel("locationForm").setData({
                 dialogTitle: "Edit Location",

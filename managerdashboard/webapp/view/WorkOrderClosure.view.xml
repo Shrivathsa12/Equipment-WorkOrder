@@ -195,7 +195,7 @@
                         <ObjectIdentifier
                             id="selectedClosureOrder"
                             title="{closure>/selected/orderNumber}"
-                            text="{closure>/selected/ID}"
+                            text="{closure>/selected/orderType}"
                             class="sapUiTinyMarginBottom"
                         />
 
@@ -211,7 +211,6 @@
                             id="closureCodeSelect"
                             width="100%"
                             selectedKey="{closure>/closureCode}"
-                            forceSelection="false"
                         >
                             <items>
                                 <core:Item

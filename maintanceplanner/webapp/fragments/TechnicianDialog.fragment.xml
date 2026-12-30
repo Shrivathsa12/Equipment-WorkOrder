@@ -43,6 +43,7 @@
                 <Label
                     id="technicianDialogEmailLabel"
                     text="Email"
+                    required="true"
                 />
 
                 <Input
@@ -50,6 +51,8 @@
                     value="{technicianForm>/email}"
                     type="Email"
                     maxLength="255"
+                    valueState="None"
+                    valueStateText="Enter a valid email address."
                 />
 
                 <Label

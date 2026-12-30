@@ -151,10 +151,32 @@ sap.ui.define([
                 return;
             }
 
+            const sEmail = (oForm.email || "").trim();
+
+            const sEmailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+            if (!sEmail) {
+                MessageBox.warning("Technician email is required.");
+                return;
+            }
+
+            if (!sEmailPattern.test(sEmail)) {
+                MessageBox.error(
+                    "Invalid email format. Example: technician@gmail.com"
+                );
+                this.byId("technicianDialogEmailInput").setValueState("Error");
+                this.byId("technicianDialogEmailInput").setValueStateText(
+                    "Enter a valid email address."
+                );
+                return;
+            }
+
+            this.byId("technicianDialogEmailInput").setValueState("None");
+
             const oPayload = {
                 userId: oForm.userId.trim(),
                 name: oForm.name.trim(),
-                email: oForm.email.trim() || null,
+                email: sEmail.toLowerCase(),
                 skill: oForm.skill.trim() || null,
                 isActive: Boolean(oForm.isActive)
             };
@@ -168,25 +190,12 @@ sap.ui.define([
 
                     await oContext.created();
                 } else {
-                    this._oTechnicianContext.setProperty(
-                        "name",
-                        oPayload.name
-                    );
-
-                    this._oTechnicianContext.setProperty(
-                        "email",
-                        oPayload.email
-                    );
-
-                    this._oTechnicianContext.setProperty(
-                        "skill",
-                        oPayload.skill
-                    );
-
-                    this._oTechnicianContext.setProperty(
-                        "isActive",
-                        oPayload.isActive
-                    );
+                    await Promise.all([
+                        this._oTechnicianContext.setProperty("name", oPayload.name),
+                        this._oTechnicianContext.setProperty("email", oPayload.email),
+                        this._oTechnicianContext.setProperty("skill", oPayload.skill),
+                        this._oTechnicianContext.setProperty("isActive", oPayload.isActive)
+                    ]);
 
                     await oModel.submitBatch("$auto");
                 }

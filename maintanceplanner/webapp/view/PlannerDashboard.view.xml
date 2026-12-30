@@ -102,6 +102,15 @@
                             press=".onOpenMaintenanceManagement"
                         />
                         <Button
+                            id="plannerWorkOrderMonitoringNav"
+                            text="Work Order Monitoring"
+                            icon="sap-icon://monitor-payments"
+                            type="Transparent"
+                            width="100%"
+                            class="plannerNavButton"
+                            press=".onOpenWorkOrderMonitoring"
+                        />
+                        <Button
                             id="resourceManagementNavigationButton"
                             text="Resource Management"
                             icon="sap-icon://employee"
@@ -117,16 +126,6 @@
                             type="Transparent"
                             class="plannerNavButton"
                             press=".onNavigateToMaintenanceControlCenter"
-                        />
-
-                        <Button
-                            id="plannerWorkOrderMonitoringNav"
-                            text="Work Order Monitoring"
-                            icon="sap-icon://monitor-payments"
-                            type="Transparent"
-                            width="100%"
-                            class="plannerNavButton"
-                            press=".onOpenWorkOrderMonitoring"
                         />
                     </VBox>
 

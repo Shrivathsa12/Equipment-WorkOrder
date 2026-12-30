@@ -1113,3 +1113,115 @@
     font-size: 26px;
     font-weight: 700;
 }
+
+
+/* ===== Work Order Monitoring ===== */
+
+.womPage {
+    padding: 1.25rem 1.5rem;
+}
+
+.womHeader {
+    background: linear-gradient(135deg, #0a4f9e, #1b7fd6);
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+}
+
+.womHeader .sapMTitle,
+.womHeader .sapMText {
+    color: #ffffff;
+}
+
+.womPage .womSectionTitle {
+    margin: 1.25rem 0 0.75rem;
+}
+
+/* Summary cards: 4 in a row */
+.womCards {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.womPage .womCard {
+    position: relative;
+    background: #ffffff;
+    border-left: 0.3rem solid var(--wom);
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    padding: 0.9rem 1rem;
+}
+
+.womCard .sapMText {
+    color: #556b82;
+}
+
+.womCard .sapMTitle {
+    color: var(--wom);
+    font-size: 1.75rem;
+    margin-top: 0.25rem;
+}
+
+/* icon in the top-right corner (UI5 wraps it in a flex item) */
+.womPage .womCard>.sapMFlexItem:last-child {
+    position: absolute;
+    top: 0.9rem;
+    right: 1rem;
+}
+
+.womCard .womCardIcon {
+    font-size: 1.5rem;
+    color: var(--wom);
+}
+
+.womBlue {
+    --wom: #0a6ed1;
+}
+
+.womGrey {
+    --wom: #5b738b;
+}
+
+.womPurple {
+    --wom: #7858c6;
+}
+
+.womTeal {
+    --wom: #07838f;
+}
+
+.womIndigo {
+    --wom: #3f51b5;
+}
+
+.womOrange {
+    --wom: #c35500;
+}
+
+.womRed {
+    --wom: #cc1919;
+}
+
+.womYellow {
+    --wom: #8d6700;
+}
+
+/* Work order list */
+.womPage .womPanel {
+    background: #ffffff;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    padding: 0 1rem 1rem;
+    margin-top: 1.25rem;
+}
+
+.womFilters {
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+@media (max-width: 900px) {
+    .womCards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

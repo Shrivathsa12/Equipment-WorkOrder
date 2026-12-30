@@ -8,13 +8,10 @@
         contentWidth="35rem"
         draggable="true"
         resizable="true"
+        class="sapUiContentPadding"
     >
         <content>
-            <VBox
-                id="equipmentDialogContent"
-                class="sapUiMediumMargin"
-                width="100%"
-            >
+            <VBox id="equipmentDialogContent">
                 <Label
                     id="equipmentDialogCodeLabel"
                     text="Equipment Code"
@@ -29,6 +26,7 @@
 
                 <Label
                     id="equipmentDialogNameLabel"
+                    class="sapUiSmallMarginTop"
                     text="Equipment Name"
                     required="true"
                 />
@@ -40,6 +38,7 @@
 
                 <Label
                     id="equipmentDialogDescriptionLabel"
+                    class="sapUiSmallMarginTop"
                     text="Description"
                 />
                 <TextArea
@@ -53,6 +52,7 @@
 
                 <Label
                     id="equipmentDialogManufacturerLabel"
+                    class="sapUiSmallMarginTop"
                     text="Manufacturer"
                 />
                 <Input
@@ -63,6 +63,7 @@
 
                 <Label
                     id="equipmentDialogSerialNumberLabel"
+                    class="sapUiSmallMarginTop"
                     text="Serial Number"
                 />
                 <Input
@@ -73,6 +74,7 @@
 
                 <Label
                     id="equipmentDialogCriticalityLabel"
+                    class="sapUiSmallMarginTop"
                     text="Criticality"
                     required="true"
                 />
@@ -101,6 +103,7 @@
 
                 <Label
                     id="equipmentDialogLocationLabel"
+                    class="sapUiSmallMarginTop"
                     text="Equipment Location"
                     required="true"
                 />
@@ -109,6 +112,7 @@
                     selectedKey="{equipmentForm>/location_ID}"
                     enabled="{= ${equipmentForm>/mode} === 'Create' }"
                     items="{locations>/items}"
+                    forceSelection="false"
                     width="100%"
                 >
                     <core:Item
@@ -119,26 +123,24 @@
 
                 <Label
                     id="equipmentDialogParentLabel"
+                    class="sapUiSmallMarginTop"
                     text="Parent Equipment"
                 />
                 <Select
                     id="equipmentDialogParentSelect"
                     selectedKey="{equipmentForm>/parentEquipment_ID}"
-                    items="{equipment>/items}"
+                    items="{equipment>/parentOptions}"
                     width="100%"
                 >
                     <core:Item
-                        key=""
-                        text="No Parent Equipment"
-                    />
-                    <core:Item
                         key="{equipment>ID}"
-                        text="{equipment>equipmentCode} - {equipment>equipmentName}"
+                        text="{equipment>label}"
                     />
                 </Select>
 
                 <Label
                     id="equipmentDialogWarrantyLabel"
+                    class="sapUiSmallMarginTop"
                     text="Warranty End Date"
                 />
                 <DatePicker
@@ -151,16 +153,19 @@
 
                 <Label
                     id="equipmentDialogMeterUnitLabel"
+                    class="sapUiSmallMarginTop"
                     text="Meter Unit"
                 />
                 <Input
                     id="equipmentDialogMeterUnitInput"
                     value="{equipmentForm>/meterUnit}"
+                    editable="false"
                     width="100%"
                 />
 
                 <Label
                     id="equipmentDialogCurrentReadingLabel"
+                    class="sapUiSmallMarginTop"
                     text="Current Reading"
                 />
                 <Input

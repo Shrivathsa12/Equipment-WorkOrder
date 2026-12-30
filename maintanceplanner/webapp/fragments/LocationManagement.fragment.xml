@@ -9,13 +9,10 @@
         contentHeight="32rem"
         draggable="true"
         resizable="true"
+        class="sapUiContentPadding"
     >
         <content>
-            <VBox
-                id="locationManagementContent"
-                class="sapUiSmallMargin"
-                width="100%"
-            >
+            <VBox id="locationManagementContent">
                 <OverflowToolbar id="locationToolbar">
                     <Title
                         id="locationTableTitle"
@@ -36,7 +33,6 @@
 
                 <Table
                     id="locationsTable"
-                    width="100%"
                     items="{locations>/items}"
                     growing="true"
                     growingScrollToLoad="true"

@@ -177,6 +177,7 @@
                             <Label
                                 id="descriptionLabel"
                                 text="Problem Description"
+                                required="true"
                             />
 
                             <TextArea

@@ -28,7 +28,6 @@
                 columnsL="1"
                 columnsM="1"
                 singleContainerFullSize="true"
-                class="sapUiResponsiveMargin"
             >
                 <form:content>
                     <Label
@@ -41,7 +40,6 @@
                         id="locationCodeInput"
                         value="{locationForm>/locationCode}"
                         editable="false"
-                        width="100%"
                     />
 
                     <Label
@@ -54,7 +52,6 @@
                         id="locationNameInput"
                         value="{locationForm>/locationName}"
                         placeholder="Enter location name"
-                        width="100%"
                     />
 
                     <Label
@@ -65,17 +62,12 @@
                     <Select
                         id="parentLocationSelect"
                         selectedKey="{locationForm>/parentLocation_ID}"
-                        items="{locations>/items}"
+                        items="{locations>/parentOptions}"
                         width="100%"
                     >
                         <core:Item
-                            key=""
-                            text="No Parent Location"
-                        />
-
-                        <core:Item
                             key="{locations>ID}"
-                            text="{locations>locationCode} - {locations>locationName}"
+                            text="{locations>label}"
                         />
                     </Select>
                 </form:content>

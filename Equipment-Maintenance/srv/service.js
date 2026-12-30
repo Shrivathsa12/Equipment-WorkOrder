@@ -654,7 +654,7 @@ module.exports = cds.service.impl(async function () {
             });
         });
     }
-    
+
 
 
 
@@ -1505,6 +1505,18 @@ module.exports = cds.service.impl(async function () {
         }
 
         await validateEquipment(data.equipment_ID, req);
+        if (data.triggerType === "Meter") {
+            const equipment = await SELECT.one
+                .from(Equipment)
+                .columns("meterUnit")
+                .where({ ID: data.equipment_ID });
+
+            if (!equipment?.meterUnit?.trim()) {
+                return req.reject(
+                    "Meter unit must be configured for meter-based maintenance plans."
+                );
+            }
+        }
 
         if (!["Calendar", "Meter"].includes(data.triggerType)) {
             return req.reject("Trigger type must be Calendar or Meter.");
@@ -1729,6 +1741,7 @@ module.exports = cds.service.impl(async function () {
     this.before(["CREATE", "UPDATE"], "WorkOrders", async req => {
         const data = await getMergedData(WorkOrders, req);
 
+        // 1. Work order type validation
         if (
             !data.orderType ||
             !["Breakdown", "Corrective", "Preventive"].includes(data.orderType)
@@ -1736,7 +1749,8 @@ module.exports = cds.service.impl(async function () {
             return req.reject("Invalid work order type.");
         }
 
-        if (!data.title) {
+        // 2. Required field validations
+        if (!data.title?.trim()) {
             return req.reject("Work order title is required.");
         }
 
@@ -1744,6 +1758,33 @@ module.exports = cds.service.impl(async function () {
             return req.reject("Equipment is required.");
         }
 
+        await validateEquipment(data.equipment_ID, req);
+
+        // 3. Maintenance plan and equipment relationship
+        if (data.maintenancePlan_ID) {
+            const plan = await SELECT.one
+                .from(MaintenancePlans)
+                .columns("ID", "equipment_ID")
+                .where({ ID: data.maintenancePlan_ID });
+
+            if (!plan) {
+                return req.reject("Maintenance plan not found.");
+            }
+
+            if (plan.equipment_ID !== data.equipment_ID) {
+                return req.reject(
+                    "Selected maintenance plan does not belong to this equipment."
+                );
+            }
+
+            if (data.orderType !== "Preventive") {
+                return req.reject(
+                    "Maintenance plan can only be assigned to preventive work orders."
+                );
+            }
+        }
+
+        // 4. Priority validation
         if (
             data.priority &&
             !["Low", "Medium", "High", "Critical"].includes(data.priority)
@@ -1752,12 +1793,18 @@ module.exports = cds.service.impl(async function () {
         }
 
         if (
+            data.priorityScore !== null &&
             data.priorityScore !== undefined &&
-            (data.priorityScore < 0 || data.priorityScore > 100)
+            (
+                !Number.isInteger(Number(data.priorityScore)) ||
+                Number(data.priorityScore) < 0 ||
+                Number(data.priorityScore) > 100
+            )
         ) {
-            return req.reject("Priority score must be between 0 and 100.");
+            return req.reject("Priority score must be an integer between 0 and 100.");
         }
 
+        // 5. Planned date validation
         if (
             data.plannedStartDate &&
             !isValidDate(data.plannedStartDate)
@@ -1782,34 +1829,41 @@ module.exports = cds.service.impl(async function () {
             );
         }
 
+        // 6. Hours validation
         if (
+            data.plannedHours !== null &&
             data.plannedHours !== undefined &&
-            data.plannedHours < 0
+            !isPositiveNumber(data.plannedHours)
         ) {
-            return req.reject("Planned hours cannot be negative.");
+            return req.reject("Planned hours must be greater than zero.");
         }
 
         if (
+            data.actualHours !== null &&
             data.actualHours !== undefined &&
-            data.actualHours < 0
+            !isNonNegativeNumber(data.actualHours)
         ) {
             return req.reject("Actual hours cannot be negative.");
         }
 
+        // 7. Cost validation
         if (
+            data.estimatedCost !== null &&
             data.estimatedCost !== undefined &&
-            data.estimatedCost < 0
+            !isNonNegativeNumber(data.estimatedCost)
         ) {
             return req.reject("Estimated cost cannot be negative.");
         }
 
         if (
+            data.actualCost !== null &&
             data.actualCost !== undefined &&
-            data.actualCost < 0
+            !isNonNegativeNumber(data.actualCost)
         ) {
             return req.reject("Actual cost cannot be negative.");
         }
 
+        // 8. Approval status validation
         if (
             data.approvalStatus &&
             !["NotRequired", "Pending", "Approved", "Rejected"].includes(
@@ -1819,7 +1873,9 @@ module.exports = cds.service.impl(async function () {
             return req.reject("Invalid approval status.");
         }
 
+        // 9. CREATE validations
         if (req.event === "CREATE") {
+
             if (data.status && data.status !== "Created") {
                 return req.reject(
                     "New work orders must have Created status."
@@ -1856,8 +1912,8 @@ module.exports = cds.service.impl(async function () {
             }
 
             if (
-                (data.actualHours || 0) !== 0 ||
-                (data.actualCost || 0) !== 0
+                Number(data.actualHours || 0) !== 0 ||
+                Number(data.actualCost || 0) !== 0
             ) {
                 return req.reject(
                     "Actual hours and actual cost must be zero during creation."
@@ -1865,7 +1921,9 @@ module.exports = cds.service.impl(async function () {
             }
         }
 
+        // 10. UPDATE validations
         if (req.event === "UPDATE") {
+
             const protectedFields = [
                 "status",
                 "approvalStatus",
@@ -1902,6 +1960,20 @@ module.exports = cds.service.impl(async function () {
 
             const existing = await getExistingRecord(WorkOrders, req);
 
+            if (!existing) {
+                return req.reject("Work order not found.");
+            }
+
+            if (
+                existing.approvalStatus === "Approved" &&
+                req.data.estimatedCost !== undefined &&
+                Number(req.data.estimatedCost) !== Number(existing.estimatedCost)
+            ) {
+                return req.reject(
+                    "Estimated cost cannot be changed after manager approval."
+                );
+            }
+
             if (["Completed", "Closed"].includes(existing.status)) {
                 return req.reject(
                     "Completed or closed work orders cannot be modified."
@@ -1909,8 +1981,8 @@ module.exports = cds.service.impl(async function () {
             }
         }
 
-        // Prevent overlapping schedules for the same equipment
         if (data.plannedStartDate && data.plannedEndDate) {
+
             const newStart = new Date(data.plannedStartDate);
             const newEnd = new Date(data.plannedEndDate);
 
@@ -1925,17 +1997,15 @@ module.exports = cds.service.impl(async function () {
                 });
 
             const conflictingOrder = equipmentOrders.find(order => {
-                // Ignore the current work order during updates
+
                 if (order.ID === currentOrderID) {
                     return false;
                 }
 
-                // Ignore completed and closed work orders
                 if (["Completed", "Closed"].includes(order.status)) {
                     return false;
                 }
 
-                // Ignore work orders without valid schedule dates
                 if (
                     !isValidDate(order.plannedStartDate) ||
                     !isValidDate(order.plannedEndDate)
@@ -1946,7 +2016,6 @@ module.exports = cds.service.impl(async function () {
                 const existingStart = new Date(order.plannedStartDate);
                 const existingEnd = new Date(order.plannedEndDate);
 
-                // Check whether the two schedules overlap
                 return (
                     newStart < existingEnd &&
                     newEnd > existingStart
@@ -2072,46 +2141,86 @@ module.exports = cds.service.impl(async function () {
         }
     });
 
+    // TECHNICIANS - EMAIL VALIDATION
+    this.before(["CREATE", "UPDATE"], "Technicians", async req => {
+        requireRole(req, "MaintenancePlanner");
+
+        const data = await getMergedData(Technicians, req);
+
+        if (!data.email || typeof data.email !== "string") {
+            return req.reject(400, "Technician email is required.");
+        }
+
+        const email = data.email.trim().toLowerCase();
+
+        const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+        if (!emailPattern.test(email)) {
+            return req.reject(400, "Invalid email format. Example: technician@gmail.com");
+        }
+
+        req.data.email = email;
+    });
 
     // 6. TECHNICIAN ASSIGNMENTS
 
     this.before(["CREATE", "UPDATE"], "TechnicianAssignments", async req => {
+        // 1. Only Maintenance Planner can assign technicians
         requireRole(req, "MaintenancePlanner");
 
         const data = await getMergedData(TechnicianAssignments, req);
 
+        // 2. Required field validation
         if (!data.workOrder_ID || !data.technician_ID) {
             return req.reject("Work order and technician are required.");
         }
 
-        const workOrder = await SELECT.one.from(WorkOrders)
+        // 3. Validate work order
+        const workOrder = await SELECT.one
+            .from(WorkOrders)
             .where({ ID: data.workOrder_ID });
 
         if (!workOrder) {
             return req.reject("Work order not found.");
         }
 
+        // 4. Assignment allowed only before release
         if (!["Created", "Planned", "Assigned"].includes(workOrder.status)) {
             return req.reject(
                 "Technicians can only be assigned before work order release."
             );
         }
 
-        const technician = await SELECT.one.from(Technicians)
+        // 5. Manager approval validation
+        // Approval is required only when estimated cost exceeds 100000
+        if (Number(workOrder.estimatedCost || 0) > MANAGER_APPROVAL_LIMIT) {
+            if (workOrder.approvalStatus !== "Approved") {
+                return req.reject(
+                    "Manager approval is required before assigning a technician."
+                );
+            }
+        }
+
+        // 6. Validate technician
+        const technician = await SELECT.one
+            .from(Technicians)
             .where({ ID: data.technician_ID });
 
         if (!technician) {
             return req.reject("Technician not found.");
         }
 
+        // 7. Active technician validation
         if (technician.isActive !== true) {
             return req.reject("Inactive technicians cannot be assigned.");
         }
 
+        // 8. Lead technician validation
         if (typeof data.isLead !== "boolean") {
             return req.reject("isLead must be true or false.");
         }
 
+        // 9. Technician user ID validation
         if (
             data.technicianUserId &&
             data.technicianUserId !== technician.userId
@@ -2121,23 +2230,30 @@ module.exports = cds.service.impl(async function () {
             );
         }
 
+        // 10. Fetch existing assignments
         const existingAssignments = await SELECT.from(TechnicianAssignments)
             .where({ workOrder_ID: data.workOrder_ID });
 
-        if (existingAssignments.some(assignment =>
-            assignment.technician_ID === data.technician_ID &&
-            assignment.ID !== getRecordID(req)
-        )) {
+        const currentAssignmentID = getRecordID(req);
+
+        // 11. Prevent duplicate technician assignment
+        if (
+            existingAssignments.some(assignment =>
+                assignment.technician_ID === data.technician_ID &&
+                assignment.ID !== currentAssignmentID
+            )
+        ) {
             return req.reject(
                 "Technician is already assigned to this work order."
             );
         }
 
+        // 12. Only one lead technician per work order
         if (
             data.isLead &&
             existingAssignments.some(assignment =>
                 assignment.isLead === true &&
-                assignment.ID !== getRecordID(req)
+                assignment.ID !== currentAssignmentID
             )
         ) {
             return req.reject(

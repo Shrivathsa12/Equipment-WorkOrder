@@ -3,6 +3,7 @@
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
     xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout"
 >
     <Page
         id="sparePartConsumptionPage"
@@ -14,7 +15,6 @@
             <VBox
                 id="sparePartConsumptionContent"
                 class="sapUiMediumMargin"
-                width="100%"
             >
                 <Title
                     id="consumptionFormTitle"
@@ -22,110 +22,125 @@
                     level="H2"
                 />
 
-                <Label
-                    id="consumptionTechnicianLabel"
-                    text="Technician"
-                />
-
-                <Input
-                    id="consumptionTechnicianInput"
-                    value="{consumption>/technicianName}"
-                    editable="false"
-                    width="100%"
-                />
-
-                <Label
-                    id="consumptionWorkOrderLabel"
-                    text="Work Order"
-                    required="true"
+                <l:Grid
+                    id="consumptionFormGrid"
+                    defaultSpan="XL4 L4 M6 S12"
+                    hSpacing="1"
+                    vSpacing="1"
                     class="sapUiSmallMarginTop"
-                />
-
-                <Select
-                    id="consumptionWorkOrderSelect"
-                    width="100%"
-                    forceSelection="false"
-                    items="{consumption>/workOrders}"
-                    selectedKey="{consumption>/selectedWorkOrder}"
-                    change="onWorkOrderChange"
                 >
-                    <core:Item
-                        id="consumptionWorkOrderItem"
-                        key="{consumption>ID}"
-                        text="{consumption>orderNumber} - {consumption>title}"
-                    />
-                </Select>
+                    <VBox id="consumptionField1">
+                        <Label
+                            id="consumptionTechnicianLabel"
+                            text="Technician"
+                        />
 
-                <Label
-                    id="consumptionOperationLabel"
-                    text="Operation"
-                    required="true"
-                    class="sapUiSmallMarginTop"
-                />
+                        <Input
+                            id="consumptionTechnicianInput"
+                            value="{consumption>/technicianName}"
+                            editable="false"
+                            width="100%"
+                        />
+                    </VBox>
 
-                <Select
-                    id="consumptionOperationSelect"
-                    width="100%"
-                    forceSelection="false"
-                    items="{consumption>/operations}"
-                    selectedKey="{consumption>/selectedOperation}"
-                >
-                    <core:Item
-                        id="consumptionOperationItem"
-                        key="{consumption>ID}"
-                        text="{consumption>sequenceNumber} - {consumption>operationName}"
-                    />
-                </Select>
+                    <VBox id="consumptionField2">
+                        <Label
+                            id="consumptionWorkOrderLabel"
+                            text="Work Order"
+                            required="true"
+                        />
 
-                <Label
-                    id="consumptionSparePartLabel"
-                    text="Spare Part"
-                    required="true"
-                    class="sapUiSmallMarginTop"
-                />
+                        <Select
+                            id="consumptionWorkOrderSelect"
+                            width="100%"
+                            forceSelection="false"
+                            items="{consumption>/workOrders}"
+                            selectedKey="{consumption>/selectedWorkOrder}"
+                            change="onWorkOrderChange"
+                        >
+                            <core:Item
+                                id="consumptionWorkOrderItem"
+                                key="{consumption>ID}"
+                                text="{consumption>orderNumber} - {consumption>title}"
+                            />
+                        </Select>
+                    </VBox>
 
-                <Select
-                    id="consumptionSparePartSelect"
-                    width="100%"
-                    forceSelection="false"
-                    items="{consumption>/spareParts}"
-                    selectedKey="{consumption>/selectedSparePart}"
-                    change="onSparePartChange"
-                >
-                    <core:Item
-                        id="consumptionSparePartItem"
-                        key="{consumption>ID}"
-                        text="{consumption>partNumber} - {consumption>partName}"
-                    />
-                </Select>
+                    <VBox id="consumptionField3">
+                        <Label
+                            id="consumptionOperationLabel"
+                            text="Operation"
+                            required="true"
+                        />
 
-                <Label
-                    id="consumptionStockLabel"
-                    text="Available Stock"
-                    class="sapUiSmallMarginTop"
-                />
+                        <Select
+                            id="consumptionOperationSelect"
+                            width="100%"
+                            forceSelection="false"
+                            items="{consumption>/operations}"
+                            selectedKey="{consumption>/selectedOperation}"
+                        >
+                            <core:Item
+                                id="consumptionOperationItem"
+                                key="{consumption>ID}"
+                                text="{consumption>sequenceNumber} - {consumption>operationName}"
+                            />
+                        </Select>
+                    </VBox>
 
-                <Input
-                    id="consumptionStockInput"
-                    value="{consumption>/availableStock}"
-                    editable="false"
-                    width="100%"
-                />
+                    <VBox id="consumptionField4">
+                        <Label
+                            id="consumptionSparePartLabel"
+                            text="Spare Part"
+                            required="true"
+                        />
 
-                <Label
-                    id="consumptionQuantityLabel"
-                    text="Quantity to Consume"
-                    required="true"
-                    class="sapUiSmallMarginTop"
-                />
+                        <Select
+                            id="consumptionSparePartSelect"
+                            width="100%"
+                            forceSelection="false"
+                            items="{consumption>/spareParts}"
+                            selectedKey="{consumption>/selectedSparePart}"
+                            change="onSparePartChange"
+                        >
+                            <core:Item
+                                id="consumptionSparePartItem"
+                                key="{consumption>ID}"
+                                text="{consumption>partNumber} - {consumption>partName}"
+                            />
+                        </Select>
+                    </VBox>
 
-                <Input
-                    id="consumptionQuantityInput"
-                    type="Number"
-                    value="{consumption>/quantity}"
-                    placeholder="Enter quantity"
-                    width="100%"
-                />
+                    <VBox id="consumptionField5">
+                        <Label
+                            id="consumptionStockLabel"
+                            text="Available Stock"
+                        />
+
+                        <Input
+                            id="consumptionStockInput"
+                            value="{consumption>/availableStock}"
+                            editable="false"
+                            width="100%"
+                        />
+                    </VBox>
+
+                    <VBox id="consumptionField6">
+                        <Label
+                            id="consumptionQuantityLabel"
+                            text="Quantity to Consume"
+                            required="true"
+                        />
+
+                        <Input
+                            id="consumptionQuantityInput"
+                            type="Number"
+                            value="{consumption>/quantity}"
+                            placeholder="Enter quantity"
+                            width="100%"
+                        />
+                    </VBox>
+                </l:Grid>
 
                 <Button
                     id="consumeSparePartButton"
@@ -133,7 +148,7 @@
                     type="Emphasized"
                     icon="sap-icon://cart"
                     press="onConsumePart"
-                    class="sapUiMediumMarginTop"
+                    class="sapUiSmallMarginTop"
                 />
 
                 <Title
@@ -149,7 +164,7 @@
                     growing="true"
                     growingScrollToLoad="true"
                     fixedLayout="true"
-                    width="100%"
+                    class="sapUiSmallMarginTop"
                 >
                     <columns>
                         <Column
