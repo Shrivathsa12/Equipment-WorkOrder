@@ -175,17 +175,21 @@ sap.ui.define([
             }
         },
 
+
         _executeClosure: async function (sClosureCode, sRemarks) {
             try {
                 var oModel = this.getOwnerComponent().getModel();
 
+                // Invoke unbound CAP action
                 var oAction = oModel.bindContext(
-                    "EquipmentMaintenance.closeOrder(...)",
-                    this._selectedContext
+                    "/closeOrder(...)"
                 );
 
-                oAction.setParameter("closureCode", sClosureCode);
-                oAction.setParameter("remarks", sRemarks);
+                // Pass WorkOrder ID
+                oAction.setParameter(
+                    "WorkOrderID",
+                    this._selectedContext.getProperty("ID")
+                );
 
                 await oAction.execute();
 
@@ -203,6 +207,7 @@ sap.ui.define([
                 );
             }
         },
+
 
         _clearSelection: function () {
             var oViewModel = this.getView().getModel("closure");

@@ -119,8 +119,11 @@ sap.ui.define([
                     });
 
                     aItems.sort(function (a, b) {
-                        return new Date(b.createdAt || 0) -
-                            new Date(a.createdAt || 0);
+                        return (b.orderNumber || "").localeCompare(
+                            a.orderNumber || "",
+                            undefined,
+                            { numeric: true }
+                        );
                     });
 
                     this.getView()
